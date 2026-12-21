@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>住宅取得等資金の贈与税 非課税シミュレーター【2027年（令和9年度与党大綱）対応】｜2026年現行法と比較</title>
+  <meta name="description" content="親・祖父母から住宅の購入・新築・増改築資金をもらったときの贈与税の非課税限度額を無料で試算。2026年現行法（省エネ等住宅1,000万円／その他500万円）と、2027年（令和9年度与党税制改正大綱）の子育て世帯・若年夫婦への拡充（最大1,500万円）を切り替えて、非課税適用額・課税対象額・推定贈与税額・要件チェックまでかんたんに確認できます。">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0f2a4a">
+  <meta name="format-detection" content="telephone=no">
+
+  <!-- 公開ドメイン: https://yukio34294-dot.github.io/jp-gift-2027/ -->
+  <link rel="canonical" href="https://yukio34294-dot.github.io/jp-gift-2027/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="住宅取得等資金 贈与税非課税シミュレーター">
+  <meta property="og:title" content="住宅取得等資金の贈与税 非課税シミュレーター【2027年（令和9年度与党大綱）対応】">
+  <meta property="og:description" content="2026年現行法と2027年（令和9年度与党大綱）の非課税限度額・贈与税額を切り替えて試算。子育て世帯・若年夫婦は最大1,500万円（大綱案）。要件チェックと課税方式の比較も。">
+  <meta property="og:url" content="https://yukio34294-dot.github.io/jp-gift-2027/">
+  <meta property="og:image" content="https://yukio34294-dot.github.io/jp-gift-2027/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="住宅取得等資金の贈与税 非課税シミュレーター（2026年現行法・2027年与党大綱対応）">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="住宅取得等資金の贈与税 非課税シミュレーター【2027年与党大綱対応】">
+  <meta name="twitter:description" content="2026年現行法と2027年（令和9年度与党大綱）の非課税限度額・贈与税額をその場で試算。最大1,500万円（大綱案）に対応。">
+  <meta name="twitter:image" content="https://yukio34294-dot.github.io/jp-gift-2027/og-image.png">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "住宅取得等資金の贈与税 非課税シミュレーター",
+        "alternateName": "住宅取得等資金の贈与税非課税シミュレーター（2027年・令和9年度与党大綱対応）",
+        "url": "https://yukio34294-dot.github.io/jp-gift-2027/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web browser",
+        "browserRequirements": "JavaScript を有効にしてください",
+        "inLanguage": "ja",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "JPY"
+        },
+        "description": "親・祖父母などの直系尊属から住宅取得等資金の贈与を受けた場合の贈与税の非課税について、2026年現行法と2027年（令和9年度与党税制改正大綱）の非課税限度額・課税対象額・推定贈与税額・要件チェックを試算する無料のWebアプリです。",
+        "featureList": [
+          "2026年贈与（現行法）と2027年以降贈与（令和9年度与党大綱案）の切り替え試算",
+          "省エネ等住宅（良質な住宅）・一般住宅、新築・既存・増改築等の別による非課税限度額の自動判定",
+          "特定受贈者（子育て世帯・若年夫婦）と床面積50㎡以上の拡充枠の判定",
+          "暦年課税（特例税率・一般税率）と相続時精算課税の比較",
+          "受贈者・住宅の要件チェックリスト",
+          "2026年贈与と2027年贈与の税額比較"
+        ],
+        "dateModified": "2026-12-21"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "2027年（令和9年）から住宅取得等資金の贈与税の非課税はどう変わりますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "2026年12月18日公表の令和9年度与党税制改正大綱では、適用期限を3年延長（令和11年12月31日までの贈与）したうえで、一定の「特定受贈者」が床面積50㎡以上の住宅を新築・取得・増改築等する場合の非課税限度額を引き上げるとされています。特定受贈者とは、40歳未満で配偶者を有する人、40歳以上で40歳未満の配偶者を有する人、18歳未満の同居する子を有する人です。限度額は、新築・未使用の良質な住宅1,500万円／一般の住宅700万円、既存住宅の取得・増改築等では良質な住宅1,200万円／一般の住宅700万円（令和9年1月1日以後の贈与から）。大綱は法律成立前の内容で、成立する法律・政令により変わる場合があります。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "特定受贈者に当てはまらない場合や、床面積が50㎡未満の場合はどうなりますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "大綱に記載があるのは特定受贈者（床面積50㎡以上）の引上げ後の限度額のみです。それ以外の人・床面積50㎡未満の住宅については引上げの記載がないため、本シミュレーターでは現行どおり「省エネ等住宅1,000万円／その他500万円」が続くものとして試算しています。法案・政令の内容は成立後にご確認ください。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "現行法（2026年贈与まで）の非課税限度額と主な要件を教えてください。",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "令和6年1月1日から令和8年12月31日までの贈与が対象で、非課税限度額は省エネ等住宅1,000万円、それ以外の住宅500万円（受贈者1人あたり）です。主な要件は、受贈者が贈与を受けた年の1月1日時点で18歳以上、その年の合計所得金額が2,000万円以下（床面積40㎡以上50㎡未満の住宅は1,000万円以下）、床面積が40㎡以上240㎡以下で2分の1以上が自己の居住用、贈与者が父母・祖父母などの直系尊属、翌年3月15日までに新築等をして居住すること、期限内に贈与税の申告書を提出すること、などです（国税庁 No.4508）。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "「省エネ等住宅」（2027年大綱では「良質な住宅用家屋」）と「その他の住宅」はどう違いますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "省エネ等住宅（良質な住宅用家屋）とは、省エネルギー性能・耐震性能・バリアフリー性能のいずれかの基準を満たす住宅で、住宅性能証明書などの書類で証明されたものです。新築・未使用の住宅では、断熱等性能等級5以上かつ一次エネルギー消費量等級6以上、耐震等級（構造躯体の倒壊等防止）2以上、免震建築物、高齢者等配慮対策等級（専用部分）3以上のいずれか。既存住宅の取得・増改築等では、断熱等性能等級4以上または一次エネルギー消費量等級4以上、耐震等級2以上、免震建築物、高齢者等配慮対策等級3以上のいずれかです。いずれにも該当しない場合は「一般の住宅（その他の住宅）」として、より低い限度額になります。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "非課税限度額を超えた部分には、いくら課税されますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "非課税の特例を適用した後の残額について、(1) 暦年課税の場合は基礎控除110万円を引き、残額に贈与税の速算表（受贈者が18歳以上で直系尊属からの贈与なら特例税率、それ以外は一般税率）を適用します。(2) 相続時精算課税の場合は基礎控除110万円と特別控除2,500万円を引き、超えた部分に一律20%を適用します（贈与者が亡くなった時に相続税で精算）。本シミュレーターでは両方式の税額を並べて比較できます。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "夫婦それぞれが自分の親から贈与を受けた場合は、限度額はどうなりますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "非課税限度額は受贈者1人ごとに判定します。夫婦それぞれが要件を満たし、それぞれが住宅を所有（共有持分を含む）していれば、それぞれの限度額まで非課税の適用を受けられます。なお、配偶者の父母は養子縁組をしていない限り直系尊属に該当せず、贈与税の特例税率・本特例の対象となりません。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "2028年（令和10年）以後の贈与では何が変わりますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "令和9年度大綱では、令和10年1月1日以後の贈与について、(1) 特定受贈者が一般の住宅を新築・未使用住宅として取得する場合は、令和9年12月31日以前に建築確認を受けたものまたは令和10年6月30日以前に建築されたものに限る、(2) 災害危険区域等の区域内での新築・未使用住宅の取得は対象外（5年以上居住していた従前家屋の建替え等を除く）、(3) 既存住宅・増改築等の省エネ性能要件を建築物エネルギー消費性能基準（断熱等性能等級4以上または一次エネルギー消費量等級4以上に相当）に見直す——とされています。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "非課税限度額以内なら、申告しなくてもよいですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "いいえ。非課税の特例の適用を受けるには、贈与を受けた年の翌年2月1日から3月15日までの間に、贈与税の申告書に戸籍の謄本・住宅の契約書の写しなどの書類を添付して提出する必要があります。税額が0円の場合も申告が必要です（国税庁 No.4508）。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "このシミュレーターの結果をそのまま申告に使えますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "本ツールは一般的な情報提供を目的とした概算シミュレーターです。個別の税務判断や申告は、税務署や税理士などの専門家にご確認ください。2027年（令和9年）分は与党税制改正大綱に基づく試算であり、法律成立前の内容です。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<a class="skip-link" href="#calculator">試算フォームへ移動</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="住宅取得等資金 贈与税非課税シミュレーター トップ">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="32" height="32" rx="8" fill="#0f2a4a"/>
+          <path d="M6.5 15.5 16 7.5l9.5 8" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M9.5 14.5v9.5h13v-9.5" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M13.8 24v-5.2h4.4V24" stroke="#93c5fd" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>住宅取得等資金 贈与税非課税シミュレーター</strong>
+        <span class="brand-sub">2026年現行法・2027年与党大綱 対応</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="ページ内メニュー">
+      <a href="#calculator">試算する</a>
+      <a href="#limits">限度額早見表</a>
+      <a href="#requirements">要件と解説</a>
+      <a href="#faq">よくある質問</a>
+      <a href="#sources">出典</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="container hero-inner">
+      <p class="hero-badge">令和9年度与党税制改正大綱（2026年12月18日公表）を反映</p>
+      <h1>住宅取得等資金の贈与税、<br class="sp-only">非課税限度額をかんたん試算</h1>
+      <p class="hero-lead">親や祖父母から住宅の購入・新築・増改築資金をもらうときの贈与税について、<strong>2026年（現行法）</strong>と<strong>2027年以降（令和9年度与党大綱案）</strong>の非課税限度額・課税対象額・贈与税額の目安をその場で計算できます。受贈者・住宅の要件チェックや、暦年課税と相続時精算課税の比較もまとめて確認できます。</p>
+      <div class="legal-notice" role="note" aria-label="法的注意事項">
+        <span class="notice-tag">大綱ベース</span>
+        <p><strong>2027年（令和9年）分は、2026年12月18日に公表された与党税制改正大綱に基づく試算であり、国会での法律成立前の内容です。</strong>成立する法律・政令により内容が変わる場合があります。2026年分は国税庁 No.4508 に基づく現行法の試算です。</p>
+      </div>
+      <p class="hero-meta">最終更新：<time datetime="2026-12-21">2026年12月21日</time> ／ 無料・登録不要 ／ 入力内容はブラウザ内だけで計算されます</p>
+    </div>
+  </section>
+
+  <section id="calculator" class="section calculator-section" aria-labelledby="calc-title">
+    <div class="container">
+      <div class="calculator-grid">
+
+        <!-- ===== 入力フォーム ===== -->
+        <form id="calc-form" class="card form-card" novalidate aria-labelledby="calc-title">
+          <div class="form-head">
+            <h2 id="calc-title" class="card-title">条件を入力して試算</h2>
+            <button type="button" id="reset-btn" class="link-btn">初期値に戻す</button>
+          </div>
+
+          <!-- 時期トグル -->
+          <div class="field">
+            <span class="field-label" id="period-label">贈与を受ける時期</span>
+            <div class="period-toggle" role="group" aria-labelledby="period-label">
+              <button type="button" class="period-btn" data-year="2026" aria-pressed="false">
+                <span class="period-btn-title">2026年の贈与</span>
+                <span class="period-btn-sub">現行法（令和8年まで）</span>
+              </button>
+              <button type="button" class="period-btn is-active" data-year="2027" aria-pressed="true">
+                <span class="period-btn-title">2027年以降の贈与</span>
+                <span class="period-btn-sub">令和9年度与党大綱案</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 贈与額 -->
+          <div class="field">
+            <label for="giftAmount" class="field-label">贈与を受ける金額</label>
+            <p class="field-hint" id="giftAmount-hint">父母・祖父母などから受け取る住宅取得等資金の合計額（受贈者1人あたり）</p>
+            <div class="input-unit">
+              <input id="giftAmount" name="giftAmount" type="number" inputmode="decimal" min="0" max="100000" step="10" value="1000" aria-describedby="giftAmount-hint">
+              <span class="unit">万円</span>
+            </div>
+            <div class="chips" role="group" aria-label="金額のクイック入力">
+              <button type="button" class="chip" data-gift="500">500万円</button>
+              <button type="button" class="chip" data-gift="1000">1,000万円</button>
+              <button type="button" class="chip" data-gift="1200">1,200万円</button>
+              <button type="button" class="chip" data-gift="1500">1,500万円</button>
+              <button type="button" class="chip" data-gift="2000">2,000万円</button>
+              <button type="button" class="chip" data-gift="3000">3,000万円</button>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="age" class="field-label">受贈者の年齢</label>
+              <p class="field-hint" id="age-hint">贈与を受けた年の1月1日時点</p>
+              <div class="input-unit">
+                <input id="age" name="age" type="number" inputmode="numeric" min="0" max="120" step="1" value="32" aria-describedby="age-hint">
+                <span class="unit">歳</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="totalIncome" class="field-label">合計所得金額</label>
+              <p class="field-hint" id="income-hint">贈与を受けた年の年分の見込み</p>
+              <div class="input-unit">
+                <input id="totalIncome" name="totalIncome" type="number" inputmode="decimal" min="0" max="100000" step="10" value="500" aria-describedby="income-hint">
+                <span class="unit">万円</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 住宅の区分 -->
+          <fieldset class="field fieldset">
+            <legend class="field-label">住宅の取得等の区分</legend>
+            <div class="option-grid cols-1">
+              <label class="option">
+                <input type="radio" name="propertyType" value="new" checked>
+                <span class="radio-dot" aria-hidden="true"></span>
+                <span class="option-text">
+                  <span class="option-title">新築・建築後使用されたことのない住宅の取得</span>
+                  <span class="option-desc">新築住宅・新築マンション・建売住宅の購入など</span>
+                </span>
+              </label>
+              <label class="option">
+                <input type="radio" name="propertyType" value="existing">
+                <span class="radio-dot" aria-hidden="true"></span>
+                <span class="option-text">
+                  <span class="option-title">既存（中古）住宅の取得</span>
+                  <span class="option-desc">建築後使用されたことのある住宅の購入</span>
+                </span>
+              </label>
+              <label class="option">
+                <input type="radio" name="propertyType" value="extend">
+                <span class="radio-dot" aria-hidden="true"></span>
+                <span class="option-text">
+                  <span class="option-title">増改築等</span>
+                  <span class="option-desc">自己が所有・居住している家屋の増改築（工事費100万円以上など）</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- 住宅の性能 -->
+          <fieldset class="field fieldset">
+            <legend class="field-label">住宅の性能</legend>
+            <div class="option-grid cols-1">
+              <label class="option">
+                <input type="radio" name="quality" value="quality" checked>
+                <span class="radio-dot" aria-hidden="true"></span>
+                <span class="option-text">
+                  <span class="option-title">良質な住宅（省エネ等住宅）</span>
+                  <span class="option-desc">省エネ・耐震・バリアフリーの基準を満たし、住宅性能証明書などで証明できる住宅</span>
+                </span>
+              </label>
+              <label class="option">
+                <input type="radio" name="quality" value="general">
+                <span class="radio-dot" aria-hidden="true"></span>
+                <span class="option-text">
+                  <span class="option-title">一般の住宅（省エネ等住宅以外）</span>
+                  <span class="option-desc">上記の基準に該当しない、または証明書類がない住宅</span>
+                </span>
+              </label>
+            </div>
+            <details class="mini-details">
+              <summary>省エネ等住宅（良質な住宅）の基準を見る</summary>
+              <ul class="mini-list">
+                <li><strong>新築・未使用：</strong>断熱等性能等級5以上かつ一次エネルギー消費量等級6以上／耐震等級（構造躯体の倒壊等防止）2以上または免震建築物／高齢者等配慮対策等級（専用部分）3以上のいずれか</li>
+                <li><strong>既存住宅・増改築等：</strong>断熱等性能等級4以上または一次エネルギー消費量等級4以上／耐震等級2以上／免震建築物／高齢者等配慮対策等級3以上のいずれか</li>
+                <li>いずれも住宅性能証明書などの書類を贈与税の申告書に添付して証明する必要があります。</li>
+              </ul>
+            </details>
+          </fieldset>
+
+          <!-- 床面積 -->
+          <div class="field">
+            <label for="floorArea" class="field-label">床面積</label>
+            <p class="field-hint" id="area-hint">登記簿上の床面積（マンションは専有部分）。増改築等の場合は増改築後の床面積。40㎡以上240㎡以下（2027年の拡充枠は50㎡以上）</p>
+            <div class="input-unit">
+              <input id="floorArea" name="floorArea" type="number" inputmode="decimal" min="0" max="10000" step="1" value="70" aria-describedby="area-hint">
+              <span class="unit">㎡</span>
+            </div>
+          </div>
+
+          <!-- 家族構成 -->
+          <fieldset class="field fieldset">
+            <legend class="field-label">家族構成（2027年・特定受贈者の判定に使用）</legend>
+            <p class="field-hint">令和9年度大綱の「特定受贈者」＝ 40歳未満で配偶者を有する人／40歳以上で40歳未満の配偶者を有する人／18歳未満の同居する子を有する人</p>
+            <div class="field-row">
+              <div class="field">
+                <label for="spouse" class="field-label sub-label">配偶者</label>
+                <select id="spouse" name="spouse">
+                  <option value="none">配偶者なし</option>
+                  <option value="under40" selected>配偶者あり（40歳未満）</option>
+                  <option value="over40">配偶者あり（40歳以上）</option>
+                </select>
+              </div>
+              <div class="field checkbox-field">
+                <label class="checkbox-line">
+                  <input type="checkbox" id="childUnder18" name="childUnder18">
+                  <span>18歳未満の同居する子がいる</span>
+                </label>
+              </div>
+            </div>
+            <p id="special-status" class="special-status is-on" aria-live="polite">特定受贈者に該当します（40歳未満で配偶者がいる）</p>
+            <p class="field-hint">※特定受贈者の年齢や子の年齢をどの時点で判定するかは、今後の法令で確定する見込みです（大綱に判定時期の記載なし）。</p>
+          </fieldset>
+
+          <!-- 課税方式 -->
+          <fieldset class="field fieldset">
+            <legend class="field-label">課税方式（非課税限度額を超えた部分の計算）</legend>
+            <div class="option-grid cols-1">
+              <label class="option">
+                <input type="radio" name="method" value="annual_special" checked>
+                <span class="radio-dot" aria-hidden="true"></span>
+                <span class="option-text">
+                  <span class="option-title">暦年課税（特例税率）</span>
+                  <span class="option-desc">18歳以上の人が直系尊属から贈与を受けた場合。基礎控除110万円＋速算表（10〜55%）</span>
+                </span>
+              </label>
+              <label class="option">
+                <input type="radio" name="method" value="annual_general">
+                <span class="radio-dot" aria-hidden="true"></span>
+                <span class="option-text">
+                  <span class="option-title">暦年課税（一般税率）</span>
+                  <span class="option-desc">上記以外（18歳未満・夫婦間・義理の親など）。基礎控除110万円＋速算表（10〜55%）</span>
+                </span>
+              </label>
+              <label class="option">
+                <input type="radio" name="method" value="settlement">
+                <span class="radio-dot" aria-hidden="true"></span>
+                <span class="option-text">
+                  <span class="option-title">相続時精算課税</span>
+                  <span class="option-desc">基礎控除110万円＋特別控除2,500万円、超えた部分に一律20%。相続時に精算</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- その他の要件 -->
+          <details class="other-req" open>
+            <summary>その他の要件の確認（通常はすべてチェックのまま）</summary>
+            <div class="check-options">
+              <label class="checkbox-line"><input type="checkbox" id="reqLineal" name="reqLineal" checked><span>贈与者は父母・祖父母などの直系尊属である</span></label>
+              <label class="checkbox-line"><input type="checkbox" id="reqJapan" name="reqJapan" checked><span>受贈者は贈与を受けた時に日本国内に住所を有している</span></label>
+              <label class="checkbox-line"><input type="checkbox" id="reqFunds" name="reqFunds" checked><span>贈与額の全額を、贈与を受けた年の翌年3月15日までに住宅の新築・取得・増改築等の対価に充てる</span></label>
+              <label class="checkbox-line"><input type="checkbox" id="reqLive" name="reqLive" checked><span>翌年3月15日までにその住宅に居住する（同日後遅滞なく居住することが確実に見込まれる場合を含む）</span></label>
+              <label class="checkbox-line"><input type="checkbox" id="reqPrior" name="reqPrior" checked><span>平成21年分〜令和5年分の贈与税の申告で、この非課税の適用を受けたことがない</span></label>
+              <label class="checkbox-line"><input type="checkbox" id="reqOwn" name="reqOwn" checked><span>受贈者が住宅を所有（共有持分を含む）し、床面積の2分の1以上が自己の居住用である</span></label>
+            </div>
+            <div class="field">
+              <label for="usedNonTaxable" class="field-label sub-label">既に非課税の適用を受けた金額（任意）</label>
+              <p class="field-hint" id="used-hint">令和6年分・令和7年分の申告でこの特例により非課税となった金額がある場合、その金額を限度額から控除した残額になります。ない場合は0。</p>
+              <div class="input-unit">
+                <input id="usedNonTaxable" name="usedNonTaxable" type="number" inputmode="decimal" min="0" max="100000" step="10" value="0" aria-describedby="used-hint">
+                <span class="unit">万円</span>
+              </div>
+            </div>
+          </details>
+        </form>
+
+        <!-- ===== 結果 ===== -->
+        <div class="result-column" id="results" aria-live="polite">
+
+          <!-- メイン結果 -->
+          <section class="card result-card" aria-labelledby="result-title">
+            <div class="result-head">
+              <h2 id="result-title" class="card-title">試算結果</h2>
+              <span id="result-pill" class="pill pill-success">特定受贈者・拡充枠を適用</span>
+            </div>
+            <p class="result-period" id="result-period">2027年以降贈与（令和9年度与党大綱案）</p>
+
+            <div class="result-main">
+              <p class="result-main-label">推定贈与税額（目安）</p>
+              <p class="result-main-value" id="tax-value">0万円</p>
+              <p class="result-main-sub" id="tax-yen">0円</p>
+            </div>
+
+            <dl class="stat-grid">
+              <div class="stat">
+                <dt>非課税限度額</dt>
+                <dd id="limit-value">1,500万円</dd>
+              </div>
+              <div class="stat">
+                <dt>非課税適用額</dt>
+                <dd id="non-taxable-value">1,000万円</dd>
+              </div>
+              <div class="stat">
+                <dt>課税対象額（非課税適用後）</dt>
+                <dd id="taxable-value">0万円</dd>
+              </div>
+            </dl>
+
+            <p class="limit-reason" id="limit-reason">新築・未使用の住宅 × 良質な住宅（省エネ等住宅） ／ 特定受贈者・床面積50㎡以上 → 令和9年度大綱の拡充枠</p>
+
+            <div class="table-scroll">
+              <table class="breakdown-table">
+                <caption class="sr-only">贈与税額の内訳</caption>
+                <tbody id="breakdown-body">
+                  <tr><th scope="row">贈与を受ける金額</th><td>1,000万円</td></tr>
+                  <tr><th scope="row">非課税限度額</th><td>1,500万円</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="result-note" id="result-note" hidden></p>
+          </section>
+
+          <!-- 2026 vs 2027 -->
+          <section class="card compare-card" aria-labelledby="compare-title">
+            <h2 id="compare-title" class="card-title">2026年贈与 vs 2027年贈与</h2>
+            <p class="card-lead">同じ条件・同じ課税方式で計算した場合の比較です（「選択中」が上の試算結果に対応）。</p>
+            <div class="compare-grid">
+              <div class="compare-box" id="cmp-2026-box">
+                <p class="compare-year" id="cmp-2026-year">2026年贈与（現行法）</p>
+                <dl>
+                  <div><dt>非課税限度額</dt><dd id="cmp-2026-limit">1,000万円</dd></div>
+                  <div><dt>推定贈与税額</dt><dd id="cmp-2026-tax">—</dd></div>
+                </dl>
+              </div>
+              <div class="compare-box is-selected" id="cmp-2027-box">
+                <p class="compare-year" id="cmp-2027-year">2027年贈与（与党大綱案）</p>
+                <dl>
+                  <div><dt>非課税限度額</dt><dd id="cmp-2027-limit">1,500万円</dd></div>
+                  <div><dt>推定贈与税額</dt><dd id="cmp-2027-tax">—</dd></div>
+                </dl>
+              </div>
+            </div>
+            <p class="compare-diff" id="compare-diff">—</p>
+            <p class="card-footnote">※2027年は与党大綱案に基づく試算（法律成立前）。特定受贈者以外・床面積50㎡未満の場合は、大綱に引上げの記載がないため現行相当の限度額（1,000万円／500万円）で試算しています。</p>
+          </section>
+
+          <!-- 課税方式の比較 -->
+          <section class="card methods-card" aria-labelledby="methods-title">
+            <h2 id="methods-title" class="card-title">課税方式の比較</h2>
+            <p class="card-lead">非課税限度額を超えた部分を、暦年課税（特例税率・一般税率）と相続時精算課税で計算した比較です。</p>
+            <div class="table-scroll">
+              <table class="methods-table">
+                <caption class="sr-only">暦年課税と相続時精算課税の比較</caption>
+                <thead id="methods-head">
+                  <tr>
+                    <th scope="col">項目</th>
+                    <th scope="col">暦年課税</th>
+                    <th scope="col">暦年課税</th>
+                    <th scope="col">相続時精算課税</th>
+                  </tr>
+                </thead>
+                <tbody id="methods-body"></tbody>
+              </table>
+            </div>
+            <p class="scroll-hint">表は左右にスクロールできます</p>
+            <p class="methods-summary" id="methods-summary"></p>
+            <ul class="mini-list">
+              <li><strong>暦年課税（特例税率）：</strong>贈与を受けた年の1月1日時点で18歳以上の人が、直系尊属（父母・祖父母など）から贈与を受けた場合。</li>
+              <li><strong>暦年課税（一般税率）：</strong>18歳未満・夫婦間・配偶者の父母（養子縁組なし）など。</li>
+              <li><strong>相続時精算課税：</strong>原則として贈与者（父母・祖父母など）が60歳以上、受贈者が18歳以上の直系卑属（推定相続人・孫）。住宅取得等資金の贈与では、一定の要件で贈与者が60歳未満でも選択できる特例（国税庁 No.4503、令和8年12月31日までの贈与、大綱で3年延長）があります。贈与時に贈与税を納め、贈与者が亡くなった時に相続税で精算します。</li>
+            </ul>
+          </section>
+
+          <!-- 要件チェック -->
+          <section class="card check-card" aria-labelledby="check-title">
+            <h2 id="check-title" class="card-title">要件チェック</h2>
+            <ul id="checklist" class="checklist">
+              <li class="check-item is-pass"><span class="check-icon" aria-hidden="true">✓</span><span class="check-text"><span class="check-label">受贈者の年齢</span><span class="check-detail">18歳以上</span></span></li>
+            </ul>
+          </section>
+
+          <p class="disclaimer-box">本シミュレーターは一般的な情報提供を目的とした概算ツールであり、税務相談・申告代行・個別の税務判断を行うものではありません。実際の税額や適用可否は、税務署や税理士などの専門家にご確認ください。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 限度額早見表 ===== -->
+  <section id="limits" class="section alt" aria-labelledby="limits-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="limits-title" class="section-title">非課税限度額 早見表</h2>
+        <p class="section-lead">受贈者1人あたりの非課税限度額です。贈与者が父・祖父など複数いても、限度額は受贈者1人につき1つです。</p>
+      </div>
+      <div class="card table-card">
+        <div class="table-scroll">
+          <table class="limits-table">
+            <caption>住宅取得等資金の贈与税 非課税限度額（単位：万円）</caption>
+            <thead>
+              <tr>
+                <th scope="col">住宅の区分</th>
+                <th scope="col">2026年贈与<br><small>現行法（〜令和8年12月31日）</small></th>
+                <th scope="col" class="is-outline">2027年以降贈与<br><small>令和9年度与党大綱案</small></th>
+                <th scope="col">2027年以降贈与<br><small>特定受贈者以外・50㎡未満</small></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">新築・未使用の住宅 × 良質な住宅（省エネ等住宅）</th>
+                <td>1,000</td>
+                <td class="is-outline"><strong>1,500</strong></td>
+                <td>1,000<sup>※</sup></td>
+              </tr>
+              <tr>
+                <th scope="row">新築・未使用の住宅 × 一般の住宅</th>
+                <td>500</td>
+                <td class="is-outline"><strong>700</strong></td>
+                <td>500<sup>※</sup></td>
+              </tr>
+              <tr>
+                <th scope="row">既存（中古）住宅の取得・増改築等 × 良質な住宅</th>
+                <td>1,000</td>
+                <td class="is-outline"><strong>1,200</strong></td>
+                <td>1,000<sup>※</sup></td>
+              </tr>
+              <tr>
+                <th scope="row">既存（中古）住宅の取得・増改築等 × 一般の住宅</th>
+                <td>500</td>
+                <td class="is-outline"><strong>700</strong></td>
+                <td>500<sup>※</sup></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="scroll-hint scroll-hint-pad">表は左右にスクロールできます</p>
+        <div class="table-notes">
+          <p><strong>2027年以降贈与（拡充枠）の条件：</strong>特定受贈者（40歳未満で配偶者を有する人／40歳以上で40歳未満の配偶者を有する人／18歳未満の同居する子を有する人）で、床面積が50㎡以上であること。令和9年1月1日以後の贈与に適用（令和9年度与党税制改正大綱 54頁）。</p>
+          <p><sup>※</sup> 特定受贈者以外・床面積50㎡未満の場合の2027年以降の限度額は、大綱に引上げの記載がないため現行どおり（1,000万円／500万円）が続くものとして試算しています（法案で要確認）。</p>
+          <p><strong>適用期限：</strong>現行法は令和8年12月31日までの贈与。大綱は3年延長して令和11年12月31日までの贈与とされています。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 要件と解説 ===== -->
+  <section id="requirements" class="section" aria-labelledby="req-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="req-title" class="section-title">制度のしくみと要件</h2>
+        <p class="section-lead">現行法（国税庁 No.4508）と令和9年度与党税制改正大綱の内容を整理しました。2027年分は大綱に基づく内容で、法律成立前です。</p>
+      </div>
+
+      <div class="info-grid">
+        <article class="card info-card">
+          <h3>現行法（2026年12月31日までの贈与）</h3>
+          <ul class="info-list">
+            <li><strong>非課税限度額：</strong>省エネ等住宅 1,000万円／その他の住宅 500万円（受贈者1人あたり）</li>
+            <li><strong>受贈者：</strong>贈与を受けた年の1月1日時点で18歳以上、直系尊属（父母・祖父母など）からの贈与</li>
+            <li><strong>合計所得金額：</strong>2,000万円以下（床面積40㎡以上50㎡未満の住宅は1,000万円以下）</li>
+            <li><strong>床面積：</strong>40㎡以上240㎡以下（マンションは専有部分）。床面積の2分の1以上が自己の居住用</li>
+            <li><strong>住宅：</strong>新築・未使用、昭和57年1月1日以後に建築された既存住宅、または耐震基準に適合する既存住宅、増改築等（工事費100万円以上など）</li>
+            <li><strong>期限：</strong>翌年3月15日までに新築等をして居住（遅くとも翌年12月31日まで）。申告は翌年2月1日〜3月15日</li>
+          </ul>
+        </article>
+
+        <article class="card info-card is-outline">
+          <h3>令和9年度与党大綱案（2027年1月1日以後の贈与）</h3>
+          <ul class="info-list">
+            <li><strong>3年延長：</strong>適用期限を令和11年12月31日までの贈与に延長</li>
+            <li><strong>特定受贈者：</strong>40歳未満で配偶者を有する人／40歳以上で40歳未満の配偶者を有する人／18歳未満の同居する子を有する人</li>
+            <li><strong>拡充枠（床面積50㎡以上）：</strong>新築・未使用は良質1,500万円／一般700万円。既存住宅取得・増改築等は良質1,200万円／一般700万円</li>
+            <li><strong>適用開始：</strong>令和9年1月1日以後の贈与（証明書類の見直しも同時期から）</li>
+            <li><strong>2028年（令和10年）1月1日以後の追加要件：</strong>特定受贈者による一般の住宅の新築・未使用住宅取得は、令和9年12月31日以前に建築確認を受けたものまたは令和10年6月30日以前に建築されたものに限る。災害危険区域等での新築・未使用住宅取得は原則対象外（5年以上居住の従前家屋の建替え等を除く）。既存住宅・増改築等の省エネ性能要件は建築物エネルギー消費性能基準に見直し</li>
+            <li><strong>その他：</strong>既存住宅の耐震・省エネ等の証明書類について、取得日前10年以内（現行2年以内）の調査でよい等の緩和。住宅取得等資金の相続時精算課税選択の特例も同様に延長</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="info-grid two-col">
+        <article class="card info-card">
+          <h3>非課税を超えた部分の課税</h3>
+          <p>非課税の特例を適用した後の残額は、選んだ課税方式で贈与税を計算します。</p>
+          <ul class="info-list">
+            <li><strong>暦年課税：</strong>残額 − 基礎控除110万円 → 速算表（特例税率または一般税率）。例：残額500万円なら 500 − 110 = 390万円 × 15% − 10万円 = 48.5万円（特例税率）</li>
+            <li><strong>相続時精算課税：</strong>残額 − 基礎控除110万円 − 特別控除2,500万円 → 一律20%。贈与者が亡くなった時に相続税で精算（非課税の特例で非課税となった金額は相続税の課税価格に加算不要）</li>
+          </ul>
+        </article>
+
+        <article class="card info-card">
+          <h3>押さえておきたい注意点</h3>
+          <ul class="info-list">
+            <li>非課税限度額以内でも<strong>贈与税の申告は必要</strong>です（翌年2月1日〜3月15日）。</li>
+            <li>夫婦それぞれが自分の親から贈与を受ける場合、要件を満たせば<strong>それぞれの限度額</strong>を適用できます。</li>
+            <li>配偶者の父母は、養子縁組をしていない限り直系尊属に該当しません。</li>
+            <li>住宅ローン返済のための資金や、不動産そのものの贈与は対象外です。</li>
+            <li>令和6年分・令和7年分の申告で非課税の適用を受けた金額がある場合は、限度額から控除した残額になります。平成21年分〜令和5年分に適用を受けた場合は、原則として再度適用できません。</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section id="faq" class="section alt" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="faq-title" class="section-title">よくある質問（FAQ）</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>2027年（令和9年）から住宅取得等資金の贈与税の非課税はどう変わりますか？</summary>
+          <p>2026年12月18日公表の令和9年度与党税制改正大綱では、適用期限を3年延長（令和11年12月31日までの贈与）したうえで、一定の「特定受贈者」が床面積50㎡以上の住宅を新築・取得・増改築等する場合の非課税限度額を引き上げるとされています。特定受贈者とは、40歳未満で配偶者を有する人、40歳以上で40歳未満の配偶者を有する人、18歳未満の同居する子を有する人です。限度額は、新築・未使用の良質な住宅1,500万円／一般の住宅700万円、既存住宅の取得・増改築等では良質な住宅1,200万円／一般の住宅700万円（令和9年1月1日以後の贈与から）。大綱は法律成立前の内容で、成立する法律・政令により変わる場合があります。</p>
+        </details>
+        <details class="faq-item">
+          <summary>特定受贈者に当てはまらない場合や、床面積が50㎡未満の場合はどうなりますか？</summary>
+          <p>大綱に記載があるのは特定受贈者（床面積50㎡以上）の引上げ後の限度額のみです。それ以外の人・床面積50㎡未満の住宅については引上げの記載がないため、本シミュレーターでは現行どおり「省エネ等住宅1,000万円／その他500万円」が続くものとして試算しています。法案・政令の内容は成立後にご確認ください。</p>
+        </details>
+        <details class="faq-item">
+          <summary>現行法（2026年贈与まで）の非課税限度額と主な要件を教えてください。</summary>
+          <p>令和6年1月1日から令和8年12月31日までの贈与が対象で、非課税限度額は省エネ等住宅1,000万円、それ以外の住宅500万円（受贈者1人あたり）です。主な要件は、受贈者が贈与を受けた年の1月1日時点で18歳以上、その年の合計所得金額が2,000万円以下（床面積40㎡以上50㎡未満の住宅は1,000万円以下）、床面積が40㎡以上240㎡以下で2分の1以上が自己の居住用、贈与者が父母・祖父母などの直系尊属、翌年3月15日までに新築等をして居住すること、期限内に贈与税の申告書を提出すること、などです（国税庁 No.4508）。</p>
+        </details>
+        <details class="faq-item">
+          <summary>「省エネ等住宅」（2027年大綱では「良質な住宅用家屋」）と「その他の住宅」はどう違いますか？</summary>
+          <p>省エネ等住宅（良質な住宅用家屋）とは、省エネルギー性能・耐震性能・バリアフリー性能のいずれかの基準を満たす住宅で、住宅性能証明書などの書類で証明されたものです。新築・未使用の住宅では、断熱等性能等級5以上かつ一次エネルギー消費量等級6以上、耐震等級（構造躯体の倒壊等防止）2以上、免震建築物、高齢者等配慮対策等級（専用部分）3以上のいずれか。既存住宅の取得・増改築等では、断熱等性能等級4以上または一次エネルギー消費量等級4以上、耐震等級2以上、免震建築物、高齢者等配慮対策等級3以上のいずれかです。いずれにも該当しない場合は「一般の住宅（その他の住宅）」として、より低い限度額になります。</p>
+        </details>
+        <details class="faq-item">
+          <summary>非課税限度額を超えた部分には、いくら課税されますか？</summary>
+          <p>非課税の特例を適用した後の残額について、(1) 暦年課税の場合は基礎控除110万円を引き、残額に贈与税の速算表（受贈者が18歳以上で直系尊属からの贈与なら特例税率、それ以外は一般税率）を適用します。(2) 相続時精算課税の場合は基礎控除110万円と特別控除2,500万円を引き、超えた部分に一律20%を適用します（贈与者が亡くなった時に相続税で精算）。本シミュレーターでは両方式の税額を並べて比較できます。</p>
+        </details>
+        <details class="faq-item">
+          <summary>夫婦それぞれが自分の親から贈与を受けた場合は、限度額はどうなりますか？</summary>
+          <p>非課税限度額は受贈者1人ごとに判定します。夫婦それぞれが要件を満たし、それぞれが住宅を所有（共有持分を含む）していれば、それぞれの限度額まで非課税の適用を受けられます。なお、配偶者の父母は養子縁組をしていない限り直系尊属に該当せず、贈与税の特例税率・本特例の対象となりません。</p>
+        </details>
+        <details class="faq-item">
+          <summary>2028年（令和10年）以後の贈与では何が変わりますか？</summary>
+          <p>令和9年度大綱では、令和10年1月1日以後の贈与について、(1) 特定受贈者が一般の住宅を新築・未使用住宅として取得する場合は、令和9年12月31日以前に建築確認を受けたものまたは令和10年6月30日以前に建築されたものに限る、(2) 災害危険区域等の区域内での新築・未使用住宅の取得は対象外（5年以上居住していた従前家屋の建替え等を除く）、(3) 既存住宅・増改築等の省エネ性能要件を建築物エネルギー消費性能基準（断熱等性能等級4以上または一次エネルギー消費量等級4以上に相当）に見直す——とされています。</p>
+        </details>
+        <details class="faq-item">
+          <summary>非課税限度額以内なら、申告しなくてもよいですか？</summary>
+          <p>いいえ。非課税の特例の適用を受けるには、贈与を受けた年の翌年2月1日から3月15日までの間に、贈与税の申告書に戸籍の謄本・住宅の契約書の写しなどの書類を添付して提出する必要があります。税額が0円の場合も申告が必要です（国税庁 No.4508）。</p>
+        </details>
+        <details class="faq-item">
+          <summary>このシミュレーターの結果をそのまま申告に使えますか？</summary>
+          <p>本ツールは一般的な情報提供を目的とした概算シミュレーターです。個別の税務判断や申告は、税務署や税理士などの専門家にご確認ください。2027年（令和9年）分は与党税制改正大綱に基づく試算であり、法律成立前の内容です。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 出典 ===== -->
+  <section id="sources" class="section" aria-labelledby="sources-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="sources-title" class="section-title">出典・参考文献</h2>
+        <p class="section-lead">本ページの試算は、以下の公的資料・与党大綱に基づいています（2026年12月21日確認）。</p>
+      </div>
+      <ol class="source-list">
+        <li>
+          <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4508.htm" target="_blank" rel="noopener">国税庁 タックスアンサー No.4508「直系尊属から住宅取得等資金の贈与を受けた場合の非課税」</a>
+          <span class="source-note">現行法（令和6年1月1日〜令和8年12月31日の贈与）の限度額・要件</span>
+        </li>
+        <li>
+          <a href="https://storage.jimin.jp/pdf/news/policy/214884_1.pdf" target="_blank" rel="noopener">自由民主党・日本維新の会「令和9年度税制改正大綱」（2026年12月18日）53〜56頁</a>
+          <span class="source-note">適用期限3年延長、特定受贈者の非課税限度額（1,500万円・1,200万円・700万円）、2028年以後の追加要件</span>
+        </li>
+        <li>
+          <a href="https://www.jimin.jp/news/policy/214884.html" target="_blank" rel="noopener">自由民主党「令和9年度税制改正大綱が決定」（2026年12月18日）</a>
+          <span class="source-note">大綱公表の案内ページ</span>
+        </li>
+        <li>
+          <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/zoyo/4408.htm" target="_blank" rel="noopener">国税庁 タックスアンサー No.4408「贈与税の計算と税率（暦年課税）」</a>
+          <span class="source-note">基礎控除110万円、特例税率・一般税率の速算表</span>
+        </li>
+        <li>
+          <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4103.htm" target="_blank" rel="noopener">国税庁 タックスアンサー No.4103「相続時精算課税の選択」</a>
+          <span class="source-note">基礎控除110万円、特別控除2,500万円、一律20%、適用対象者</span>
+        </li>
+        <li>
+          <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4503.htm" target="_blank" rel="noopener">国税庁 タックスアンサー No.4503「住宅取得等資金の贈与を受けた場合の相続時精算課税選択の特例」</a>
+          <span class="source-note">贈与者が60歳未満でも相続時精算課税を選択できる特例（令和8年12月31日までの贈与）</span>
+        </li>
+        <li>
+          <a href="https://www.nta.go.jp/taxes/tetsuzuki/shinsei/shinkoku/zoyo/tebiki2026/pdf/all.pdf" target="_blank" rel="noopener">国税庁「令和8年分 贈与税の申告のしかた」</a>
+          <span class="source-note">非課税の特例適用後の残額への基礎控除・特別控除の取扱い、令和6年分・令和7年分の適用額の控除</span>
+        </li>
+      </ol>
+      <p class="source-footnote">※ 公的資料の内容は改定される場合があります。最新の内容は各リンク先・所轄の税務署でご確認ください。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <strong>住宅取得等資金 贈与税非課税シミュレーター</strong>
+      <p>2026年現行法（国税庁 No.4508）および令和9年度与党税制改正大綱（2026年12月18日公表）対応。</p>
+    </div>
+    <div class="footer-meta">
+      <p><strong>免責事項：</strong>本サイトは一般的な情報提供を目的とした概算シミュレーターであり、税務相談・申告代行・個別の税務判断を行うものではありません。2027年（令和9年）分の内容は国会での法律成立前の与党大綱に基づく試算です。実際の適用可否・税額は、税務署や税理士などの専門家にご確認ください。</p>
+      <p class="footer-updated">最終更新：<time datetime="2026-12-21">2026年12月21日</time> ／ <a href="#top">ページ上部へ戻る</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- スマホ用の追従バー -->
+<div class="mobile-bar" id="mobile-bar">
+  <div class="mobile-bar-info">
+    <span class="mobile-bar-label">推定贈与税額</span>
+    <strong id="bar-tax">0万円</strong>
+    <span class="mobile-bar-sub" id="bar-limit">非課税限度額 1,500万円</span>
+  </div>
+  <a href="#results" class="mobile-bar-link">結果を見る</a>
+</div>
+
+<noscript>
+  <div class="noscript">このシミュレーターの計算にはJavaScriptを有効にしてください。制度の概要・限度額早見表・FAQはJavaScriptなしでもご覧いただけます。</div>
+</noscript>
+
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

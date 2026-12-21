@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>1주택자 전세대출 2027 계산기 | 보증비율 70%·한도·DSR 통합 계산</title>
+  <meta name="description" content="2027년 1월 1일 시행 1주택자 전세대출 보증비율 인하(수도권·규제지역 80%→70%, 그 외 90%→80%)를 2026년과 비교하고, 보증금액·은행 미보증 금액·HF·HUG·SGI 참고 한도·비거주 1주택자 제한·DSR을 한 번에 계산합니다.">
+  <meta name="keywords" content="전세대출, 2027 전세대출, 1주택자 전세대출, 전세대출 보증비율, 보증비율 70%, HF 전세대출, HUG 전세대출, SGI 전세대출, 비거주 1주택자, 전세대출 한도, DSR, 전세대출 계산기">
+  <meta name="author" content="전세대출 2027 계산기">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#17458f">
+  <meta name="date" content="2026-12-21">
+  <!-- 배포 도메인: https://yukio34294-dot.github.io/jeonse-2027/ -->
+  <link rel="canonical" href="https://yukio34294-dot.github.io/jeonse-2027/">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="전세대출 2027 계산기">
+  <meta property="og:title" content="1주택자 전세대출 2027 계산기 | 보증비율 70%·한도·DSR">
+  <meta property="og:description" content="2027.1.1 시행 보증비율 인하(80%→70%, 90%→80%)를 2026년과 비교하고, 보증금액·은행 미보증 금액·기관별 한도·비거주 1주택 제한·DSR을 계산합니다.">
+  <meta property="og:url" content="https://yukio34294-dot.github.io/jeonse-2027/">
+  <meta property="og:image" content="https://yukio34294-dot.github.io/jeonse-2027/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="1주택자 전세대출 2027 계산기 — 보증비율 80%에서 70%로">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="1주택자 전세대출 2027 계산기 | 보증비율 70%·한도·DSR">
+  <meta name="twitter:description" content="2027.1.1 시행 보증비율 인하(80%→70%, 90%→80%)와 보증금액·은행 미보증 금액·기관별 한도·DSR을 한 번에 계산합니다.">
+  <meta name="twitter:image" content="https://yukio34294-dot.github.io/jeonse-2027/og-image.png">
+
+  <!-- 구조화 데이터: WebApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "1주택자 전세대출 2027 보증비율·한도·DSR 통합 계산기",
+    "url": "https://yukio34294-dot.github.io/jeonse-2027/",
+    "description": "2027년 1월 1일 시행 1주택자 전세대출 보증비율 인하(수도권·규제지역 80%→70%, 그 외 90%→80%)를 2026년과 비교하고, 보증금액·은행 미보증 금액·HF·HUG·SGI 참고 한도·비거주 1주택자 제한·DSR을 계산하는 무료 웹 계산기입니다.",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "browserRequirements": "JavaScript",
+    "inLanguage": "ko-KR",
+    "isAccessibleForFree": true,
+    "dateModified": "2026-12-21",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "KRW"
+    },
+    "featureList": [
+      "2026년 vs 2027년 보증비율·보증금액·은행 미보증 금액 비교",
+      "HF·HUG·SGI 기관별 참고 한도 비교",
+      "비거주 1주택자 보증 제한 3요건 및 예외 체크리스트",
+      "2027년 DSR 소득산정 기준 및 전세대출 이자상환분 DSR 계산"
+    ]
+  }
+  </script>
+
+  <!-- 구조화 데이터: FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "2027년 1월 1일부터 전세대출에서 무엇이 바뀌나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "금융위원회 「부동산 시장 안정을 위한 금융 종합대책」(2026.8.13)에 따라 2027년 1월 1일부터 ① 1주택자 전세대출 보증비율이 수도권·규제지역 80%→70%, 그 외 지역 90%→80%로 내려가고, ② 부부 합산 1주택자로서 수도권·규제지역 아파트를 보유·임대 중이면서 본인과 배우자 모두 그 집에 실거주한 적이 없는 '투기적 목적의 비거주 1주택자'는 전세대출 보증의 신규 취급과 만기 연장이 원칙적으로 제한됩니다. 무주택자의 보증비율은 수도권·규제지역 80%, 그 외 지역 90%로 현행과 같습니다. HF·HUG·SGI 세 기관에 공통 적용되며 보증기관 내규 개정 방식입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "보증비율 70%는 대출한도가 70%로 줄어든다는 뜻인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "아닙니다. 보증비율은 대출금 중 보증기관이 은행에 대해 책임지는 몫의 비율입니다. 대출 2억 원을 빌리면 보증비율 80%(2026년)에는 보증 1억 6,000만 원·은행 몫 4,000만 원이지만, 70%(2027년)에는 보증 1억 4,000만 원·은행 몫 6,000만 원이 됩니다. 대출 원금 2억 원이 1억 4,000만 원으로 줄어드는 것이 아니며, 실제 한도는 보증금의 80% 한도, 기관별 보증한도(1주택자 수도권·규제지역 정책상 상한 2억 원 등), 소득·DSR 심사로 정해집니다. 다만 보증기관이 책임지는 몫이 줄어 은행의 자기 부담이 커지므로 여신심사가 강화되거나 금리·한도 조건이 달라질 수 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "무주택자도 보증비율이 내려가나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "아니요. 무주택자는 수도권·규제지역 80%, 그 외 지역 90%로 현행 비율이 유지됩니다. 비거주 1주택자 보증 제한도 무주택자에게는 적용되지 않습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "비거주 1주택자 보증 제한 대상은 정확히 누구인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "① 부부 합산 기준 수도권·규제지역 내 아파트를 보유한 1주택자, ② 해당 주택을 임대차 중(본인이나 배우자의 직계존비속에게 임대한 경우 제외), ③ 본인과 배우자 모두 해당 주택에 실거주한 적이 없는 경우 — 세 요건에 모두 해당해야 합니다. 하나라도 해당하지 않으면 제한 대상이 아닙니다. 하루라도 실거주한 이력이 있으면 제외됩니다. 금융위 FAQ는 보유 주택에 실거주하다가 직장 이동·부모 봉양 등(자녀 교육 등 사정 포함)으로 비거주하게 된 경우 규제 대상이 아니라고 설명합니다. 비아파트(빌라·오피스텔 등)는 보유주택 제한 대상이 아니지만, 보증비율 축소는 주택 유형과 관계없이 1주택자 전체에 적용됩니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "비거주 1주택자 제한 대상이어도 허용되는 예외 사유가 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "① 법적 의무에 따라 실거주가 예정된 경우(신규·연장 허용), ② 임대차계약 승계 조건부 매수 후 승계 계약이 종료되지 않은 경우(승계 계약 종료일까지 연장 허용), ③ 임대인의 보증금 미반환 등으로 전세대출 상환에 어려움이 있는 경우(연장 허용), ④ 임대차계약 종료에 따라 퇴거 예정이나 일정 조정이 필요한 경우(6개월 내 단기 연장 허용), ⑤ 그 밖에 비거주 사유의 불가피성이 명백하다고 금융회사 여신심사위원회가 인정하는 경우(신규·연장 허용)가 있습니다. 인정 여부는 거래 은행과 보증기관 심사에 따라 달라집니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "2026년 12월 31일 잔금·대출 실행과 2027년 1월 1일 이후는 어떻게 다른가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "금융위원회 행정지도상 2026년 12월 31일까지 임대차계약을 체결하고 계약금을 납부한 사실을 증명하거나 금융회사 전산상 대출 신청 접수를 완료하면 종전 기준(1주택자 80%·90%)으로 심사받을 수 있습니다. 만기연장은 2026년 8월 13일부터 12월 31일 사이 만기 도래 건이 종전 기준이며, 연장하면서 대출금액을 증액하면 변경 기준이 적용됩니다. 다만 보증비율 축소는 보증기관 내규 개정 사항이라 계약일·보증 신청일·실행일 중 어느 날짜가 기준인지는 기관 내규와 은행 심사로 정해지므로, HUG 공지(2026.12.18)처럼 '2027년 1월 1일 이후 전월세계약을 체결한 보증 신청 건'을 적용대상으로 안내한 기관도 있습니다. 거래 은행·보증기관에 서면으로 확인하는 것이 안전합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "1주택자 전세대출도 DSR이 적용되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "네. 2025년 10월 29일부터 1주택자(보유주택 소재지 무관)가 수도권·규제지역에서 임차인으로서 전세대출을 받으면 전세대출의 이자상환분이 차주의 DSR에 반영됩니다. 전세대출 원금은 반영하지 않고 이자상환분만 반영하며, 은행권 DSR 상한은 40%, 2금융권은 50%입니다. 정책대출(버팀목 등)은 제외됩니다. 무주택자와 그 외 지역은 현행 기준으로 전세대출 DSR이 적용되지 않지만, 향후 단계적 확대 방안이 검토되고 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "2027년 DSR 소득산정 기준은 어떻게 바뀌나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "금융위원회 8·13 대책은 모든 소득을 원칙적으로 최근 1개년으로 산정하되 소득상승률이 20%를 초과하면 최근 2개년 평균, 30%를 초과하면 최근 3개년 평균으로 산정한다고 발표했습니다(2027년 1월 시행). 이어 금융감독원이 2026년 12월 11일 사전예고한 은행업감독업무시행세칙 개정안은 시행 예정일을 2027년 1월 25일로 하고, 최근 1년 소득이 직전 연도보다 20% 초과 증가하면 2개년 평균, 30% 초과 증가하면 2개년 평균과 3개년 평균 중 작은 금액을 쓰도록 했습니다(의견수렴 2026.12.31까지, 확정 전). 소득이 감소한 경우에는 최근 1개년 소득으로 보수적으로 심사합니다. 정확한 상승률 산식과 세부 적용은 확정 공고와 금융회사 안내로 확인해야 합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "HF·HUG·SGI의 1주택자 전세대출 한도는 각각 어떻게 되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "2025년 9월 8일부터 1주택자가 수도권·규제지역에서 받는 전세대출 한도는 HF·HUG·SGI 모두 최대 2억 원으로 일원화되었습니다. HF 일반전세자금보증은 보증과목별 한도(1주택자 수도권·규제지역 1억 8,000만 원, 그 외 2억 원)와 임차보증금의 80% 등 중 적은 금액에 수도권·규제지역은 8/9를 곱해 보증한도를 정하고, 이를 보증비율로 나눈 범위에서 대출합니다. HUG 전세안심보증은 전세보증금의 80%, 지역 상한(수도권 4억 원·그 외 3억 2,000만 원, 1주택자는 2억 원), 이자 부담 40% 이내 금액 중 적은 금액에 보증비율을 곱해 보증합니다. SGI서울보증은 기관 자체 한도 공시를 확인하기 어려워, 이 계산기는 KB국민은행 SGI 보증 상품 안내(최고 5억 원, 보증금의 80% 이내, 1주택자 수도권·규제지역 2억 원)를 참고값으로 표시합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "계산 결과가 실제 대출 한도와 같나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "아닙니다. 이 계산기는 공개된 금융위원회·보증기관 자료를 바탕으로 한 참고용 정보 제공 도구입니다. 실제 보증 가능 여부·한도·금리·DSR은 거래 은행의 여신심사와 보증기관의 보증심사, 2027년 시행분 내규에 따라 달라집니다. 특히 HF의 상환능력별 한도, HUG의 전세보증금 반환보증 요건(주택가격×90%−선순위채권 등), 은행 자체 심사는 이 계산기에 반영되지 않았습니다."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#calculator">계산기로 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="전세대출 2027 계산기 홈">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" role="img" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#17458f"/><path d="M6.5 16.2 16 8l9.5 8.2v9.3H19v-6h-6v6H6.5z" fill="#fff"/><circle cx="23" cy="10" r="3.2" fill="#ffd166"/></svg>
+        </span>
+        <span class="brand-text">전세대출 2027 계산기</span>
+      </a>
+      <div class="header-meta">
+        <span class="badge badge-updated">기준일 2026.12.21</span>
+        <span class="badge badge-dday" id="dday">D-11</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 상단 AdSense 영역: 시각적 플레이스홀더 없이 여백만 예약 -->
+  <div class="ad-slot ad-slot-top container" id="ad-top" data-ad-slot="top" aria-hidden="true"></div>
+
+  <main id="top">
+    <section class="hero container" aria-labelledby="page-title">
+      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>2027.1.1 시행 · 금융위원회 2026.8.13 대책 기준</p>
+      <h1 id="page-title">1주택자 전세대출<br class="br-mobile"> 2027 보증비율·한도·DSR 통합 계산기</h1>
+      <p class="lede">
+        2027년 1월 1일부터 1주택자 전세대출 보증비율이 <strong>수도권·규제지역 80%→70%</strong>, <strong>그 외 지역 90%→80%</strong>로 내려갑니다.
+        보증비율 70%가 <strong>대출한도 70%</strong>를 뜻하지는 않습니다. 2026년과 2027년의 보증금액·은행 미보증 금액·기관별 한도·DSR을 함께 확인하세요.
+      </p>
+      <div class="hero-flags" aria-label="핵심 요약">
+        <span class="flag flag-blue">1주택자 80%→70% · 90%→80%</span>
+        <span class="flag">무주택자 비율 유지</span>
+        <span class="flag">비거주 1주택 신규·연장 제한</span>
+        <span class="flag">전세대출 이자상환분 DSR</span>
+      </div>
+    </section>
+
+    <div class="container layout">
+      <!-- ============ 입력 ============ -->
+      <section class="card calculator" id="calculator" aria-labelledby="calc-title">
+        <div class="card-head">
+          <h2 id="calc-title">내 조건 입력</h2>
+          <span class="badge badge-soft">실시간 계산</span>
+        </div>
+
+        <!-- 전세보증금 -->
+        <div class="field-group">
+          <div class="label-row">
+            <label class="field-label" for="deposit">전세보증금</label>
+            <div class="presets" role="group" aria-label="전세보증금 빠른 선택">
+              <button type="button" class="chip" data-deposit="20000">2억</button>
+              <button type="button" class="chip" data-deposit="30000">3억</button>
+              <button type="button" class="chip" data-deposit="50000">5억</button>
+            </div>
+          </div>
+          <div class="money-input money-input-lg">
+            <input id="deposit" type="number" inputmode="numeric" min="5000" max="100000" step="100" value="30000" aria-describedby="deposit-hint">
+            <span class="unit">만원</span>
+          </div>
+          <input id="deposit-range" class="range" type="range" min="5000" max="100000" step="100" value="30000" aria-label="전세보증금 조절">
+          <div class="field-foot">
+            <span id="deposit-hint" class="hint">= 3억 원</span>
+            <span class="hint">HF·HUG 일반보증 상한: 수도권 7억 · 그 외 5억</span>
+          </div>
+        </div>
+
+        <!-- 희망 대출금액 -->
+        <div class="field-group">
+          <div class="label-row">
+            <label class="field-label" for="loan">희망 대출금액</label>
+            <button type="button" class="link-btn" id="loan-max-btn">최대 참고한도로 맞추기</button>
+          </div>
+          <div class="money-input money-input-lg">
+            <input id="loan" type="number" inputmode="numeric" min="0" max="100000" step="100" value="20000" aria-describedby="loan-hint">
+            <span class="unit">만원</span>
+          </div>
+          <input id="loan-range" class="range" type="range" min="0" max="100000" step="100" value="20000" aria-label="희망 대출금액 조절">
+          <div class="field-foot">
+            <span id="loan-hint" class="hint">= 2억 원</span>
+            <div class="presets" role="group" aria-label="희망 대출금액 빠른 선택">
+              <button type="button" class="chip chip-sm" data-loan-ratio="0.8">보증금의 80%</button>
+              <button type="button" class="chip chip-sm" data-loan="10000">1억</button>
+              <button type="button" class="chip chip-sm" data-loan="20000">2억</button>
+              <button type="button" class="chip chip-sm" data-loan="30000">3억</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 지역 -->
+        <fieldset class="field-group">
+          <legend class="field-label">전세집 지역</legend>
+          <div class="segmented" role="group" data-field="region" aria-label="전세집 지역 선택">
+            <button type="button" class="seg-btn is-active" data-value="capital" aria-pressed="true">수도권·규제지역</button>
+            <button type="button" class="seg-btn" data-value="other" aria-pressed="false">그 외 지역</button>
+          </div>
+          <p class="hint">서울·경기·인천 또는 규제지역(투기지역·투기과열지구·조정대상지역)</p>
+        </fieldset>
+
+        <!-- 주택 수 -->
+        <fieldset class="field-group">
+          <legend class="field-label">세대 주택 수 <span class="legend-sub">부부 합산</span></legend>
+          <div class="segmented segmented-3" role="group" data-field="household" aria-label="세대 주택 수 선택">
+            <button type="button" class="seg-btn" data-value="none" aria-pressed="false">무주택</button>
+            <button type="button" class="seg-btn is-active" data-value="one" aria-pressed="true">1주택</button>
+            <button type="button" class="seg-btn" data-value="multi" aria-pressed="false">다주택</button>
+          </div>
+          <p class="hint">본인과 배우자(예정자 포함) 합산 주택 수</p>
+        </fieldset>
+
+        <!-- 1주택 세부 정보 -->
+        <div id="one-home-fields" class="one-home-fields">
+          <div class="sub-panel">
+            <p class="sub-panel-title">보유주택 정보 <span class="badge badge-soft">비거주 1주택 제한 판정</span></p>
+
+            <fieldset class="field-group field-group-tight">
+              <legend class="field-label">보유주택 유형</legend>
+              <div class="segmented" role="group" data-field="ownedType" aria-label="보유주택 유형 선택">
+                <button type="button" class="seg-btn is-active" data-value="apt" aria-pressed="true">아파트</button>
+                <button type="button" class="seg-btn" data-value="nonapt" aria-pressed="false">비아파트</button>
+              </div>
+            </fieldset>
+
+            <fieldset class="field-group field-group-tight">
+              <legend class="field-label">보유주택 소재지</legend>
+              <div class="segmented" role="group" data-field="ownedRegion" aria-label="보유주택 소재지 선택">
+                <button type="button" class="seg-btn is-active" data-value="capital" aria-pressed="true">수도권·규제지역</button>
+                <button type="button" class="seg-btn" data-value="other" aria-pressed="false">그 외 지역</button>
+              </div>
+              <p class="hint">보유주택 소재지는 2억 원 한도·보증비율과 무관합니다. 비거주 1주택 제한에만 적용됩니다.</p>
+            </fieldset>
+
+            <fieldset class="field-group field-group-tight">
+              <legend class="field-label">보유주택 거주 여부</legend>
+              <div class="radio-stack">
+                <label class="radio-card">
+                  <input type="radio" name="residence" value="living">
+                  <span class="radio-dot" aria-hidden="true"></span>
+                  <span class="radio-text"><strong>현재 거주 중</strong><small>보유주택에 살고 있음</small></span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="residence" value="lived" checked>
+                  <span class="radio-dot" aria-hidden="true"></span>
+                  <span class="radio-text"><strong>과거 거주한 적 있음</strong><small>지금은 다른 곳에 거주</small></span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="residence" value="never">
+                  <span class="radio-dot" aria-hidden="true"></span>
+                  <span class="radio-text"><strong>임대 중 · 부부 모두 실거주한 적 없음</strong><small>본인·배우자 모두 거주 이력 없음</small></span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="field-group field-group-tight">
+              <legend class="field-label">해당 주택 임차인</legend>
+              <div class="segmented" role="group" data-field="tenant" aria-label="임차인 유형 선택">
+                <button type="button" class="seg-btn is-active" data-value="other" aria-pressed="true">타인</button>
+                <button type="button" class="seg-btn" data-value="family" aria-pressed="false">직계존비속</button>
+              </div>
+              <p class="hint">본인·배우자의 직계존비속에게 임대한 경우 제한 대상에서 제외됩니다.</p>
+            </fieldset>
+          </div>
+        </div>
+
+        <!-- 대출 유형 / 적용 시점 -->
+        <div class="two-col">
+          <fieldset class="field-group field-group-tight">
+            <legend class="field-label">대출 유형</legend>
+            <div class="segmented" role="group" data-field="purpose" aria-label="대출 유형 선택">
+              <button type="button" class="seg-btn is-active" data-value="new" aria-pressed="true">신규</button>
+              <button type="button" class="seg-btn" data-value="renewal" aria-pressed="false">만기연장</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="field-group field-group-tight">
+            <legend class="field-label">적용 시점</legend>
+            <div class="segmented" role="group" data-field="timing" aria-label="적용 시점 선택">
+              <button type="button" class="seg-btn is-active" data-value="2027" aria-pressed="true">2027.1.1 이후</button>
+              <button type="button" class="seg-btn" data-value="2026" aria-pressed="false">2026.12.31 이전</button>
+            </div>
+          </fieldset>
+        </div>
+        <p class="hint hint-banner">‘2026.12.31 이전’은 임대차계약 체결 + 계약금 납부 증명 또는 금융회사 전산 접수 완료(또는 12.31까지 만기 도래) 등 경과조치 요건을 충족한 경우에만 종전 기준이 적용됩니다.</p>
+
+        <!-- 소득·DSR -->
+        <details class="optional-panel" id="income-panel" open>
+          <summary>
+            <span>소득·DSR 계산 <span class="summary-optional">선택</span></span>
+            <span class="summary-hint">입력하면 2027년 소득산정 변화와 DSR을 계산</span>
+          </summary>
+          <div class="optional-body">
+            <div class="three-col">
+              <div class="field-group field-group-tight">
+                <label class="field-label" for="income1">최근 1년 연소득</label>
+                <div class="money-input"><input id="income1" type="number" inputmode="numeric" min="0" step="100" placeholder="예: 6000"><span class="unit">만원</span></div>
+              </div>
+              <div class="field-group field-group-tight">
+                <label class="field-label" for="income2">직전 연도 연소득</label>
+                <div class="money-input"><input id="income2" type="number" inputmode="numeric" min="0" step="100" placeholder="예: 5000"><span class="unit">만원</span></div>
+              </div>
+              <div class="field-group field-group-tight">
+                <label class="field-label" for="income3">2년 전 연소득</label>
+                <div class="money-input"><input id="income3" type="number" inputmode="numeric" min="0" step="100" placeholder="예: 4800"><span class="unit">만원</span></div>
+              </div>
+            </div>
+            <div class="two-col">
+              <div class="field-group field-group-tight">
+                <label class="field-label" for="ratePct">대출금리 가정</label>
+                <div class="money-input"><input id="ratePct" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="4.0"><span class="unit">%</span></div>
+              </div>
+              <div class="field-group field-group-tight">
+                <label class="field-label" for="existingAnnual">기존 대출 연간 원리금</label>
+                <div class="money-input"><input id="existingAnnual" type="number" inputmode="numeric" min="0" step="10" value="0"><span class="unit">만원</span></div>
+              </div>
+            </div>
+            <p class="hint">세전 소득 기준입니다. 실제 인정소득은 은행이 증빙소득으로 산정합니다. 기존 대출이 없으면 0으로 두세요.</p>
+          </div>
+        </details>
+
+        <!-- 입력 카드 하단 실시간 요약 -->
+        <div class="mini-summary" id="mini-summary" aria-live="polite"></div>
+      </section>
+
+      <!-- ============ 결과 ============ -->
+      <div class="results-col" id="results">
+        <noscript>
+          <div class="notice notice-amber"><strong>JavaScript 안내</strong>이 계산기의 실시간 비교·한도·DSR 결과는 JavaScript를 켜야 표시됩니다. 아래 핵심 정리·타임라인·FAQ·출처는 JavaScript 없이도 읽을 수 있습니다.</div>
+        </noscript>
+      </div>
+    </div>
+
+    <!-- ============ 12/31 vs 1/1 타임라인 ============ -->
+    <section class="container section-block" id="timeline" aria-labelledby="timeline-title">
+      <div class="section-head">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>경과조치</p>
+        <h2 id="timeline-title">2026년 12월 31일 vs 2027년 1월 1일 — 내 계약은 어느 기준인가요?</h2>
+        <p class="section-lede">신규 대출은 2026년 12월 31일까지 계약금 납부를 증명하거나 은행 전산 접수를 마치면 종전 기준으로 심사받을 수 있습니다. 보증비율 축소는 보증기관 내규 개정 사항이라 기준일을 거래 은행·보증기관에 확인하는 것이 안전합니다.</p>
+      </div>
+
+      <div class="timeline-grid">
+        <article class="card timeline-card" id="timeline-2026">
+          <header class="timeline-head">
+            <span class="timeline-date">~ 2026.12.31</span>
+            <span class="badge badge-soft">종전 기준</span>
+          </header>
+          <h3>잔금·대출 실행 · 계약·접수 완료</h3>
+          <ul class="timeline-list">
+            <li><strong>1주택자 보증비율</strong> 수도권·규제지역 80% · 그 외 90%</li>
+            <li><strong>무주택자 보증비율</strong> 수도권·규제지역 80% · 그 외 90% (동일)</li>
+            <li><strong>비거주 1주택자</strong> 2027년 제한 대상 아님(다주택자 등 기존 제한은 유지)</li>
+            <li><strong>신규 대출</strong> 12.31까지 ① 임대차계약 체결 + 계약금 납부 증명 또는 ② 금융회사 전산상 대출 신청 접수 완료 시 종전 규정</li>
+            <li><strong>만기연장</strong> 2026.8.13~12.31 만기 도래 건은 종전 규정(연장하며 대출금액을 증액하면 변경 규정 적용)</li>
+            <li><strong>DSR 소득산정</strong> 현행(근로소득은 최근 1개년)</li>
+          </ul>
+        </article>
+
+        <article class="card timeline-card timeline-card-new" id="timeline-2027">
+          <header class="timeline-head">
+            <span class="timeline-date">2027.1.1 ~</span>
+            <span class="badge badge-brand">변경 기준</span>
+          </header>
+          <h3>신규 계약·대출 신청</h3>
+          <ul class="timeline-list">
+            <li><strong>1주택자 보증비율</strong> 수도권·규제지역 70% · 그 외 80%</li>
+            <li><strong>무주택자 보증비율</strong> 수도권·규제지역 80% · 그 외 90% (현행 유지)</li>
+            <li><strong>비거주 1주택자</strong> 3요건 모두 해당 시 보증 신규 취급·만기연장 원칙 제한(예외 5가지)</li>
+            <li><strong>HUG 공지(2026.12.18)</strong> 2027.1.1 이후 전월세계약을 체결한 보증 신청 건부터 적용</li>
+            <li><strong>DSR 소득산정</strong> 2027.1.25 시행 예정(금감원 2026.12.11 사전예고안, 의견수렴 중) — 20% 초과 2개년 · 30% 초과 2·3개년 중 작은 값</li>
+            <li><strong>전세대출 DSR</strong> 1주택자 수도권·규제지역은 이자상환분 반영(2025.10.29 시행 중)</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="notice notice-amber">
+        <strong>확인이 필요한 부분</strong>
+        <ul>
+          <li>보증비율 축소는 보증기관 내규 개정 사항입니다. 계약일·보증 신청일·대출 실행일 중 무엇을 기준으로 하는지, 기존 대출 연장 시 어떤 비율이 적용되는지는 2026.12.21 기준 공개 내규로 확인되지 않았습니다. 거래 은행·보증기관에 서면으로 확인하세요.</li>
+          <li>묵시적 갱신은 은행연합회 실무 Q&amp;A(2026.11.30 배포, 보도 기준)에서 새 계약 시작일의 2개월 전을 갱신계약 체결일로 봅니다. 예: 2027.2.15 만기 → 새 계약 2.16 시작 → 체결일 2026.12.16으로 보아 종전 기준 적용 가능. 별도 계약서가 없는 만큼 은행이 어떤 자료로 확인하는지는 시행 전 쟁점으로 남아 있습니다.</li>
+          <li>은행 상담만 받은 상태는 전산 접수 완료와 다릅니다. 계약금은 실제 납부(이체·영수증) 사실을 증빙해야 합니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 핵심 설명 ============ -->
+    <section class="container section-block" id="guide" aria-labelledby="guide-title">
+      <div class="section-head">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>핵심 정리</p>
+        <h2 id="guide-title">2027년 전세대출, 이것만은 구분하세요</h2>
+      </div>
+      <div class="guide-grid">
+        <article class="card guide-card">
+          <span class="guide-num">01</span>
+          <h3>보증비율 ≠ 대출한도</h3>
+          <p>보증비율은 대출금 중 보증기관이 책임지는 몫입니다. 80%→70% 인하는 같은 대출에서 보증이 줄고 은행 자기 부담이 늘어나는 것이지, 대출 한도가 70%로 깎이는 것이 아닙니다.</p>
+        </article>
+        <article class="card guide-card">
+          <span class="guide-num">02</span>
+          <h3>1주택자 전체 적용 vs 비거주 제한</h3>
+          <p>보증비율 인하는 1주택자 전체에 적용됩니다. 비거주 1주택자 제한은 ① 수도권·규제지역 아파트 보유 ② 임대 중 ③ 부부 모두 실거주 이력 없음 — 세 요건을 모두 채운 경우에만 적용됩니다.</p>
+        </article>
+        <article class="card guide-card">
+          <span class="guide-num">03</span>
+          <h3>한도는 2억 원 일원화 유지</h3>
+          <p>2025.9.8부터 1주택자가 수도권·규제지역에서 받는 전세대출은 HF·HUG·SGI 모두 최대 2억 원입니다. 2027년 비율 인하로 이 2억 원 상한이 자동으로 줄어드는 것은 아닙니다.</p>
+        </article>
+        <article class="card guide-card">
+          <span class="guide-num">04</span>
+          <h3>전세대출도 DSR</h3>
+          <p>1주택자가 수도권·규제지역에서 받는 전세대출은 이자상환분이 DSR에 반영됩니다(2025.10.29~). 2027년에는 소득이 크게 오른 해의 인정소득을 2~3년 평균으로 낮춰 잡습니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="container section-block" id="faq" aria-labelledby="faq-title">
+      <div class="section-head">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>자주 묻는 질문</p>
+        <h2 id="faq-title">FAQ</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>2027년 1월 1일부터 전세대출에서 무엇이 바뀌나요?</summary>
+          <div class="faq-answer">
+            <p>금융위원회 「부동산 시장 안정을 위한 금융 종합대책」(2026.8.13)에 따라 2027년 1월 1일부터 ① 1주택자 전세대출 보증비율이 수도권·규제지역 80%→70%, 그 외 지역 90%→80%로 내려가고, ② 부부 합산 1주택자로서 수도권·규제지역 아파트를 보유·임대 중이면서 본인과 배우자 모두 그 집에 실거주한 적이 없는 ‘투기적 목적의 비거주 1주택자’는 전세대출 보증의 신규 취급과 만기 연장이 원칙적으로 제한됩니다. 무주택자의 보증비율은 수도권·규제지역 80%, 그 외 지역 90%로 현행과 같습니다. HF·HUG·SGI 세 기관에 공통 적용되며 보증기관 내규 개정 방식입니다.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>보증비율 70%는 대출한도가 70%로 줄어든다는 뜻인가요?</summary>
+          <div class="faq-answer">
+            <p>아닙니다. 보증비율은 대출금 중 보증기관이 은행에 대해 책임지는 몫의 비율입니다. 대출 2억 원을 빌리면 보증비율 80%(2026년)에는 보증 1억 6,000만 원·은행 몫 4,000만 원이지만, 70%(2027년)에는 보증 1억 4,000만 원·은행 몫 6,000만 원이 됩니다. 대출 원금 2억 원이 1억 4,000만 원으로 줄어드는 것이 아니며, 실제 한도는 보증금의 80% 한도, 기관별 보증한도(1주택자 수도권·규제지역 정책상 상한 2억 원 등), 소득·DSR 심사로 정해집니다. 다만 보증기관이 책임지는 몫이 줄어 은행의 자기 부담이 커지므로 여신심사가 강화되거나 금리·한도 조건이 달라질 수 있습니다.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>무주택자도 보증비율이 내려가나요?</summary>
+          <div class="faq-answer">
+            <p>아니요. 무주택자는 수도권·규제지역 80%, 그 외 지역 90%로 현행 비율이 유지됩니다. 비거주 1주택자 보증 제한도 무주택자에게는 적용되지 않습니다.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>비거주 1주택자 보증 제한 대상은 정확히 누구인가요?</summary>
+          <div class="faq-answer">
+            <p>① 부부 합산 기준 수도권·규제지역 내 아파트를 보유한 1주택자, ② 해당 주택을 임대차 중(본인이나 배우자의 직계존비속에게 임대한 경우 제외), ③ 본인과 배우자 모두 해당 주택에 실거주한 적이 없는 경우 — 세 요건에 모두 해당해야 합니다. 하나라도 해당하지 않으면 제한 대상이 아닙니다. 하루라도 실거주한 이력이 있으면 제외됩니다. 금융위 FAQ는 보유 주택에 실거주하다가 직장 이동·부모 봉양 등(자녀 교육 등 사정 포함)으로 비거주하게 된 경우 규제 대상이 아니라고 설명합니다. 비아파트(빌라·오피스텔 등)는 보유주택 제한 대상이 아니지만, 보증비율 축소는 주택 유형과 관계없이 1주택자 전체에 적용됩니다.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>비거주 1주택자 제한 대상이어도 허용되는 예외 사유가 있나요?</summary>
+          <div class="faq-answer">
+            <p>① 법적 의무에 따라 실거주가 예정된 경우(신규·연장 허용), ② 임대차계약 승계 조건부 매수 후 승계 계약이 종료되지 않은 경우(승계 계약 종료일까지 연장 허용), ③ 임대인의 보증금 미반환 등으로 전세대출 상환에 어려움이 있는 경우(연장 허용), ④ 임대차계약 종료에 따라 퇴거 예정이나 일정 조정이 필요한 경우(6개월 내 단기 연장 허용), ⑤ 그 밖에 비거주 사유의 불가피성이 명백하다고 금융회사 여신심사위원회가 인정하는 경우(신규·연장 허용)가 있습니다. 인정 여부는 거래 은행과 보증기관 심사에 따라 달라집니다.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>2026년 12월 31일 잔금·대출 실행과 2027년 1월 1일 이후는 어떻게 다른가요?</summary>
+          <div class="faq-answer">
+            <p>금융위원회 행정지도상 2026년 12월 31일까지 임대차계약을 체결하고 계약금을 납부한 사실을 증명하거나 금융회사 전산상 대출 신청 접수를 완료하면 종전 기준(1주택자 80%·90%)으로 심사받을 수 있습니다. 만기연장은 2026년 8월 13일부터 12월 31일 사이 만기 도래 건이 종전 기준이며, 연장하면서 대출금액을 증액하면 변경 기준이 적용됩니다. 다만 보증비율 축소는 보증기관 내규 개정 사항이라 계약일·보증 신청일·실행일 중 어느 날짜가 기준인지는 기관 내규와 은행 심사로 정해지므로, HUG 공지(2026.12.18)처럼 ‘2027년 1월 1일 이후 전월세계약을 체결한 보증 신청 건’을 적용대상으로 안내한 기관도 있습니다. 거래 은행·보증기관에 서면으로 확인하는 것이 안전합니다.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>1주택자 전세대출도 DSR이 적용되나요?</summary>
+          <div class="faq-answer">
+            <p>네. 2025년 10월 29일부터 1주택자(보유주택 소재지 무관)가 수도권·규제지역에서 임차인으로서 전세대출을 받으면 전세대출의 이자상환분이 차주의 DSR에 반영됩니다. 전세대출 원금은 반영하지 않고 이자상환분만 반영하며, 은행권 DSR 상한은 40%, 2금융권은 50%입니다. 정책대출(버팀목 등)은 제외됩니다. 무주택자와 그 외 지역은 현행 기준으로 전세대출 DSR이 적용되지 않지만, 향후 단계적 확대 방안이 검토되고 있습니다.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>2027년 DSR 소득산정 기준은 어떻게 바뀌나요?</summary>
+          <div class="faq-answer">
+            <p>금융위원회 8·13 대책은 모든 소득을 원칙적으로 최근 1개년으로 산정하되 소득상승률이 20%를 초과하면 최근 2개년 평균, 30%를 초과하면 최근 3개년 평균으로 산정한다고 발표했습니다(2027년 1월 시행). 이어 금융감독원이 2026년 12월 11일 사전예고한 은행업감독업무시행세칙 개정안은 시행 예정일을 2027년 1월 25일로 하고, 최근 1년 소득이 직전 연도보다 20% 초과 증가하면 2개년 평균, 30% 초과 증가하면 2개년 평균과 3개년 평균 중 작은 금액을 쓰도록 했습니다(의견수렴 2026.12.31까지, 확정 전). 소득이 감소한 경우에는 최근 1개년 소득으로 보수적으로 심사합니다. 정확한 상승률 산식과 세부 적용은 확정 공고와 금융회사 안내로 확인해야 합니다.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>HF·HUG·SGI의 1주택자 전세대출 한도는 각각 어떻게 되나요?</summary>
+          <div class="faq-answer">
+            <p>2025년 9월 8일부터 1주택자가 수도권·규제지역에서 받는 전세대출 한도는 HF·HUG·SGI 모두 최대 2억 원으로 일원화되었습니다. HF 일반전세자금보증은 보증과목별 한도(1주택자 수도권·규제지역 1억 8,000만 원, 그 외 2억 원)와 임차보증금의 80% 등 중 적은 금액에 수도권·규제지역은 8/9를 곱해 보증한도를 정하고, 이를 보증비율로 나눈 범위에서 대출합니다. HUG 전세안심보증은 전세보증금의 80%, 지역 상한(수도권 4억 원·그 외 3억 2,000만 원, 1주택자는 2억 원), 이자 부담 40% 이내 금액 중 적은 금액에 보증비율을 곱해 보증합니다. SGI서울보증은 기관 자체 한도 공시를 확인하기 어려워, 이 계산기는 KB국민은행 SGI 보증 상품 안내(최고 5억 원, 보증금의 80% 이내, 1주택자 수도권·규제지역 2억 원)를 참고값으로 표시합니다.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>계산 결과가 실제 대출 한도와 같나요?</summary>
+          <div class="faq-answer">
+            <p>아닙니다. 이 계산기는 공개된 금융위원회·보증기관 자료를 바탕으로 한 참고용 정보 제공 도구입니다. 실제 보증 가능 여부·한도·금리·DSR은 거래 은행의 여신심사와 보증기관의 보증심사, 2027년 시행분 내규에 따라 달라집니다. 특히 HF의 상환능력별 한도, HUG의 전세보증금 반환보증 요건(주택가격×90%−선순위채권 등), 은행 자체 심사는 이 계산기에 반영되지 않았습니다.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ 출처 / 면책 ============ -->
+    <section class="container section-block" id="sources" aria-labelledby="sources-title">
+      <div class="card sources-card">
+        <div class="card-head">
+          <h2 id="sources-title">기준 출처 및 유의사항</h2>
+          <span class="badge badge-updated">최종 업데이트 2026.12.21</span>
+        </div>
+
+        <div class="disclaimer">
+          <strong>면책 고지</strong>
+          <p>이 사이트는 공개된 금융위원회·보증기관 자료를 바탕으로 한 <strong>정보 제공 목적의 참고 계산기</strong>입니다. 금융 자문, 대출 권유, 보증 승인을 의미하지 않습니다. 실제 보증 가능 여부·한도·금리·DSR은 거래 은행의 여신심사와 보증기관(HF·HUG·SGI)의 보증심사, 2027년 시행분 내규에 따라 달라집니다. 계산 결과는 소득·DSR·은행 자체 심사, 기존 보증잔액, 선순위채권, 주택가격, 신용도 등을 모두 반영하지 않은 참고값입니다.</p>
+        </div>
+
+        <h3 class="source-subtitle">공식 자료</h3>
+        <ol class="source-list">
+          <li>금융위원회 보도자료 「수도권 23만호+α 추가 공급, 주택 공급 촉진 및 청년 등 실수요자 금융지원 강화」 및 첨부 「부동산 시장 안정을 위한 금융 종합대책」(2026.8.13) — <a href="https://www.fsc.go.kr/no010101/87517" target="_blank" rel="noopener noreferrer">fsc.go.kr/no010101/87517</a> · <a href="https://www.fsc.go.kr/comm/getFile?srvcId=BBSTY1&amp;upperNo=87517&amp;fileTy=ATTACH&amp;fileNo=3" target="_blank" rel="noopener noreferrer">대책 PDF(9~11, 19쪽)</a></li>
+          <li>금융위원회 「부동산 시장 안정을 위한 금융 종합대책 FAQ」(2026.8.13) — <a href="https://www.fsc.go.kr/comm/getFile?srvcId=BBSTY1&amp;upperNo=87517&amp;fileTy=ATTACH&amp;fileNo=6" target="_blank" rel="noopener noreferrer">FAQ 파일</a></li>
+          <li>금융위원회 카드뉴스 「부동산 시장 안정을 위한 금융 종합대책 2」(2026.8.13) — <a href="https://www.fsc.go.kr/no040101?cnId=3374" target="_blank" rel="noopener noreferrer">fsc.go.kr/no040101?cnId=3374</a> · 대한민국 정책브리핑(2026.8.14) — <a href="https://www.korea.kr/multi/visualNewsView.do?newsId=148970085" target="_blank" rel="noopener noreferrer">korea.kr</a></li>
+          <li>금융위원회 보도참고자료 「「주택공급 확대방안」 관련 「긴급 가계부채 점검회의」 개최」(2025.9.7) — 1주택자 수도권·규제지역 전세대출한도 2억 원 일원화 — <a href="https://www.fsc.go.kr/po010101/85253" target="_blank" rel="noopener noreferrer">fsc.go.kr/po010101/85253</a></li>
+          <li>금융위원회 보도자료 「「주택시장 안정화 대책」 관련 「긴급 가계부채 점검회의」 개최」(2025.10.15) — 1주택자 전세대출 이자상환분 DSR 반영(2025.10.29 시행) — <a href="https://www.fsc.go.kr/no010101/85432" target="_blank" rel="noopener noreferrer">fsc.go.kr/no010101/85432</a> · 정책 FAQ — <a href="https://www.fsc.go.kr/po020201/85518" target="_blank" rel="noopener noreferrer">fsc.go.kr/po020201/85518</a></li>
+          <li>금융위원회 보도자료 「「긴급 가계부채 점검회의」를 개최하여 수도권 중심의 「가계부채 관리 강화 방안」 발표」(2025.6.27) — 수도권·규제지역 보증비율 90%→80%(2025.7.21 시행, 여신심사 강화 유도) — <a href="https://www.fsc.go.kr/no010101/84824" target="_blank" rel="noopener noreferrer">fsc.go.kr/no010101/84824</a></li>
+          <li>금융위원회 행정지도 「주택담보대출에 대한 리스크 관리 기준」(2026.8.31 시행분 게시) — 경과조치·비거주 1주택자 기준 — <a href="https://better.fsc.go.kr/fsc_new/status/adminMap/OpertnDetail.do?muNo=145&amp;postNo=4918&amp;stNo=11" target="_blank" rel="noopener noreferrer">better.fsc.go.kr</a></li>
+          <li>금융감독원 「은행업감독업무시행세칙」 개정 사전예고(2026.12.11, 의견수렴 ~12.31, 2027.1.25 시행 예정) — DSR 소득산정 기준 — <a href="https://ombudsman.kotra.or.kr/ob-kr/ob/i-2620/lgsltn/front/gv-detail.do?tmatt_no=0000084755" target="_blank" rel="noopener noreferrer">입법예고 안내(옴부즈만)</a></li>
+          <li>한국주택금융공사(HF) 일반전세자금보증 상품 안내 — <a href="https://www.hf.go.kr/ko/sub02/sub02_01_02.do" target="_blank" rel="noopener noreferrer">hf.go.kr/ko/sub02/sub02_01_02.do</a></li>
+          <li>주택도시보증공사(HUG) 전세안심보증(전세금안심대출보증) 상품 안내 — <a href="https://www.khug.or.kr/hug/web/ig/dl/igdl000001.jsp" target="_blank" rel="noopener noreferrer">khug.or.kr/hug/web/ig/dl/igdl000001.jsp</a> · 공지사항 「「’26.8.13 대책」 전세대출보증 관련 조치 시행」(2026.12.18) — <a href="https://www.khug.or.kr/khmb/m/cc/nn/ccnn000002.jsp?idx=38832&amp;tabIdx=1" target="_blank" rel="noopener noreferrer">khug.or.kr 공지</a></li>
+          <li>KB국민은행 「KB 플러스 전세자금대출」(서울보증보험 보증) 상품 안내(2026.12.21 조회) — SGI 참고 한도 — <a href="https://obank.kbstar.com/quics?QSL=F&amp;cc=b104363%3Ab104516&amp;isNew=N&amp;page=C103507&amp;prcode=LN20000041" target="_blank" rel="noopener noreferrer">obank.kbstar.com</a></li>
+        </ol>
+
+        <h3 class="source-subtitle">미확인·확인 전 항목</h3>
+        <ul class="source-list source-list-plain">
+          <li><strong>HF·HUG·SGI 2027년 시행분 내규 원문</strong>: 계약일·보증 신청일·실행일 중 보증비율 적용 기준일, 기존 대출 연장 시 적용 비율, HF 보증과목별 한도 개정 여부는 2026.12.21 기준 공개 문서로 확인되지 않았습니다.</li>
+          <li><strong>SGI서울보증 자체 한도</strong>: 기관 공시를 확인하지 못해 KB국민은행 상품 안내를 참고값으로 표시했습니다. 은행·SGI 심사에 따라 달라집니다.</li>
+          <li><strong>DSR 소득산정 세부 산식</strong>: 금융위 8·13 대책은 20% 초과 시 2개년, 30% 초과 시 3개년 평균으로 발표했고, 금감원 12·11 사전예고안은 시행일 2027.1.25, 30% 초과 시 2·3개년 평균 중 작은 값으로 구체화했습니다. 의견수렴 중으로 확정 전입니다.</li>
+          <li><strong>묵시적 갱신 2개월 기준</strong>: 은행연합회 실무 Q&amp;A(2026.11.30 배포)를 보도한 내용 기준이며, 공개 문서 원문은 확인하지 못했습니다.</li>
+          <li><strong>HF 상환능력별 한도·HUG 반환보증 요건·은행 자체 심사</strong>: 이 계산기에 반영하지 않았습니다.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- 하단 AdSense 영역: 시각적 플레이스홀더 없이 여백만 예약 -->
+  <div class="ad-slot ad-slot-bottom container" id="ad-bottom" data-ad-slot="bottom" aria-hidden="true"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>전세대출 2027 계산기</strong>
+        <p>정보 제공 목적 · 실제 한도는 은행·보증기관 심사 기준을 따릅니다.</p>
+      </div>
+      <p class="footer-meta">기준일 2026-12-21 · 금융위원회 2026.8.13 대책 및 HF·HUG 보증기관 공시 기준<br>이 페이지의 계산 결과는 참고용이며 법적·금융 자문이 아닙니다.</p>
+    </div>
+  </footer>
+
+  <script src="calc.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

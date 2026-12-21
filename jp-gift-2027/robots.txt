@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# 公開ドメイン: https://yukio34294-dot.github.io/jp-gift-2027/
+Sitemap: https://yukio34294-dot.github.io/jp-gift-2027/sitemap.xml
