@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# 배포 도메인: https://yukio34294-dot.github.io/kbo-2027/
+Sitemap: https://yukio34294-dot.github.io/kbo-2027/sitemap.xml

@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>2027 KBO 우리 팀 예상 라인업 빌더 | 스토브리그 반영 라인업·선발 로테이션 카드</title>
+  <meta name="description" content="2026-12-21 스토브리그 기준 KBO 10개 구단 최신 로스터로 2027 예상 라인업과 5선발 로테이션을 짜고, 인스타그램·X·커뮤니티용 1080×1350 카드 이미지(PNG)로 저장·공유하세요. 클릭 편집, 외국인 영입 예정 자리 표시, 링크 공유 지원.">
+  <meta name="keywords" content="2027 KBO, KBO 예상 라인업, 2027 라인업 짜기, KBO 스토브리그, 선발 로테이션, 라인업 카드, 야구 라인업 빌더, KIA 라인업, 삼성 라인업, LG 라인업, 두산 라인업, KT 라인업, SSG 라인업, 롯데 라인업, 한화 라인업, NC 라인업, 키움 라인업">
+  <meta name="author" content="2027 KBO 라인업 빌더">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#EA0029">
+  <meta name="date" content="2026-12-21">
+  <!-- 배포 도메인: https://yukio34294-dot.github.io/kbo-2027/ -->
+  <link rel="canonical" href="https://yukio34294-dot.github.io/kbo-2027/">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="2027 KBO 라인업 빌더">
+  <meta property="og:title" content="2027 KBO 우리 팀 예상 라인업 빌더 | 라인업·선발 로테이션 카드">
+  <meta property="og:description" content="2026-12-21 스토브리그 반영! 10개 구단 로스터로 2027 예상 라인업을 짜고 1080×1350 카드 PNG로 저장·공유하세요.">
+  <meta property="og:url" content="https://yukio34294-dot.github.io/kbo-2027/">
+  <meta property="og:image" content="https://yukio34294-dot.github.io/kbo-2027/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="2027 KBO 우리 팀 예상 라인업 &amp; 선발 로테이션 카드 빌더">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="2027 KBO 우리 팀 예상 라인업 빌더">
+  <meta name="twitter:description" content="10개 구단 스토브리그 최신 로스터로 2027 예상 라인업을 짜고 카드 PNG로 공유하세요.">
+  <meta name="twitter:image" content="https://yukio34294-dot.github.io/kbo-2027/og-image.png">
+
+  <!-- 구조화 데이터: WebApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2027 KBO 우리 팀 예상 라인업 & 선발 로테이션 카드 빌더",
+    "url": "https://yukio34294-dot.github.io/kbo-2027/",
+    "description": "2026년 12월 21일 KBO 스토브리그 기준 10개 구단 최신 로스터로 2027시즌 예상 라인업(1~9번·포지션)과 1~5선발·마무리·필승조를 편집하고, 1080×1350 카드 이미지(PNG)로 저장·링크 공유하는 무료 웹 도구입니다.",
+    "applicationCategory": "SportsApplication",
+    "operatingSystem": "All",
+    "browserRequirements": "JavaScript",
+    "inLanguage": "ko-KR",
+    "isAccessibleForFree": true,
+    "datePublished": "2026-12-21",
+    "dateModified": "2026-12-21",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "KRW"
+    },
+    "featureList": [
+      "KBO 10개 구단 선택 및 구단 컬러 테마",
+      "2026-12-21 스토브리그 반영 구단별 기본 예상 라인업·5선발 프리셋",
+      "타순 1~9번·포지션 편집, 위/아래 이동, 좌/우/양 타석·투구 손 표시",
+      "1~5선발·마무리·필승조 편집 및 직접 선수 추가",
+      "야구장 그라운드 수비 위치 실시간 시각화",
+      "HTML5 Canvas 1080×1350 카드 이미지(PNG) 다운로드",
+      "백엔드 없는 URL 해시 라인업 공유"
+    ]
+  }
+  </script>
+  <!-- 구조화 데이터: FAQPage (research/render_static.py가 본문 FAQ와 함께 생성) -->
+    <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "2027 KBO 예상 라인업은 언제 기준 데이터인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "2026년 12월 21일 기준입니다. 2026 시즌 정규시즌 기록(kbo-dashboard.co.kr)과 2026~2027 스토브리그 공식 발표·KBO 공시 보도(kbonote.com 12월 21일 12시 정리, 구단 발표)를 반영했습니다. 이후 이적·영입은 ‘직접 선수 추가’로 반영하세요."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "아직 확정되지 않은 외국인 선수 자리는 어떻게 표시되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "KT(외국인 투수 1자리), 한화(외국인 타자 1자리), 두산(외국인 투수·타자 각 1자리), NC(외국인 투수 1자리)는 ‘외국인 투수(영입 예정)’처럼 표시했습니다. 슬롯을 눌러 실제 선수로 바꾸거나 ‘직접 선수 추가’로 이름을 넣을 수 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "만든 라인업을 친구에게 공유하려면 어떻게 하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "‘링크 복사’를 누르면 라인업·로테이션·코멘트가 URL 해시(#p=…)에 압축 인코딩되어 들어갑니다. 그 링크를 열면 같은 구단·선수·타순·코멘트가 그대로 복원됩니다. 서버에 저장되지 않습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "카드 이미지는 어떤 규격인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "1080×1350 픽셀(4:5 세로) PNG입니다. 인스타그램 피드·스토리, X(트위터), 디시·펨코 같은 커뮤니티에 올리기 좋은 비율이며, 구단 컬러 배경·그라운드 포지션·타순·선발 로테이션·코멘트·사이트 워터마크가 함께 들어갑니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "선수 추가나 포지션 변경, 타순 이동도 되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "됩니다. 타순 행의 선수 이름(또는 그라운드 마커)을 누르면 로스터 풀이 열리고, 클릭으로 교체됩니다. ▲▼ 버튼으로 타순을 위아래로 옮기고, 포지션 칸에서 C/1B/2B/3B/SS/LF/CF/RF/DH를 바꿀 수 있습니다(이미 쓰인 포지션을 고르면 두 자리가 맞바뀝니다). 로스터에 없는 선수는 ‘직접 선수 추가’로 타자·투수를 만들어 넣고 타석/투구 손까지 지정할 수 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "선수 기록과 실제 로스터가 100% 같은가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "아니요. 이 도구는 팬 재미용 예상 라인업 빌더입니다. 2026 정규시즌 공식 기록과 12월 21일까지의 공식 발표·보도를 기준으로 했지만, 이후 계약·트레이드·부상·군 입대 등으로 달라질 수 있습니다."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#editor">라인업 편집기로 바로가기</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-ball" aria-hidden="true">⚾</span>
+        <div>
+          <p class="brand-title">2027 KBO 라인업 빌더</p>
+          <p class="brand-sub">우리 팀 예상 라인업 &amp; 선발 로테이션 카드</p>
+        </div>
+      </div>
+      <p class="asof">기준일 <time datetime="2026-12-21">2026.12.21</time> 스토브리그</p>
+    </div>
+  </header>
+
+  <!-- 애드센스 상단 광고 영역 (비어 있음) -->
+  <div id="ad-top" class="ad-slot" aria-hidden="true"></div>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <h1 id="page-title">2027 KBO 우리 팀 예상 라인업 &amp; 선발 로테이션 카드 빌더</h1>
+      <p class="lead">2026-12-21 스토브리그까지 반영한 <strong>KBO 10개 구단 최신 로스터</strong>로 2027시즌 예상 라인업을 짜고, 인스타그램·X·디시·펨코·오픈채팅에 바로 올릴 수 있는 <strong>세로 카드 이미지(1080×1350 PNG)</strong>로 저장하세요. <strong>링크 복사</strong> 한 번이면 친구에게도 같은 라인업이 그대로 열립니다.</p>
+      <ul class="hero-points">
+        <li>10개 구단 · 구단 대표 컬러 테마</li>
+        <li>타순 1~9번 + 포지션 + 좌/우/양 표시</li>
+        <li>1~5선발 + 마무리 + 필승조</li>
+        <li>가입·설치 없이 브라우저에서 바로</li>
+      </ul>
+    </section>
+
+    <section class="builder" id="editor" aria-label="라인업 편집기">
+      <div class="team-picker-wrap">
+        <h2 class="section-label">1. 응원 구단 선택</h2>
+        <div id="team-picker" class="team-picker" role="group" aria-label="KBO 10개 구단 선택"></div>
+      </div>
+
+      <div class="team-banner" id="team-banner">
+        <h2 id="team-name">KIA 타이거즈</h2>
+        <p id="team-result" class="tb-result"></p>
+        <p id="team-note" class="tb-note"></p>
+        <details class="tb-moves" open>
+          <summary>2026-2027 스토브리그 이동 (2026.12.21 기준)</summary>
+          <ul id="team-moves"></ul>
+        </details>
+      </div>
+
+      <div class="builder-grid">
+        <div class="col col-visual">
+          <section class="panel field-panel" aria-label="수비 위치 시각화">
+            <h3 class="panel-title">그라운드 배치 <span class="panel-sub">마커를 눌러도 선수 교체</span></h3>
+            <div class="field" id="field">
+              <svg class="field-svg" viewBox="0 0 360 300" role="img" aria-label="야구장 다이아몬드">
+                <path class="f-out" d="M180,246 L44,158 Q180,40 316,158 Z"/>
+                <path class="f-in" d="M180,246 L232,196 L180,146 L128,196 Z"/>
+                <line class="f-foul" x1="180" y1="246" x2="60" y2="164"/>
+                <line class="f-foul" x1="180" y1="246" x2="300" y2="164"/>
+                <circle class="f-mound" cx="180" cy="196" r="7"/>
+                <rect class="f-base" x="227" y="191" width="10" height="10" transform="rotate(45 232 196)"/>
+                <rect class="f-base" x="175" y="141" width="10" height="10" transform="rotate(45 180 146)"/>
+                <rect class="f-base" x="123" y="191" width="10" height="10" transform="rotate(45 128 196)"/>
+                <polygon class="f-home" points="171,241 189,241 189,249 180,257 171,249"/>
+              </svg>
+              <div id="field-markers" class="field-markers"></div>
+              <button type="button" id="field-dh" class="field-dh" data-action="pick-lineup" data-index="0" aria-label="지명타자 변경"></button>
+            </div>
+            <p id="field-caption" class="field-caption"></p>
+          </section>
+
+          <section class="panel preview-panel" aria-label="카드 미리보기">
+            <h3 class="panel-title">카드 미리보기 <span class="panel-sub">1080×1350 · PNG</span></h3>
+            <div class="card-frame">
+              <canvas id="card-canvas" width="1080" height="1350" aria-label="2027 예상 라인업 카드 미리보기"></canvas>
+            </div>
+            <div class="action-bar">
+              <button type="button" id="btn-download" class="btn btn-primary">PNG 다운로드</button>
+              <button type="button" id="btn-copy" class="btn btn-ghost">링크 복사</button>
+              <button type="button" id="btn-reset" class="btn btn-ghost">기본값</button>
+            </div>
+          </section>
+        </div>
+
+        <div class="col col-edit">
+          <section class="panel" aria-label="타순 편집">
+            <h3 class="panel-title">2. 타순 <span class="panel-sub">선수를 누르면 교체 · ▲▼로 순서 변경</span></h3>
+            <ol id="lineup-list" class="slot-list"></ol>
+          </section>
+
+          <section class="panel" aria-label="투수진 편집">
+            <h3 class="panel-title">3. 선발 로테이션 · 불펜 <span class="panel-sub">1~5선발 + 마무리 + 필승조</span></h3>
+            <ul id="pitcher-list" class="slot-list"></ul>
+          </section>
+
+          <section class="panel" aria-label="한 줄 코멘트">
+            <h3 class="panel-title">4. 2027 예상 한 줄 코멘트</h3>
+            <label class="sr-only" for="comment-input">한 줄 코멘트 입력</label>
+            <input id="comment-input" class="comment-input" type="text" maxlength="60" placeholder="예: 우승 도전 라인업!" autocomplete="off">
+            <div class="comment-row">
+              <span id="comment-count" class="comment-count">0 / 60</span>
+              <button type="button" id="btn-preset-comment" class="btn btn-small">이 구단 추천 코멘트</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="howto" aria-labelledby="howto-title">
+      <h2 id="howto-title">이렇게 사용하세요</h2>
+      <ol class="steps">
+        <li><strong>구단 선택</strong> — 응원 팀을 누르면 2026-12-21 스토브리그가 반영된 기본 예상 라인업·로테이션이 불러와집니다.</li>
+        <li><strong>라인업 다듬기</strong> — 타순 선수나 그라운드 마커를 눌러 로스터 풀에서 교체하고, ▲▼로 타순을 바꾸고, 포지션 칸에서 수비 위치를 바꿉니다. FA·트레이드·외국인 영입 가정 선수는 <em>직접 선수 추가</em>로 넣을 수 있습니다.</li>
+        <li><strong>카드로 저장·공유</strong> — 코멘트를 넣고 <em>PNG 다운로드</em>로 1080×1350 카드를 저장하거나, <em>링크 복사</em>로 같은 라인업을 친구에게 보여주세요.</li>
+      </ol>
+    </section>
+
+    <section class="team-guide" id="team-guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">구단별 2027 스토브리그 정리 (2026-12-21 기준)</h2>
+      <p class="section-lead">각 구단의 FA 이적·잔류, 트레이드, 외국인·아시아쿼터 영입·결별, 전역·복귀 소식을 정리했습니다. 아래 내용이 기본 예상 라인업에 반영되어 있습니다. 구단 공식 발표와 KBO 공시 보도를 기준으로 했으며, 이후 계약·이적으로 달라질 수 있습니다.</p>
+      <div class="team-guide-grid">
+    <article class="guide-card" id="guide-KIA">
+    <h3><span class="guide-badge" style="background:#EA0029;color:#FFFFFF">KIA</span> KIA 타이거즈</h3>
+    <p class="guide-result">2026 3위 (79승 63패 2무) · 준PO 3-0 → PO 2-3</p>
+    <ul class="guide-moves">
+    <li class="move-in"><span class="move-tag">영입</span><span class="move-body"><strong>홍창기 영입</strong> — LG → KIA FA · 4년 최대 100억 (12.10)</span></li>
+    <li class="move-keep"><span class="move-tag">잔류</span><span class="move-body"><strong>김태군·전상현 잔류</strong> — 김태군 3년 25억 · 전상현 비FA 4년 56억</span></li>
+    <li class="move-keep"><span class="move-tag">잔류</span><span class="move-body"><strong>외국인 4인 전원 재계약</strong> — 네일 180만 · 올러 150만 · 카스트로 130만 · 시라카와 20만</span></li>
+    <li class="move-out"><span class="move-tag">이탈</span><span class="move-body"><strong>김호령 이적</strong> — KIA → 키움 FA · 4년 최대 55억 (12.20)</span></li>
+    <li class="move-out"><span class="move-tag">이탈</span><span class="move-body"><strong>박민 이적</strong> — 홍창기 보상선수로 LG 이전 (12.18)</span></li>
+    <li class="move-etc"><span class="move-tag">기타</span><span class="move-body"><strong>상무 입대·보류 제외</strong> — 정해영·한재승·윤도현 상무 입대(12.7) · 김대유 등 6명 보류 제외</span></li>
+    </ul>
+    <p class="guide-lineup"><strong>기본 예상 타순</strong> 홍창기(CF)–박재현(LF)–김도영(3B)–나성범(RF)–카스트로(1B)–한준수(DH)–김태군(C)–김선빈(2B)–하주석(SS) <br><strong>선발 로테이션</strong> 네일–올러–양현종–황동하–시라카와 · <strong>마무리</strong> 성영탁</p>
+    <p class="guide-comment">기본 한 줄 코멘트: “홍창기 합류! 김도영과 만드는 우승 타선”</p>
+    </article>
+    <article class="guide-card" id="guide-SAMSUNG">
+    <h3><span class="guide-badge" style="background:#074CA1;color:#FFFFFF">삼성</span> 삼성 라이온즈</h3>
+    <p class="guide-result">정규 2위 (83승 58패 3무) → 한국시리즈 우승 (4승 1패)</p>
+    <ul class="guide-moves">
+    <li class="move-keep"><span class="move-tag">잔류</span><span class="move-body"><strong>원태인·전병우 잔류</strong> — 원태인 4년 최대 195억 · 전병우 4년 최대 14억</span></li>
+    <li class="move-keep"><span class="move-tag">잔류</span><span class="move-body"><strong>외국인 재계약 + 마타 영입</strong> — 후라도 170만 · 디아즈 140만 · 브라이언 마타 90만 (12.18)</span></li>
+    <li class="move-keep"><span class="move-tag">잔류</span><span class="move-body"><strong>오러클린 아시아쿼터 재계약</strong> — 잭 오러클린 20만 달러</span></li>
+    <li class="move-out"><span class="move-tag">이탈</span><span class="move-body"><strong>구자욱 이적</strong> — 삼성 → SSG FA · 8년 308억 → 보상선수 박시후 영입 (12.11)</span></li>
+    <li class="move-out"><span class="move-tag">이탈</span><span class="move-body"><strong>페덱 결별</strong> — 일본 지바 롯데로 이적</span></li>
+    <li class="move-etc"><span class="move-tag">기타</span><span class="move-body"><strong>보류 제외</strong> — 백정현·양현·홍원표·홍현빈</span></li>
+    </ul>
+    <p class="guide-lineup"><strong>기본 예상 타순</strong> 김지찬(CF)–이재현(SS)–김성윤(RF)–디아즈(1B)–최형우(DH)–전병우(3B)–박승규(LF)–강민호(C)–류지혁(2B) <br><strong>선발 로테이션</strong> 후라도–브라이언 마타–원태인–최원태–오러클린 · <strong>마무리</strong> 김재윤</p>
+    <p class="guide-comment">기본 한 줄 코멘트: “구자욱 공백? 마타·오러클린으로 재정비”</p>
+    </article>
+    <article class="guide-card" id="guide-LG">
+    <h3><span class="guide-badge" style="background:#C30452;color:#FFFFFF">LG</span> LG 트윈스</h3>
+    <p class="guide-result">2026 4위 (78승 65패 1무) · WC 1승 → 준PO 0-3</p>
+    <ul class="guide-moves">
+    <li class="move-out"><span class="move-tag">이탈</span><span class="move-body"><strong>홍창기 이적</strong> — LG → KIA FA · 4년 최대 100억 (12.10) → 보상선수 박민 지명 (12.18)</span></li>
+    <li class="move-keep"><span class="move-tag">잔류</span><span class="move-body"><strong>외국인 재계약</strong> — 오스틴 200만 · 톨허스트 120만 · 케네디(아시아쿼터) 20만</span></li>
+    <li class="move-in"><span class="move-tag">영입</span><span class="move-body"><strong>트리스탄 벡 영입</strong> — 외국인 투수 87.8만 달러 (11.5)</span></li>
+    <li class="move-in"><span class="move-tag">영입</span><span class="move-body"><strong>김민식 영입</strong> — SSG 방출 포수 영입 (11.26)</span></li>
+    <li class="move-out"><span class="move-tag">이탈</span><span class="move-body"><strong>결별</strong> — 카라스코·웰스·치리노스 · 함덕주 등 6명 보류 제외</span></li>
+    <li class="move-etc"><span class="move-tag">기타</span><span class="move-body"><strong>박동원 FA</strong> — 12.21 기준 협상 중 (미계약)</span></li>
+    </ul>
+    <p class="guide-lineup"><strong>기본 예상 타순</strong> 박해민(CF)–신민재(2B)–오스틴(1B)–문보경(3B)–오지환(SS)–송찬의(LF)–문정빈(DH)–이재원(RF)–이주헌(C) <br><strong>선발 로테이션</strong> 톨허스트–임찬규–트리스탄 벡–송승기–김진수 · <strong>마무리</strong> 손주영</p>
+    <p class="guide-comment">기본 한 줄 코멘트: “홍창기 떠난 타선, 오스틴·문보경이 이끈다”</p>
+    </article>
+    <article class="guide-card" id="guide-DOOSAN">
+    <h3><span class="guide-badge" style="background:#1C2E6B;color:#FFFFFF">두산</span> 두산 베어스</h3>
+    <p class="guide-result">2026 5위 (73승 66패 5무) · 와일드카드 0-1</p>
+    <ul class="guide-moves">
+    <li class="move-in"><span class="move-tag">영입</span><span class="move-body"><strong>배정대 영입</strong> — KT와 사인 앤드 트레이드 · 3년 최대 14억 승계 (12.21)</span></li>
+    <li class="move-out"><span class="move-tag">이탈</span><span class="move-body"><strong>김기연·천현재 이적</strong> — 배정대 트레이드로 KT로 이적 (12.21)</span></li>
+    <li class="move-keep"><span class="move-tag">잔류</span><span class="move-body"><strong>양의지·정수빈 잔류</strong> — 양의지 2년 최대 55억 · 정수빈 4년 최대 44억 (12.18)</span></li>
+    <li class="move-in"><span class="move-tag">영입</span><span class="move-body"><strong>외국인 투수 영입</strong> — 호세 수아레즈(좌완) 100만 · 타카다(아시아쿼터) 22만 재계약</span></li>
+    <li class="move-etc"><span class="move-tag">기타</span><span class="move-body"><strong>외국인 2자리 남음</strong> — 투수·타자 각 1 · 스펜서 비벤스 / 타일러 록클리어 유력</span></li>
+    <li class="move-out"><span class="move-tag">이탈</span><span class="move-body"><strong>결별·FA</strong> — 잭로그·벤자민·세베리노·카메론 결별 · 박치국 FA 협상 중</span></li>
+    </ul>
+    <p class="guide-lineup"><strong>기본 예상 타순</strong> 정수빈(CF)–김민석(LF)–박찬호(SS)–양의지(C)–박준순(2B)–안재석(3B)–강승호(1B)–배정대(RF)–양석환(DH) <br><strong>선발 로테이션</strong> 곽빈–최민석–호세 수아레즈–최승용–외국인 투수(영입 예정) · <strong>마무리</strong> 이영하</p>
+    <p class="guide-comment">기본 한 줄 코멘트: “배정대 합류! 곽빈·최민석 원투펀치”</p>
+    </article>
+    <article class="guide-card" id="guide-KT">
+    <h3><span class="guide-badge" style="background:#232323;color:#FFFFFF">KT</span> KT 위즈</h3>
+    <p class="guide-result">정규 1위 (90승 49패 5무) → 한국시리즈 준우승 (1승 4패)</p>
+    <ul class="guide-moves">
+    <li class="move-in"><span class="move-tag">영입</span><span class="move-body"><strong>김기연·천현재 영입</strong> — 두산과 배정대 사인 앤드 트레이드 (12.21)</span></li>
+    <li class="move-out"><span class="move-tag">이탈</span><span class="move-body"><strong>배정대 이적</strong> — KT → 두산 · 3년 최대 14억 FA 계약 승계 (12.21)</span></li>
+    <li class="move-keep"><span class="move-tag">잔류</span><span class="move-body"><strong>내부 FA·외국인</strong> — 김상수 2+1년 18억 · 힐리어드 150만 · 대니엘 120만</span></li>
+    <li class="move-in"><span class="move-tag">영입</span><span class="move-body"><strong>루이스 소프·박성웅 영입</strong> — 아시아쿼터 좌완 소프(20만) · 울산 웨일즈 좌완 박성웅 (12.21)</span></li>
+    <li class="move-etc"><span class="move-tag">기타</span><span class="move-body"><strong>외국인 투수 1자리 남음</strong> — 로건·사우어·보쉴리 결별</span></li>
+    <li class="move-etc"><span class="move-tag">기타</span><span class="move-body"><strong>FA 4명 협상 중</strong> — 김민혁·오윤석·김민수·한승혁 (12.21 기준 미계약)</span></li>
+    </ul>
+    <p class="guide-lineup"><strong>기본 예상 타순</strong> 최원준(CF)–김상수(2B)–힐리어드(LF)–김현수(1B)–안현민(RF)–허경민(3B)–장성우(DH)–한승택(C)–권동진(SS) <br><strong>선발 로테이션</strong> 고영표–소형준–대니엘–외국인 투수(영입 예정)–오원석 · <strong>마무리</strong> 박영현</p>
+    <p class="guide-comment">기본 한 줄 코멘트: “디펜딩 정규 1위, 44홈런 힐리어드와 함께”</p>
+    </article>
+    <article class="guide-card" id="guide-SSG">
+    <h3><span class="guide-badge" style="background:#CE0E2D;color:#FFFFFF">SSG</span> SSG 랜더스</h3>
+    <p class="guide-result">2026 6위 (65승 74패 5무)</p>
+    <ul class="guide-moves">
+    <li class="move-in"><span class="move-tag">영입</span><span class="move-body"><strong>구자욱 영입</strong> — 삼성 → SSG FA · 8년 최대 308억 (12.3) → 박시후 삼성 이전</span></li>
+    <li class="move-keep"><span class="move-tag">잔류</span><span class="move-body"><strong>내부 FA 잔류</strong> — 최지훈 4년 67억 · 문승원 2+1년 15억 · 오태곤 3년 11억</span></li>
+    <li class="move-keep"><span class="move-tag">잔류</span><span class="move-body"><strong>외국인·아시아쿼터</strong> — 아빌라 2년 310만 · 리차드슨 100만 · 하인즈 87.8만 · 이와시타 15만</span></li>
+    <li class="move-in"><span class="move-tag">영입</span><span class="move-body"><strong>김명신·김광현 합류</strong> — 우완 김명신(두산 방출) 영입 · 김광현 어깨 수술 후 개막 복귀</span></li>
+    <li class="move-out"><span class="move-tag">이탈</span><span class="move-body"><strong>결별</strong> — 에레디아·타케다·해치·베니지아노</span></li>
+    <li class="move-etc"><span class="move-tag">기타</span><span class="move-body"><strong>전역·방출</strong> — 신헌민·정현승 상무 전역 · 김민식(LG) 등 방출, 김성현 은퇴</span></li>
+    </ul>
+    <p class="guide-lineup"><strong>기본 예상 타순</strong> 박성한(SS)–최지훈(CF)–구자욱(LF)–최정(3B)–김재환(DH)–리스 하인즈(RF)–전의산(1B)–조형우(C)–정준재(2B) <br><strong>선발 로테이션</strong> 아빌라–라이언 리차드슨–김광현–김민준–이로운 · <strong>마무리</strong> 조병현</p>
+    <p class="guide-comment">기본 한 줄 코멘트: “구자욱 308억 + 김광현 복귀, 마지막 문학 시즌”</p>
+    </article>
+    <article class="guide-card" id="guide-LOTTE">
+    <h3><span class="guide-badge" style="background:#002955;color:#FFFFFF">롯데</span> 롯데 자이언츠</h3>
+    <p class="guide-result">2026 7위 (64승 77패 3무)</p>
+    <ul class="guide-moves">
+    <li class="move-keep"><span class="move-tag">잔류</span><span class="move-body"><strong>외국인 4인 완성</strong> — 레이예스 180만 · 로드리게스 130만 · 비슬리 110만 · 이이무라 20만</span></li>
+    <li class="move-in"><span class="move-tag">영입</span><span class="move-body"><strong>임지열 영입</strong> — 롯데 ↔ 키움 1:1 트레이드 (정철원↔임지열, 11.20)</span></li>
+    <li class="move-out"><span class="move-tag">이탈</span><span class="move-body"><strong>정철원 이적</strong> — 우완 정철원, 키움으로 트레이드</span></li>
+    <li class="move-etc"><span class="move-tag">기타</span><span class="move-body"><strong>상무 전역</strong> — 전미르·진승현·강성우 복귀 (11.11)</span></li>
+    <li class="move-etc"><span class="move-tag">기타</span><span class="move-body"><strong>보류 제외</strong> — 김태혁·김민성 · FA 계약 0명</span></li>
+    </ul>
+    <p class="guide-lineup"><strong>기본 예상 타순</strong> 황성빈(CF)–전민재(SS)–레이예스(LF)–한동희(3B)–나승엽(1B)–고승민(2B)–윤동희(RF)–손성빈(C)–전준우(DH) <br><strong>선발 로테이션</strong> 로드리게스–비슬리–박세웅–나균안–김진욱 · <strong>마무리</strong> 최준용</p>
+    <p class="guide-comment">기본 한 줄 코멘트: “레이예스·황성빈·한동희, 사직 반등 선언”</p>
+    </article>
+    <article class="guide-card" id="guide-HANWHA">
+    <h3><span class="guide-badge" style="background:#F15A00;color:#1A1200">한화</span> 한화 이글스</h3>
+    <p class="guide-result">2026 9위 (57승 83패 4무)</p>
+    <ul class="guide-moves">
+    <li class="move-keep"><span class="move-tag">잔류</span><span class="move-body"><strong>박상원·왕옌청 잔류</strong> — 박상원 2+2년 최대 27억 · 왕옌청(아시아쿼터) 30만</span></li>
+    <li class="move-in"><span class="move-tag">영입</span><span class="move-body"><strong>원투펀치 영입</strong> — 트로이 왓슨 100만 (11.11) · 제시 숄튼스 87.5만 (11.22)</span></li>
+    <li class="move-etc"><span class="move-tag">기타</span><span class="move-body"><strong>외국인 타자 1자리 남음</strong> — 페라자 재계약 또는 새 외국인 중견수</span></li>
+    <li class="move-out"><span class="move-tag">이탈</span><span class="move-body"><strong>결별</strong> — 화이트·짐머맨·에르난데스·쿠싱 · 이재원 보류 제외</span></li>
+    <li class="move-etc"><span class="move-tag">기타</span><span class="move-body"><strong>FA·전역</strong> — 최재훈 협상 중 · 김규연 상무 전역 (11.11)</span></li>
+    </ul>
+    <p class="guide-lineup"><strong>기본 예상 타순</strong> 최인호(CF)–이도윤(2B)–문현빈(LF)–강백호(DH)–노시환(3B)–김태연(1B)–외국인 타자(영입 예정)(RF)–허인서(C)–심우준(SS) <br><strong>선발 로테이션</strong> 트로이 왓슨–제시 숄튼스–류현진–왕옌청–박준영 · <strong>마무리</strong> 이민우</p>
+    <p class="guide-comment">기본 한 줄 코멘트: “숄튼스·왓슨 원투펀치로 반격 준비”</p>
+    </article>
+    <article class="guide-card" id="guide-NC">
+    <h3><span class="guide-badge" style="background:#315288;color:#FFFFFF">NC</span> NC 다이노스</h3>
+    <p class="guide-result">2026 8위 (64승 78패 2무)</p>
+    <ul class="guide-moves">
+    <li class="move-in"><span class="move-tag">영입</span><span class="move-body"><strong>알렉산더·줄리엔 영입</strong> — 제이슨 알렉산더(우완) 90만 · 에드워드 줄리엔(1루수) 100만 (12.18)</span></li>
+    <li class="move-keep"><span class="move-tag">잔류</span><span class="move-body"><strong>토다 재계약</strong> — 토다 나츠키 아시아쿼터 21만 달러</span></li>
+    <li class="move-out"><span class="move-tag">이탈</span><span class="move-body"><strong>결별</strong> — 라일리(메츠 이적) · 테일러 · 블레인</span></li>
+    <li class="move-etc"><span class="move-tag">기타</span><span class="move-body"><strong>외국인 투수 1자리 남음</strong> — 라일리 대체 외인 투수 영입 예정</span></li>
+    <li class="move-etc"><span class="move-tag">기타</span><span class="move-body"><strong>FA·전역</strong> — 권희동 협상 중 · 박한결·신용석 상무 전역</span></li>
+    </ul>
+    <p class="guide-lineup"><strong>기본 예상 타순</strong> 박민우(2B)–김주원(SS)–박건우(DH)–에드워드 줄리엔(1B)–김휘집(3B)–이우성(LF)–한석현(RF)–천재환(CF)–김형준(C) <br><strong>선발 로테이션</strong> 구창모–제이슨 알렉산더–토다–외국인 투수(영입 예정)–이준혁 · <strong>마무리</strong> 전사민</p>
+    <p class="guide-comment">기본 한 줄 코멘트: “줄리엔·알렉산더 합류, 창원의 반격”</p>
+    </article>
+    <article class="guide-card" id="guide-KIWOOM">
+    <h3><span class="guide-badge" style="background:#7A0C1E;color:#FFFFFF">키움</span> 키움 히어로즈</h3>
+    <p class="guide-result">2026 10위 (50승 90패 4무)</p>
+    <ul class="guide-moves">
+    <li class="move-in"><span class="move-tag">영입</span><span class="move-body"><strong>김호령 영입</strong> — KIA → 키움 FA · 4년 최대 55억 (12.20)</span></li>
+    <li class="move-in"><span class="move-tag">영입</span><span class="move-body"><strong>정철원 영입</strong> — 롯데 ↔ 키움 1:1 트레이드 (임지열↔정철원, 11.20)</span></li>
+    <li class="move-keep"><span class="move-tag">잔류</span><span class="move-body"><strong>외국인 3인 재계약</strong> — 알칸타라 110만 · 데이비슨 110만 · 히우라 80만</span></li>
+    <li class="move-in"><span class="move-tag">영입</span><span class="move-body"><strong>후쿠타니 코지 영입</strong> — 아시아쿼터 우완 · 연봉 20만 달러 (11.19)</span></li>
+    <li class="move-out"><span class="move-tag">이탈</span><span class="move-body"><strong>결별</strong> — 유토(아시아쿼터) · 브룩스 · 로젠버그 · 와일스</span></li>
+    <li class="move-etc"><span class="move-tag">기타</span><span class="move-body"><strong>상무 전역</strong> — 장재영·이승원·이종민 복귀 (11.11)</span></li>
+    </ul>
+    <p class="guide-lineup"><strong>기본 예상 타순</strong> 김호령(CF)–서건창(2B)–히우라(LF)–데이비슨(1B)–안치홍(DH)–박찬혁(RF)–김웅빈(3B)–김건희(C)–권혁빈(SS) <br><strong>선발 로테이션</strong> 알칸타라–안우진–하영민–후쿠타니 코지–박준현 · <strong>마무리</strong> 정철원</p>
+    <p class="guide-comment">기본 한 줄 코멘트: “김호령·정철원 합류, 고척에서 도약”</p>
+    </article>
+    </div>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">자주 묻는 질문 (FAQ)</h2>
+          <details class="faq-item"><summary>2027 KBO 예상 라인업은 언제 기준 데이터인가요?</summary><p>2026년 12월 21일 기준입니다. 2026 시즌 정규시즌 기록(kbo-dashboard.co.kr)과 2026~2027 스토브리그 공식 발표·KBO 공시 보도(kbonote.com 12월 21일 12시 정리, 구단 발표)를 반영했습니다. 이후 이적·영입은 ‘직접 선수 추가’로 반영하세요.</p></details>
+    <details class="faq-item"><summary>아직 확정되지 않은 외국인 선수 자리는 어떻게 표시되나요?</summary><p>KT(외국인 투수 1자리), 한화(외국인 타자 1자리), 두산(외국인 투수·타자 각 1자리), NC(외국인 투수 1자리)는 ‘외국인 투수(영입 예정)’처럼 표시했습니다. 슬롯을 눌러 실제 선수로 바꾸거나 ‘직접 선수 추가’로 이름을 넣을 수 있습니다.</p></details>
+    <details class="faq-item"><summary>만든 라인업을 친구에게 공유하려면 어떻게 하나요?</summary><p>‘링크 복사’를 누르면 라인업·로테이션·코멘트가 URL 해시(#p=…)에 압축 인코딩되어 들어갑니다. 그 링크를 열면 같은 구단·선수·타순·코멘트가 그대로 복원됩니다. 서버에 저장되지 않습니다.</p></details>
+    <details class="faq-item"><summary>카드 이미지는 어떤 규격인가요?</summary><p>1080×1350 픽셀(4:5 세로) PNG입니다. 인스타그램 피드·스토리, X(트위터), 디시·펨코 같은 커뮤니티에 올리기 좋은 비율이며, 구단 컬러 배경·그라운드 포지션·타순·선발 로테이션·코멘트·사이트 워터마크가 함께 들어갑니다.</p></details>
+    <details class="faq-item"><summary>선수 추가나 포지션 변경, 타순 이동도 되나요?</summary><p>됩니다. 타순 행의 선수 이름(또는 그라운드 마커)을 누르면 로스터 풀이 열리고, 클릭으로 교체됩니다. ▲▼ 버튼으로 타순을 위아래로 옮기고, 포지션 칸에서 C/1B/2B/3B/SS/LF/CF/RF/DH를 바꿀 수 있습니다(이미 쓰인 포지션을 고르면 두 자리가 맞바뀝니다). 로스터에 없는 선수는 ‘직접 선수 추가’로 타자·투수를 만들어 넣고 타석/투구 손까지 지정할 수 있습니다.</p></details>
+    <details class="faq-item"><summary>선수 기록과 실제 로스터가 100% 같은가요?</summary><p>아니요. 이 도구는 팬 재미용 예상 라인업 빌더입니다. 2026 정규시즌 공식 기록과 12월 21일까지의 공식 발표·보도를 기준으로 했지만, 이후 계약·트레이드·부상·군 입대 등으로 달라질 수 있습니다.</p></details>
+    </section>
+
+    <section class="notes" id="notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">출처와 유의사항</h2>
+      <ul class="source-list">
+        <li>kbo-dashboard.co.kr — 2026 시즌 구단별 선수 기록·포지션·투타 (2026-12-21 수집)</li>
+        <li>kbonote.com — 2026~2027 KBO 스토브리그 데이터 허브 (2026-12-21 12:00 기준)</li>
+        <li>kbo-dashboard.co.kr/stove-league/teams — 구단별 스토브리그 공식 발표 정리</li>
+        <li>각 구단 공식 발표·KBO 공시 보도(연합뉴스·스포츠조선·OSEN·스포티비뉴스 등)</li>
+      </ul>
+      <p>본 도구는 팬 재미용 <strong>예상 라인업 빌더</strong>입니다. 실제 계약·트레이드·엔트리와 다를 수 있고, 선수 기록은 2026 정규시즌 공식 기록 기준입니다. 아직 확정되지 않은 외국인·아시아쿼터 자리는 “외국인 투수(영입 예정)”처럼 표시해 두었으니, 클릭해 실제 선수로 바꾸거나 ‘직접 선수 추가’로 반영해 주세요. 선수 이름·기록은 공개 정보이며, 특정 구단·선수와 공식적인 제휴는 없습니다.</p>
+    </section>
+  </main>
+
+  <!-- 애드센스 하단 광고 영역 (비어 있음) -->
+  <div id="ad-bottom" class="ad-slot" aria-hidden="true"></div>
+
+  <footer class="site-footer">
+    <p><strong>2027 KBO 우리 팀 예상 라인업 빌더</strong> · 스토브리그 기준일 2026-12-21</p>
+    <p class="footer-small">라인업은 이 브라우저 안에서만 처리되며 서버에 저장되지 않습니다. 공유는 URL 링크로만 이뤄집니다.</p>
+  </footer>
+
+  <!-- 선수 선택 모달 -->
+  <div id="picker" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="picker-title">
+    <div class="modal-backdrop" data-action="close-picker"></div>
+    <div class="modal-panel" role="document">
+      <div class="modal-head">
+        <h2 id="picker-title">선수 선택</h2>
+        <button type="button" id="picker-close" class="icon-btn" aria-label="선수 선택 닫기">✕</button>
+      </div>
+      <p id="picker-hint" class="picker-hint"></p>
+      <div id="picker-list" class="picker-list"></div>
+      <form id="custom-form" class="custom-form" novalidate>
+        <h3 class="cf-title">직접 선수 추가 <span class="panel-sub">트레이드·외국인 영입 가정을 넣어 보세요</span></h3>
+        <div class="cf-row">
+          <label class="sr-only" for="custom-name">선수 이름</label>
+          <input id="custom-name" name="name" type="text" maxlength="24" placeholder="선수 이름 (예: 외국인 타자 OOO)" autocomplete="off">
+          <label class="sr-only" for="custom-kind">선수 구분</label>
+          <select id="custom-kind" name="kind">
+            <option value="B">타자</option>
+            <option value="P">투수</option>
+          </select>
+        </div>
+        <div class="cf-row">
+          <label class="sr-only" for="custom-pos">포지션</label>
+          <select id="custom-pos" name="pos"></select>
+          <label class="sr-only" for="custom-hand">타석/투구 손</label>
+          <select id="custom-hand" name="hand"></select>
+          <button type="submit" id="custom-add" class="btn btn-primary btn-small">추가하고 이 자리에 배치</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
