@@ -1,0 +1,734 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//jp-kaiun-2027//Kaiun Filter 2027//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:2027年 開運日（引っ越し）
+X-WR-TIMEZONE:Asia/Tokyo
+BEGIN:VEVENT
+UID:kaiun-2027-20270109-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:【開運日】引っ越し：一粒万倍日・神吉日
+DESCRIPTION:2027-01-09（土）戊子の日・六曜先勝／スコア51／
+ 一粒万倍日・神吉日\n一粒万倍日・神吉日・先勝が重
+ なる日です。 吉方位：東・南西 ／ 避けたい方位：北
+ ・北東・南東・南・北西（五黄殺・歳破・本命的殺・
+ 暗剣殺・本命殺）。月盤：五黄殺 南東・暗剣殺 北西
+ 。\n※暦注・九星気学の一般的な目安（エンタメ・参
+ 考情報）です。
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiun-2027-20270202-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+SUMMARY:【開運日】引っ越し：一粒万倍日・神吉日
+DESCRIPTION:2027-02-02（火）壬子の日・六曜先勝／スコア51／
+ 一粒万倍日・神吉日\n一粒万倍日・神吉日・先勝が重
+ なる日です。 吉方位：東・南西 ／ 避けたい方位：北
+ ・北東・南東・南・北西（五黄殺・歳破・本命的殺・
+ 暗剣殺・本命殺）。月盤：五黄殺 南東・暗剣殺 北西
+ 。\n※暦注・九星気学の一般的な目安（エンタメ・参
+ 考情報）です。
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiun-2027-20270208-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270208
+DTEND;VALUE=DATE:20270209
+SUMMARY:【開運日】引っ越し：一粒万倍日・大明日・神吉
+ 日
+DESCRIPTION:2027-02-08（月）戊午の日・六曜友引／スコア68／
+ 一粒万倍日・大明日・神吉日\n一粒万倍日・大明日・
+ 神吉日・友引が重なる日です。 吉方位：東・南西 ／ 
+ 避けたい方位：北・北東・南東・南・北西（五黄殺・
+ 歳破・本命的殺・暗剣殺・本命殺）。月盤：五黄殺・
+ 暗剣殺なし（五黄が中宮）。\n※暦注・九星気学の一
+ 般的な目安（エンタメ・参考情報）です。
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiun-2027-20270219-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270220
+SUMMARY:【開運日】引っ越し：大明日・巳の日・己巳の日
+ ・神吉日
+DESCRIPTION:2027-02-19（金）己巳の日・六曜先勝／スコア51／
+ 大明日・巳の日・己巳の日・神吉日\n大明日・巳の日
+ ・己巳の日・神吉日・先勝が重なる日です。 吉方位：
+ 東・南西 ／ 避けたい方位：北・北東・南東・南・北
+ 西（五黄殺・歳破・本命的殺・暗剣殺・本命殺）。月
+ 盤：五黄殺・暗剣殺なし（五黄が中宮）。\n※暦注・
+ 九星気学の一般的な目安（エンタメ・参考情報）です
+ 。
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiun-2027-20270220-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:【開運日】引っ越し：一粒万倍日・大明日・神吉
+ 日
+DESCRIPTION:2027-02-20（土）庚午の日・六曜友引／スコア68／
+ 一粒万倍日・大明日・神吉日\n一粒万倍日・大明日・
+ 神吉日・友引が重なる日です。 吉方位：東・南西 ／ 
+ 避けたい方位：北・北東・南東・南・北西（五黄殺・
+ 歳破・本命的殺・暗剣殺・本命殺）。月盤：五黄殺・
+ 暗剣殺なし（五黄が中宮）。\n※暦注・九星気学の一
+ 般的な目安（エンタメ・参考情報）です。
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiun-2027-20270227-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:【開運日】引っ越し：一粒万倍日・大明日・神吉
+ 日
+DESCRIPTION:2027-02-27（土）丁丑の日・六曜先負／スコア62／
+ 一粒万倍日・大明日・神吉日\n一粒万倍日・大明日・
+ 神吉日が重なる日です。 吉方位：東・南西 ／ 避けた
+ い方位：北・北東・南東・南・北西（五黄殺・歳破・
+ 本命的殺・暗剣殺・本命殺）。月盤：五黄殺・暗剣殺
+ なし（五黄が中宮）。\n※暦注・九星気学の一般的な
+ 目安（エンタメ・参考情報）です。
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiun-2027-20270228-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:【開運日】引っ越し：天赦日・寅の日
+DESCRIPTION:2027-02-28（日）戊寅の日・六曜仏滅／スコア56／
+ 天赦日・寅の日\n天赦日・寅の日が重なる日です。 吉
+ 方位：東・南西 ／ 避けたい方位：北・北東・南東・
+ 南・北西（五黄殺・歳破・本命的殺・暗剣殺・本命殺
+ ）。月盤：五黄殺・暗剣殺なし（五黄が中宮）。\n※
+ 暦注・九星気学の一般的な目安（エンタメ・参考情報
+ ）です。
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiun-2027-20270301-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:【開運日】引っ越し：大明日・神吉日
+DESCRIPTION:2027-03-01（月）己卯の日・六曜大安／スコア50／
+ 大明日・神吉日\n大明日・神吉日・大安が重なる日で
+ す。 吉方位：東・南西 ／ 避けたい方位：北・北東・
+ 南東・南・北西（五黄殺・歳破・本命的殺・暗剣殺・
+ 本命殺）。月盤：五黄殺・暗剣殺なし（五黄が中宮）
+ 。\n※暦注・九星気学の一般的な目安（エンタメ・参
+ 考情報）です。
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiun-2027-20270304-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270304
+DTEND;VALUE=DATE:20270305
+SUMMARY:【開運日】引っ越し：一粒万倍日・大明日・神吉
+ 日
+DESCRIPTION:2027-03-04（木）壬午の日・六曜友引／スコア68／
+ 一粒万倍日・大明日・神吉日\n一粒万倍日・大明日・
+ 神吉日・友引が重なる日です。 吉方位：東・南西 ／ 
+ 避けたい方位：北・北東・南東・南・北西（五黄殺・
+ 歳破・本命的殺・暗剣殺・本命殺）。月盤：五黄殺・
+ 暗剣殺なし（五黄が中宮）。\n※暦注・九星気学の一
+ 般的な目安（エンタメ・参考情報）です。
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiun-2027-20270307-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270307
+DTEND;VALUE=DATE:20270308
+SUMMARY:【開運日】引っ越し：一粒万倍日・神吉日
+DESCRIPTION:2027-03-07（日）乙酉の日・六曜大安／スコア60／
+ 一粒万倍日・神吉日\n一粒万倍日・神吉日・大安が重
+ なる日です。 吉方位：東・南西 ／ 避けたい方位：北
+ ・北東・南東・南・北西（五黄殺・歳破・本命的殺・
+ 暗剣殺・本命殺）。月盤：五黄殺 北西・暗剣殺 南東
+ 。\n※暦注・九星気学の一般的な目安（エンタメ・参
+ 考情報）です。
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiun-2027-20270319-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270319
+DTEND;VALUE=DATE:20270320
+SUMMARY:【開運日】引っ越し：一粒万倍日・神吉日
+DESCRIPTION:2027-03-19（金）丁酉の日・六曜先勝／スコア51／
+ 一粒万倍日・神吉日\n一粒万倍日・神吉日・先勝が重
+ なる日です。 吉方位：東・南西 ／ 避けたい方位：北
+ ・北東・南東・南・北西（五黄殺・歳破・本命的殺・
+ 暗剣殺・本命殺）。月盤：五黄殺 北西・暗剣殺 南東
+ 。\n※暦注・九星気学の一般的な目安（エンタメ・参
+ 考情報）です。
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiun-2027-20270329-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270329
+DTEND;VALUE=DATE:20270330
+SUMMARY:【開運日】引っ越し：大明日・神吉日
+DESCRIPTION:2027-03-29（月）丁未の日・六曜大安／スコア50／
+ 大明日・神吉日\n大明日・神吉日・大安が重なる日で
+ す。 吉方位：東・南西 ／ 避けたい方位：北・北東・
+ 南東・南・北西（五黄殺・歳破・本命的殺・暗剣殺・
+ 本命殺）。月盤：五黄殺 北西・暗剣殺 南東。\n※暦注
+ ・九星気学の一般的な目安（エンタメ・参考情報）で
+ す。
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiun-2027-20270331-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:【開運日】引っ越し：一粒万倍日・大明日・神吉
+ 日
+DESCRIPTION:2027-03-31（水）己酉の日・六曜先勝／スコア65／
+ 一粒万倍日・大明日・神吉日\n一粒万倍日・大明日・
+ 神吉日・先勝が重なる日です。 吉方位：東・南西 ／ 
+ 避けたい方位：北・北東・南東・南・北西（五黄殺・
+ 歳破・本命的殺・暗剣殺・本命殺）。月盤：五黄殺 北
+ 西・暗剣殺 南東。\n※暦注・九星気学の一般的な目安
+ （エンタメ・参考情報）です。
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiun-2027-20270406-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270406
+DTEND;VALUE=DATE:20270407
+SUMMARY:【開運日】引っ越し：一粒万倍日・神吉日
+DESCRIPTION:2027-04-06（火）乙卯の日・六曜先勝／スコア51／
+ 一粒万倍日・神吉日\n一粒万倍日・神吉日・先勝が重
+ なる日です。 吉方位：東・南西 ／ 避けたい方位：北
+ ・北東・南東・南・北西（五黄殺・歳破・本命的殺・
+ 暗剣殺・本命殺）。月盤：五黄殺 西・暗剣殺 東。\n※
+ 暦注・九星気学の一般的な目安（エンタメ・参考情報
+ ）です。
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiun-2027-20270418-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270418
+DTEND;VALUE=DATE:20270419
+SUMMARY:【開運日】引っ越し：一粒万倍日・神吉日
+DESCRIPTION:2027-04-18（日）丁卯の日・六曜友引／スコア54／
+ 一粒万倍日・神吉日\n一粒万倍日・神吉日・友引が重
+ なる日です。 吉方位：東・南西 ／ 避けたい方位：北
+ ・北東・南東・南・北西（五黄殺・歳破・本命的殺・
+ 暗剣殺・本命殺）。月盤：五黄殺 西・暗剣殺 東。\n※
+ 暦注・九星気学の一般的な目安（エンタメ・参考情報
+ ）です。
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiun-2027-20270427-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270427
+DTEND;VALUE=DATE:20270428
+SUMMARY:【開運日】引っ越し：一粒万倍日
+DESCRIPTION:2027-04-27（火）丙子の日・六曜大安／スコア56／
+ 一粒万倍日\n一粒万倍日・大安が重なる日です。 吉方
+ 位：東・南西 ／ 避けたい方位：北・北東・南東・南
+ ・北西（五黄殺・歳破・本命的殺・暗剣殺・本命殺）
+ 。月盤：五黄殺 西・暗剣殺 東。\n※暦注・九星気学の
+ 一般的な目安（エンタメ・参考情報）です。
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiun-2027-20270429-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270429
+DTEND;VALUE=DATE:20270430
+SUMMARY:【開運日】引っ越し：天赦日・寅の日
+DESCRIPTION:2027-04-29（木）戊寅の日・六曜先勝／スコア69／
+ 天赦日・寅の日\n天赦日・寅の日・先勝が重なる日で
+ す。 吉方位：東・南西 ／ 避けたい方位：北・北東・
+ 南東・南・北西（五黄殺・歳破・本命的殺・暗剣殺・
+ 本命殺）。月盤：五黄殺 西・暗剣殺 東。\n※暦注・九
+ 星気学の一般的な目安（エンタメ・参考情報）です。
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiun-2027-20270430-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:【開運日】引っ越し：一粒万倍日・大明日・神吉
+ 日
+DESCRIPTION:2027-04-30（金）己卯の日・六曜友引／スコア68／
+ 一粒万倍日・大明日・神吉日\n一粒万倍日・大明日・
+ 神吉日・友引が重なる日です。 吉方位：東・南西 ／ 
+ 避けたい方位：北・北東・南東・南・北西（五黄殺・
+ 歳破・本命的殺・暗剣殺・本命殺）。月盤：五黄殺 西
+ ・暗剣殺 東。\n※暦注・九星気学の一般的な目安（エ
+ ンタメ・参考情報）です。
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiun-2027-20270513-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270513
+DTEND;VALUE=DATE:20270514
+SUMMARY:【開運日】引っ越し：一粒万倍日・大明日
+DESCRIPTION:2027-05-13（木）壬辰の日・六曜大安／スコア70／
+ 一粒万倍日・大明日\n一粒万倍日・大明日・大安が重
+ なる日です。 吉方位：東・南西 ／ 避けたい方位：北
+ ・北東・南東・南・北西（五黄殺・歳破・本命的殺・
+ 暗剣殺・本命殺）。月盤：五黄殺 北東・暗剣殺 南西
+ 。\n※暦注・九星気学の一般的な目安（エンタメ・参
+ 考情報）です。
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiun-2027-20270515-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270516
+SUMMARY:【開運日】引っ越し：天赦日・神吉日
+DESCRIPTION:2027-05-15（土）甲午の日・六曜先勝／スコア67／
+ 天赦日・神吉日\n天赦日・神吉日・先勝が重なる日で
+ す。 吉方位：東・南西 ／ 避けたい方位：北・北東・
+ 南東・南・北西（五黄殺・歳破・本命的殺・暗剣殺・
+ 本命殺）。月盤：五黄殺 北東・暗剣殺 南西。\n※暦注
+ ・九星気学の一般的な目安（エンタメ・参考情報）で
+ す。
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiun-2027-20270605-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270605
+DTEND;VALUE=DATE:20270606
+SUMMARY:【開運日】引っ越し：一粒万倍日・母倉日・神吉
+ 日
+DESCRIPTION:2027-06-05（土）乙卯の日・六曜大安／スコア68／
+ 一粒万倍日・母倉日・神吉日\n一粒万倍日・母倉日・
+ 神吉日・大安が重なる日です。 吉方位：東・南西 ／ 
+ 避けたい方位：北・北東・南東・南・北西（五黄殺・
+ 歳破・本命的殺・暗剣殺・本命殺）。月盤：五黄殺 北
+ 東・暗剣殺 南西。\n※暦注・九星気学の一般的な目安
+ （エンタメ・参考情報）です。
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiun-2027-20270608-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270608
+DTEND;VALUE=DATE:20270609
+SUMMARY:【開運日】引っ越し：一粒万倍日・大明日・神吉
+ 日
+DESCRIPTION:2027-06-08（火）戊午の日・六曜友引／スコア68／
+ 一粒万倍日・大明日・神吉日\n一粒万倍日・大明日・
+ 神吉日・友引が重なる日です。 吉方位：東・南西 ／ 
+ 避けたい方位：北・北東・南東・南・北西（五黄殺・
+ 歳破・本命的殺・暗剣殺・本命殺）。月盤：五黄殺 南
+ ・暗剣殺 北。\n※暦注・九星気学の一般的な目安（エ
+ ンタメ・参考情報）です。
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiun-2027-20270611-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270611
+DTEND;VALUE=DATE:20270612
+SUMMARY:【開運日】引っ越し：大明日・神吉日
+DESCRIPTION:2027-06-11（金）辛酉の日・六曜大安／スコア50／
+ 大明日・神吉日\n大明日・神吉日・大安が重なる日で
+ す。 吉方位：東・南西 ／ 避けたい方位：北・北東・
+ 南東・南・北西（五黄殺・歳破・本命的殺・暗剣殺・
+ 本命殺）。月盤：五黄殺 南・暗剣殺 北。\n※暦注・九
+ 星気学の一般的な目安（エンタメ・参考情報）です。
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiun-2027-20270619-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270619
+DTEND;VALUE=DATE:20270620
+SUMMARY:【開運日】引っ越し：一粒万倍日・大明日・巳の
+ 日・己巳の日・神吉日
+DESCRIPTION:2027-06-19（土）己巳の日・六曜先勝／スコア67／
+ 一粒万倍日・大明日・巳の日・己巳の日・神吉日\n一
+ 粒万倍日・大明日・巳の日・己巳の日・神吉日・先勝
+ が重なる日です。 吉方位：東・南西 ／ 避けたい方位
+ ：北・北東・南東・南・北西（五黄殺・歳破・本命的
+ 殺・暗剣殺・本命殺）。月盤：五黄殺 南・暗剣殺 北
+ 。\n※暦注・九星気学の一般的な目安（エンタメ・参
+ 考情報）です。
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiun-2027-20270620-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270620
+DTEND;VALUE=DATE:20270621
+SUMMARY:【開運日】引っ越し：一粒万倍日・大明日・神吉
+ 日
+DESCRIPTION:2027-06-20（日）庚午の日・六曜友引／スコア68／
+ 一粒万倍日・大明日・神吉日\n一粒万倍日・大明日・
+ 神吉日・友引が重なる日です。 吉方位：東・南西 ／ 
+ 避けたい方位：北・北東・南東・南・北西（五黄殺・
+ 歳破・本命的殺・暗剣殺・本命殺）。月盤：五黄殺 南
+ ・暗剣殺 北。\n※暦注・九星気学の一般的な目安（エ
+ ンタメ・参考情報）です。
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiun-2027-20270623-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270623
+DTEND;VALUE=DATE:20270624
+SUMMARY:【開運日】引っ越し：大明日・神吉日
+DESCRIPTION:2027-06-23（水）癸酉の日・六曜大安／スコア50／
+ 大明日・神吉日\n大明日・神吉日・大安が重なる日で
+ す。 吉方位：東・南西 ／ 避けたい方位：北・北東・
+ 南東・南・北西（五黄殺・歳破・本命的殺・暗剣殺・
+ 本命殺）。月盤：五黄殺 南・暗剣殺 北。\n※暦注・九
+ 星気学の一般的な目安（エンタメ・参考情報）です。
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiun-2027-20270629-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270629
+DTEND;VALUE=DATE:20270630
+SUMMARY:【開運日】引っ越し：大明日・母倉日・神吉日
+DESCRIPTION:2027-06-29（火）己卯の日・六曜大安／スコア58／
+ 大明日・母倉日・神吉日\n大明日・母倉日・神吉日・
+ 大安が重なる日です。 吉方位：東・南西 ／ 避けたい
+ 方位：北・北東・南東・南・北西（五黄殺・歳破・本
+ 命的殺・暗剣殺・本命殺）。月盤：五黄殺 南・暗剣殺
+  北。\n※暦注・九星気学の一般的な目安（エンタメ・
+ 参考情報）です。
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiun-2027-20270702-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270702
+DTEND;VALUE=DATE:20270703
+SUMMARY:【開運日】引っ越し：一粒万倍日・大明日・神吉
+ 日
+DESCRIPTION:2027-07-02（金）壬午の日・六曜友引／スコア68／
+ 一粒万倍日・大明日・神吉日\n一粒万倍日・大明日・
+ 神吉日・友引が重なる日です。 吉方位：東・南西 ／ 
+ 避けたい方位：北・北東・南東・南・北西（五黄殺・
+ 歳破・本命的殺・暗剣殺・本命殺）。月盤：五黄殺 南
+ ・暗剣殺 北。\n※暦注・九星気学の一般的な目安（エ
+ ンタメ・参考情報）です。
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiun-2027-20270727-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270727
+DTEND;VALUE=DATE:20270728
+SUMMARY:【開運日】引っ越し：大明日・神吉日
+DESCRIPTION:2027-07-27（火）丁未の日・六曜大安／スコア50／
+ 大明日・神吉日\n大明日・神吉日・大安が重なる日で
+ す。 吉方位：東・南西 ／ 避けたい方位：北・北東・
+ 南東・南・北西（五黄殺・歳破・本命的殺・暗剣殺・
+ 本命殺）。月盤：五黄殺 北・暗剣殺 南。\n※暦注・九
+ 星気学の一般的な目安（エンタメ・参考情報）です。
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiun-2027-20270729-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270729
+DTEND;VALUE=DATE:20270730
+SUMMARY:【開運日】引っ越し：一粒万倍日・大明日・神吉
+ 日
+DESCRIPTION:2027-07-29（木）己酉の日・六曜先勝／スコア65／
+ 一粒万倍日・大明日・神吉日\n一粒万倍日・大明日・
+ 神吉日・先勝が重なる日です。 吉方位：東・南西 ／ 
+ 避けたい方位：北・北東・南東・南・北西（五黄殺・
+ 歳破・本命的殺・暗剣殺・本命殺）。月盤：五黄殺 北
+ ・暗剣殺 南。\n※暦注・九星気学の一般的な目安（エ
+ ンタメ・参考情報）です。
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiun-2027-20270808-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270808
+DTEND;VALUE=DATE:20270809
+SUMMARY:【開運日】引っ越し：一粒万倍日・大明日・母倉
+ 日・神吉日
+DESCRIPTION:2027-08-08（日）己未の日・六曜先勝／スコア73／
+ 一粒万倍日・大明日・母倉日・神吉日\n一粒万倍日・
+ 大明日・母倉日・神吉日・先勝が重なる日です。 吉方
+ 位：東・南西 ／ 避けたい方位：北・北東・南東・南
+ ・北西（五黄殺・歳破・本命的殺・暗剣殺・本命殺）
+ 。月盤：五黄殺 南西・暗剣殺 北東。 この日は立秋の
+ 節入り日です。\n※暦注・九星気学の一般的な目安（
+ エンタメ・参考情報）です。
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiun-2027-20270818-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270818
+DTEND;VALUE=DATE:20270819
+SUMMARY:【開運日】引っ越し：大明日・巳の日・己巳の日
+ ・神吉日
+DESCRIPTION:2027-08-18（水）己巳の日・六曜大安／スコア60／
+ 大明日・巳の日・己巳の日・神吉日\n大明日・巳の日
+ ・己巳の日・神吉日・大安が重なる日です。 吉方位：
+ 東・南西 ／ 避けたい方位：北・北東・南東・南・北
+ 西（五黄殺・歳破・本命的殺・暗剣殺・本命殺）。月
+ 盤：五黄殺 南西・暗剣殺 北東。\n※暦注・九星気学の
+ 一般的な目安（エンタメ・参考情報）です。
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiun-2027-20270901-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270901
+DTEND;VALUE=DATE:20270902
+SUMMARY:【開運日】引っ越し：一粒万倍日・母倉日
+DESCRIPTION:2027-09-01（水）癸未の日・六曜友引／スコア58／
+ 一粒万倍日・母倉日\n一粒万倍日・母倉日・友引が重
+ なる日です。 吉方位：東・南西 ／ 避けたい方位：北
+ ・北東・南東・南・北西（五黄殺・歳破・本命的殺・
+ 暗剣殺・本命殺）。月盤：五黄殺 南西・暗剣殺 北東
+ 。\n※暦注・九星気学の一般的な目安（エンタメ・参
+ 考情報）です。
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiun-2027-20270906-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270906
+DTEND;VALUE=DATE:20270907
+SUMMARY:【開運日】引っ越し：一粒万倍日・神吉日
+DESCRIPTION:2027-09-06（月）戊子の日・六曜先勝／スコア51／
+ 一粒万倍日・神吉日\n一粒万倍日・神吉日・先勝が重
+ なる日です。 吉方位：東・南西 ／ 避けたい方位：北
+ ・北東・南東・南・北西（五黄殺・歳破・本命的殺・
+ 暗剣殺・本命殺）。月盤：五黄殺 南西・暗剣殺 北東
+ 。\n※暦注・九星気学の一般的な目安（エンタメ・参
+ 考情報）です。
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiun-2027-20270922-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270922
+DTEND;VALUE=DATE:20270923
+SUMMARY:【開運日】引っ越し：大明日・母倉日
+DESCRIPTION:2027-09-22（水）甲辰の日・六曜大安／スコア54／
+ 大明日・母倉日\n大明日・母倉日・大安が重なる日で
+ す。 吉方位：東・南西 ／ 避けたい方位：北・北東・
+ 南東・南・北西（五黄殺・歳破・本命的殺・暗剣殺・
+ 本命殺）。月盤：五黄殺 東・暗剣殺 西。\n※暦注・九
+ 星気学の一般的な目安（エンタメ・参考情報）です。
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiun-2027-20271009-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271009
+DTEND;VALUE=DATE:20271010
+SUMMARY:【開運日】引っ越し：一粒万倍日・大明日・神吉
+ 日
+DESCRIPTION:2027-10-09（土）辛酉の日・六曜赤口／スコア56／
+ 一粒万倍日・大明日・神吉日\n一粒万倍日・大明日・
+ 神吉日が重なる日です。 吉方位：東・南西 ／ 避けた
+ い方位：北・北東・南東・南・北西（五黄殺・歳破・
+ 本命的殺・暗剣殺・本命殺）。月盤：五黄殺 南東・暗
+ 剣殺 北西。\n※暦注・九星気学の一般的な目安（エン
+ タメ・参考情報）です。
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiun-2027-20271017-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271017
+DTEND;VALUE=DATE:20271018
+SUMMARY:【開運日】引っ越し：大明日・母倉日・巳の日・
+ 己巳の日・神吉日
+DESCRIPTION:2027-10-17（日）己巳の日・六曜友引／スコア62／
+ 大明日・母倉日・巳の日・己巳の日・神吉日\n大明日
+ ・母倉日・巳の日・己巳の日・神吉日・友引が重なる
+ 日です。 吉方位：東・南西 ／ 避けたい方位：北・北
+ 東・南東・南・北西（五黄殺・歳破・本命的殺・暗剣
+ 殺・本命殺）。月盤：五黄殺 南東・暗剣殺 北西。\n※
+ 暦注・九星気学の一般的な目安（エンタメ・参考情報
+ ）です。
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiun-2027-20271020-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271020
+DTEND;VALUE=DATE:20271021
+SUMMARY:【開運日】引っ越し：大明日・神吉日
+DESCRIPTION:2027-10-20（水）壬申の日・六曜大安／スコア50／
+ 大明日・神吉日\n大明日・神吉日・大安が重なる日で
+ す。 吉方位：東・南西 ／ 避けたい方位：北・北東・
+ 南東・南・北西（五黄殺・歳破・本命的殺・暗剣殺・
+ 本命殺）。月盤：五黄殺 南東・暗剣殺 北西。\n※暦注
+ ・九星気学の一般的な目安（エンタメ・参考情報）で
+ す。
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiun-2027-20271021-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271021
+DTEND;VALUE=DATE:20271022
+SUMMARY:【開運日】引っ越し：一粒万倍日・大明日・神吉
+ 日
+DESCRIPTION:2027-10-21（木）癸酉の日・六曜赤口／スコア56／
+ 一粒万倍日・大明日・神吉日\n一粒万倍日・大明日・
+ 神吉日が重なる日です。 吉方位：東・南西 ／ 避けた
+ い方位：北・北東・南東・南・北西（五黄殺・歳破・
+ 本命的殺・暗剣殺・本命殺）。月盤：五黄殺 南東・暗
+ 剣殺 北西。\n※暦注・九星気学の一般的な目安（エン
+ タメ・参考情報）です。
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiun-2027-20271102-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271102
+DTEND;VALUE=DATE:20271103
+SUMMARY:【開運日】引っ越し：一粒万倍日・神吉日
+DESCRIPTION:2027-11-02（火）乙酉の日・六曜友引／スコア54／
+ 一粒万倍日・神吉日\n一粒万倍日・神吉日・友引が重
+ なる日です。 吉方位：東・南西 ／ 避けたい方位：北
+ ・北東・南東・南・北西（五黄殺・歳破・本命的殺・
+ 暗剣殺・本命殺）。月盤：五黄殺 南東・暗剣殺 北西
+ 。\n※暦注・九星気学の一般的な目安（エンタメ・参
+ 考情報）です。
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiun-2027-20271114-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271114
+DTEND;VALUE=DATE:20271115
+SUMMARY:【開運日】引っ越し：一粒万倍日・母倉日・神吉
+ 日
+DESCRIPTION:2027-11-14（日）丁酉の日・六曜友引／スコア54／
+ 一粒万倍日・母倉日・神吉日\n一粒万倍日・母倉日・
+ 神吉日・友引が重なる日です。 吉方位：東・南西 ／ 
+ 避けたい方位：北・北東・南東・南・北西（五黄殺・
+ 歳破・本命的殺・暗剣殺・本命殺）。月盤：五黄殺・
+ 暗剣殺なし（五黄が中宮）。\n※暦注・九星気学の一
+ 般的な目安（エンタメ・参考情報）です。
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiun-2027-20271123-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271123
+DTEND;VALUE=DATE:20271124
+SUMMARY:【開運日】引っ越し：大明日・神吉日
+DESCRIPTION:2027-11-23（火）丙午の日・六曜大安／スコア50／
+ 大明日・神吉日\n大明日・神吉日・大安が重なる日で
+ す。 吉方位：東・南西 ／ 避けたい方位：北・北東・
+ 南東・南・北西（五黄殺・歳破・本命的殺・暗剣殺・
+ 本命殺）。月盤：五黄殺・暗剣殺なし（五黄が中宮）
+ 。\n※暦注・九星気学の一般的な目安（エンタメ・参
+ 考情報）です。
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiun-2027-20271126-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271126
+DTEND;VALUE=DATE:20271127
+SUMMARY:【開運日】引っ越し：一粒万倍日・大明日・母倉
+ 日・神吉日
+DESCRIPTION:2027-11-26（金）己酉の日・六曜友引／スコア68／
+ 一粒万倍日・大明日・母倉日・神吉日\n一粒万倍日・
+ 大明日・母倉日・神吉日・友引が重なる日です。 吉方
+ 位：東・南西 ／ 避けたい方位：北・北東・南東・南
+ ・北西（五黄殺・歳破・本命的殺・暗剣殺・本命殺）
+ 。月盤：五黄殺・暗剣殺なし（五黄が中宮）。\n※暦
+ 注・九星気学の一般的な目安（エンタメ・参考情報）
+ です。
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiun-2027-20271207-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271207
+DTEND;VALUE=DATE:20271208
+SUMMARY:【開運日】引っ越し：大明日・母倉日・神吉日
+DESCRIPTION:2027-12-07（火）庚申の日・六曜友引／スコア52／
+ 大明日・母倉日・神吉日\n大明日・母倉日・神吉日・
+ 友引が重なる日です。 吉方位：東・南西 ／ 避けたい
+ 方位：北・北東・南東・南・北西（五黄殺・歳破・本
+ 命的殺・暗剣殺・本命殺）。月盤：五黄殺 北西・暗剣
+ 殺 南東。 この日は大雪の節入り日です。\n※暦注・九
+ 星気学の一般的な目安（エンタメ・参考情報）です。
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiun-2027-20271211-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271211
+DTEND;VALUE=DATE:20271212
+SUMMARY:【開運日】引っ越し：天赦日・一粒万倍日・甲子
+ の日
+DESCRIPTION:2027-12-11（土）甲子の日・六曜赤口／スコア80／
+ 天赦日・一粒万倍日・甲子の日\n天赦日・一粒万倍日
+ ・甲子の日が重なる日です。 吉方位：東・南西 ／ 避
+ けたい方位：北・北東・南東・南・北西（五黄殺・歳
+ 破・本命的殺・暗剣殺・本命殺）。月盤：五黄殺 北西
+ ・暗剣殺 南東。\n※暦注・九星気学の一般的な目安（
+ エンタメ・参考情報）です。
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiun-2027-20271216-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271216
+DTEND;VALUE=DATE:20271217
+SUMMARY:【開運日】引っ越し：大明日・巳の日・己巳の日
+ ・神吉日
+DESCRIPTION:2027-12-16（木）己巳の日・六曜大安／スコア52／
+ 大明日・巳の日・己巳の日・神吉日\n大明日・巳の日
+ ・己巳の日・神吉日・大安が重なる日です。 吉方位：
+ 東・南西 ／ 避けたい方位：北・北東・南東・南・北
+ 西（五黄殺・歳破・本命的殺・暗剣殺・本命殺）。月
+ 盤：五黄殺 北西・暗剣殺 南東。\n※暦注・九星気学の
+ 一般的な目安（エンタメ・参考情報）です。
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiun-2027-20271219-hikkoshi@yukio34294-dot.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271219
+DTEND;VALUE=DATE:20271220
+SUMMARY:【開運日】引っ越し：大明日・母倉日・神吉日
+DESCRIPTION:2027-12-19（日）壬申の日・六曜友引／スコア52／
+ 大明日・母倉日・神吉日\n大明日・母倉日・神吉日・
+ 友引が重なる日です。 吉方位：東・南西 ／ 避けたい
+ 方位：北・北東・南東・南・北西（五黄殺・歳破・本
+ 命的殺・暗剣殺・本命殺）。月盤：五黄殺 北西・暗剣
+ 殺 南東。\n※暦注・九星気学の一般的な目安（エンタ
+ メ・参考情報）です。
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
