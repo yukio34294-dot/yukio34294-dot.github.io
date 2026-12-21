@@ -237,10 +237,16 @@ def main():
             errors.append(f"로컬 페이지에 외부 link: {href}")
         elif href and not href.startswith("#"):
             check((ROOT / href.lstrip("/")).exists(), f"link 대상 파일 없음: {href}")
+    ga_scripts = [s for s in p._script_srcs if s.startswith("https://www.googletagmanager.com/gtag/js?")]
+    check(len(ga_scripts) <= 1, f"GA4 gtag.js가 중복 로드됨: {ga_scripts}")
     for src in p._script_srcs:
+        # GA4 측정 태그(gtag.js)만 외부 스크립트로 허용
+        if src in ga_scripts:
+            continue
         check(not src.startswith("http"), f"외부 스크립트 사용: {src}")
         check((ROOT / src).exists(), f"스크립트 파일 없음: {src}")
-    check(p._script_srcs == ["data.js", "core.js", "app.js"], f"스크립트 로드 순서/목록: {p._script_srcs}")
+    local_scripts = [s for s in p._script_srcs if s not in ga_scripts]
+    check(local_scripts == ["data.js", "core.js", "app.js"], f"스크립트 로드 순서/목록: {local_scripts}")
 
     # 광고 영역: 비어 있고 보이는 플레이스홀더 없음
     for aid in ("ad-top", "ad-bottom"):

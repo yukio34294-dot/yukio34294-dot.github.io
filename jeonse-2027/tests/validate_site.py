@@ -120,6 +120,9 @@ def main() -> int:
         elif not (ROOT / href).exists():
             errors.append(f"로컬 리소스 없음: {href}")
     for src in checker.scripts["src"]:
+        # GA4 측정 태그(gtag.js)만 외부 스크립트로 허용
+        if src.startswith("https://www.googletagmanager.com/gtag/js?"):
+            continue
         if not (ROOT / src).exists():
             errors.append(f"스크립트 파일 없음: {src}")
 
