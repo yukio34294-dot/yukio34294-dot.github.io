@@ -1567,6 +1567,41 @@ select {
   color: var(--slate-500);
 }
 
+/* ---------- 関連ツール ---------- */
+
+.related-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.related-list li {
+  padding: 14px 16px;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius);
+  background: var(--slate-50);
+}
+
+.related-list a {
+  display: inline-block;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--navy-700);
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+.related-desc {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--slate-600);
+}
+
 /* ---------- フッター ---------- */
 
 .site-footer {

@@ -1,0 +1,994 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>相続空き家 3,000万円特別控除 2028年改正対応｜判定＆2027年vs2028年 売却税シミュレーター</title>
+  <meta name="description" content="相続した実家を2027年に売るか、2028年まで待つか。令和9年度与党税制改正大綱（2026年12月18日公表）で対象が2001年（平成13年）12月31日以前の建築まで広がる「空き家の3,000万円特別控除」について、対象要件の判定、控除額（2,000万円／期限年1,500万円）、長期譲渡所得20.315%の税額と実手取り、損益分岐の値下がり率を無料で試算します。">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0f2b32">
+  <meta name="format-detection" content="telephone=no">
+
+  <meta name="naver-site-verification" content="375f9519626988cdb8a08de8fa53bc2d565f07ec" />
+
+  <link rel="canonical" href="https://yukio34294-dot.github.io/jp-akiya-2028/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="相続空き家 3,000万円特別控除 判定＆売却税シミュレーター">
+  <meta property="og:title" content="相続空き家 3,000万円特別控除 2028年改正対応｜判定＆2027年vs2028年 売却税シミュレーター">
+  <meta property="og:description" content="2027年に売る vs 2028年まで待つ。2001年築まで対象拡大・控除2,000万円（期限年1,500万円）の判定と税額比較、損益分岐の値下がり率をその場で試算。">
+  <meta property="og:url" content="https://yukio34294-dot.github.io/jp-akiya-2028/">
+  <meta property="og:image" content="https://yukio34294-dot.github.io/jp-akiya-2028/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="相続空き家 3,000万円特別控除（2028年改正対応）判定＆売却税シミュレーター">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="相続空き家 3,000万円特別控除 2028年改正対応｜判定＆売却税シミュレーター">
+  <meta name="twitter:description" content="2027年に売る vs 2028年まで待つ。2001年築まで対象拡大・控除2,000万円（期限年1,500万円）の判定と税額比較、損益分岐の値下がり率をその場で試算。">
+  <meta name="twitter:image" content="https://yukio34294-dot.github.io/jp-akiya-2028/og-image.png">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZM87JR21ND"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZM87JR21ND');
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "相続空き家 3,000万円特別控除（2028年改正対応）判定＆売却税シミュレーター",
+        "alternateName": "相続空き家の3,000万円特別控除 2028年改正 判定・売却税比較ツール（令和9年度与党大綱対応）",
+        "url": "https://yukio34294-dot.github.io/jp-akiya-2028/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web browser",
+        "browserRequirements": "JavaScript を有効にしてください",
+        "inLanguage": "ja",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "JPY"
+        },
+        "description": "相続した被相続人の居住用財産（空き家）を売ったときの3,000万円特別控除について、令和9年度与党税制改正大綱（2026年12月18日公表）の2028年改正（建築時期を平成13年12月31日以前に拡大、控除2,000万円・期限年1,500万円、適用期限を4年延長）を踏まえた対象要件の判定と、2027年に売る場合・2028年以降に売る場合の長期譲渡所得（20.315%）の税額・実手取り比較、損益分岐の値下がり率を試算する無料のWebアプリです。",
+        "featureList": [
+          "建築時期（昭和56年5月31日以前／昭和56年6月1日〜平成13年12月31日／平成14年1月1日以後）別の対象判定",
+          "相続開始日から3年を経過する日の属する年の12月31日までの期限判定（1月1日相続の1年前倒しに対応）",
+          "控除額の自動判定（3,000万円／2,000万円／期限年1,500万円・2,000万円、相続人3人以上は現行上限2,000万円）",
+          "2027年に売る場合と2028年以降（控除が減る前／期限年）に売る場合の税額・実手取り比較",
+          "長期譲渡所得20.315%による税額の内訳（所得税・復興特別所得税・住民税）と概算取得費5%への対応",
+          "待って得になる売却価格の値下がり率（損益分岐）と待つ間の維持費の反映",
+          "相続した年別の控除額早見表（2027年〜2031年）と要件チェックリスト、FAQ"
+        ],
+        "dateModified": "2026-12-21"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "2028年（令和10年）から相続空き家の3,000万円特別控除はどう変わりますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "2026年12月18日公表の令和9年度与党税制改正大綱では、適用期限を4年延長して令和13年12月31日（2031年12月31日）までとし、対象となる家屋の建築時期を現行の昭和56年5月31日以前から平成13年12月31日以前に広げるとされています。新たに対象となる昭和56年6月1日〜平成13年12月31日建築の家屋は、譲渡時の耐震基準適合の判定が不要となる一方、控除額は2,000万円（相続開始日から3年を経過する日の属する年の譲渡は1,500万円）です。昭和56年5月31日以前の家屋も、同じ「3年を経過する日の属する年」に売ると控除額が2,000万円（現行3,000万円）に下がります。改正は令和10年1月1日以後の譲渡に適用されます（大綱33〜34頁）。大綱は法律成立前の内容で、成立する法律・政令により変わる場合があります。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "1990年（平成2年）に建てられた実家を2027年に売ったら控除は使えますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "使えません。昭和56年6月1日以後に建てられた家屋が対象になるのは、2028年（令和10年）1月1日以後の譲渡からです（大綱の注）。2027年中の売却では、現行法どおり昭和56年5月31日以前に建築された家屋だけが対象です。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "2002年（平成14年）以降に建てられた家は対象になりますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "なりません。大綱で広がるのは、平成13年（2001年）12月31日以前に建築された家屋までです。平成14年1月1日以後に建築された家屋は、今回の改正でも対象外です。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "相続した年によって、控除を使える年と控除額はどう変わりますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "売却の期限は、相続開始日から3年を経過する日の属する年の12月31日です。新たに対象となる昭和56年6月1日〜平成13年12月31日建築の家屋は、2025年に相続なら2028年の1年間だけ1,500万円、2026年に相続なら2028年が2,000万円・2029年（期限年）が1,500万円、2027年に相続なら2028年〜2029年が2,000万円・2030年（期限年）が1,500万円です。2024年以前に相続した人は、2028年を待つ前に期限が来るため使えません。1月1日に亡くなった場合は3年を経過する日が前年の12月31日となり、期限が1年前倒しになります（例：2025年1月1日相続→期限は2027年12月31日で、拡大の対象外）。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "昭和56年5月31日以前の古い家屋は、2028年以降どうなりますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "控除額は原則3,000万円のままですが、相続開始日から3年を経過する日の属する年の1月1日〜12月31日（期限年）に譲渡すると、控除額は2,000万円に下がります（大綱②）。現行法では期限年でも3,000万円なので、2028年以降に期限年を迎える人は、控除額だけを見ると早めに売るほうが有利になる場合があります。昭和56年5月31日以前の家屋は、譲渡の時に一定の耐震基準を満たすこと（または譲渡日の属する年の翌年2月15日までに耐震改修・取壊し）が必要です。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "控除を使うと税金はいくらくらい安くなりますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "長期譲渡所得（所有期間5年超）の税率は、所得税15%・復興特別所得税0.315%・住民税5%を合わせて20.315%です。例えば売却代金3,000万円・取得費と譲渡費用の合計800万円（売却益2,200万円）の場合、控除なしの税額は約447万円、2,000万円控除なら約41万円、1,500万円控除なら約142万円が目安です。所有期間が5年以下の短期譲渡所得（39.63%）は本ツールの計算に含めていません。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "2028年まで待つデメリットはありますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "待つ間に売却価格が下がる、固定資産税・火災保険・管理費などの維持費がかかる、家屋が傷むといったリスクがあります。上の例（売却代金3,000万円・取得費と譲渡費用800万円）では、2,000万円控除で売却価格が約447万円（約15%）下がると、2027年に売る場合と実手取りが同じになります。また、待つ間に人に貸したり住んだりすると、この特例の対象から外れます。相続税の取得費加算の特例は、相続税の申告期限の翌日から3年を経過する日までの売却が対象で、空き家の特例とはどちらか一方しか使えません。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "相続人が3人以上いる場合はどうなりますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "現行制度（令和6年1月1日以後の譲渡）では、家屋と敷地を相続した相続人の数が3人以上の場合は控除額の上限が2,000万円です（国税庁 No.3306）。新たに対象となる昭和56年6月1日〜平成13年12月31日の家屋について、相続人が3人以上の場合の控除額との関係は大綱に記載がありません。本シミュレーターは大綱に書かれた2,000万円・1,500万円のまま計算していますが、成立する法律・政令の内容をご確認ください。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "新たに対象となる家屋は、耐震基準を満たす必要がありますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "大綱では、昭和56年6月1日〜平成13年12月31日に建築された家屋については、譲渡の時点で耐震基準に適合することの要件の判定を不要としています。一方、昭和56年5月31日以前の家屋は、これまでどおり譲渡の時に一定の耐震基準を満たすこと（または譲渡日の属する年の翌年2月15日までに耐震改修・取壊しを行うこと）が必要です。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "家を取り壊して土地だけを売る場合や、ほかに気をつける要件はありますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "大綱は、新たに対象となる昭和56年6月1日以後の家屋を取り壊して土地だけを売る場合について個別の記載がありません。解体の契約は、法律や国の案内で扱いが分かってから決めるのが安全です。ほかの要件は現行どおりで、被相続人が亡くなる直前まで一人で住んでいたこと、区分所有建物でないこと、相続後に事業・賃貸・居住に使っていないこと、売却代金が1億円以下であること、親子・夫婦など特別の関係がある人に売らないこと、市区町村の確認書を添えて確定申告することなどが必要です。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "このシミュレーターの結果をそのまま申告に使えますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "本ツールは一般的な情報提供を目的とした概算シミュレーターです。2028年以降の内容は令和9年度与党税制改正大綱（2026年12月18日公表）に基づく試算で、国会での法律成立前の内容です。実際の適用可否や税額は、税務署や税理士などの専門家にご確認ください。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<a class="skip-link" href="#calculator">試算フォームへ移動</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="相続空き家 3,000万円特別控除 判定＆売却税シミュレーター トップ">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="32" height="32" rx="8" fill="#0f2b32"/>
+          <path d="M6.5 15.5 16 7.5l9.5 8" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M9.5 14.5v9.5h13v-9.5" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M13.8 24v-5.2h4.4V24" stroke="#8fd3d6" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M24.2 11.6v5.2M21.6 14.2h5.2" stroke="#f2b38a" stroke-width="1.9" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>相続空き家 3,000万円特別控除 シミュレーター</strong>
+        <span class="brand-sub">2028年改正（令和9年度与党大綱）対応・2027年比較</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="ページ内メニュー">
+      <a href="#calculator">試算する</a>
+      <a href="#table">早見表</a>
+      <a href="#requirements">要件と解説</a>
+      <a href="#faq">よくある質問</a>
+      <a href="#sources">出典</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="container hero-inner">
+      <p class="hero-badge">令和9年度与党税制改正大綱（2026年12月18日公表）ベース・法律成立後に確定</p>
+      <h1>相続した実家、2027年に売る？<br class="sp-only">2028年まで待つ？</h1>
+      <p class="hero-lead">空き家の3,000万円特別控除は、2028年（令和10年）1月1日以後の譲渡から<strong>2001年（平成13年）12月31日以前に建てた家</strong>まで対象が広がります（控除2,000万円・期限年1,500万円、耐震基準の判定は不要）。建築時期・相続開始日・売る日を入れるだけで、<strong>対象要件の判定</strong>、<strong>2027年に売る場合と2028年以降に売る場合の税額・実手取り</strong>、<strong>待って得になる値下がり率（損益分岐）</strong>までその場で試算できます。</p>
+      <div class="legal-notice" role="note" aria-label="法的注意事項">
+        <span class="notice-tag">大綱ベース</span>
+        <p><strong>2028年（令和10年）1月1日以後の譲渡分は、2026年12月18日に公表された令和9年度与党税制改正大綱に基づく試算であり、国会での法律成立前の内容です。</strong>成立する法律・政令により内容が変わる場合があります。相続人3人以上の控除額など、大綱に記載がない点は画面で明示しています。</p>
+      </div>
+      <p class="hero-meta">最終更新：<time datetime="2026-12-21">2026年12月21日</time> ／ 無料・登録不要 ／ 入力内容はブラウザ内だけで計算されます</p>
+    </div>
+  </section>
+
+  <section id="calculator" class="section calculator-section" aria-labelledby="calc-title">
+    <div class="container">
+      <div class="calculator-grid">
+
+        <!-- ===== 入力フォーム ===== -->
+        <form id="calc-form" class="card form-card" novalidate aria-labelledby="calc-title">
+          <div class="form-head">
+            <h2 id="calc-title" class="card-title">条件を入力して試算</h2>
+            <button type="button" id="reset-btn" class="link-btn">初期値に戻す</button>
+          </div>
+
+          <!-- 建築時期 -->
+          <fieldset class="field fieldset">
+            <legend class="field-label">家屋の建築時期</legend>
+            <p class="field-hint">登記事項証明書などで建築日を確認しましょう。建築日は3つの区分で判定します。</p>
+            <div class="option-grid cols-1">
+              <label class="option">
+                <input type="radio" name="buildPeriod" value="old">
+                <span class="radio-dot" aria-hidden="true"></span>
+                <span class="option-text">
+                  <span class="option-title">昭和56年5月31日以前（旧耐震）</span>
+                  <span class="option-desc">現行制度の対象。控除3,000万円。2028年1月1日以後の期限年は2,000万円に（大綱②）・耐震基準の判定が必要</span>
+                </span>
+              </label>
+              <label class="option">
+                <input type="radio" name="buildPeriod" value="new" checked>
+                <span class="radio-dot" aria-hidden="true"></span>
+                <span class="option-text">
+                  <span class="option-title">昭和56年6月1日〜平成13年12月31日（2001年12月31日以前）</span>
+                  <span class="option-desc">2028年1月1日以後の譲渡から新たに対象（大綱①）。控除2,000万円／期限年1,500万円・耐震基準の判定は不要</span>
+                </span>
+              </label>
+              <label class="option">
+                <input type="radio" name="buildPeriod" value="after2002">
+                <span class="radio-dot" aria-hidden="true"></span>
+                <span class="option-text">
+                  <span class="option-title">平成14年1月1日以後（2002年以降）</span>
+                  <span class="option-desc">今回の大綱でも対象外（平成13年12月31日以前が要件）</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- 日付 -->
+          <div class="field-row">
+            <div class="field">
+              <label for="deathDate" class="field-label">相続開始日（亡くなった日）</label>
+              <p class="field-hint" id="deathDate-hint">売却の期限（3年を経過する日の属する年の12月31日）の計算に使います</p>
+              <input type="date" id="deathDate" name="deathDate" value="2026-05-15" min="2016-01-01" max="2040-12-31" aria-describedby="deathDate-hint">
+            </div>
+            <div class="field">
+              <label for="saleDate" class="field-label">譲渡（引渡し）予定日</label>
+              <p class="field-hint" id="saleDate-hint">原則として引渡しの日で判定します</p>
+              <input type="date" id="saleDate" name="saleDate" value="2028-06-30" min="2016-01-01" max="2040-12-31" aria-describedby="saleDate-hint">
+            </div>
+          </div>
+          <div class="chips" role="group" aria-label="譲渡予定日のクイック入力">
+            <button type="button" class="chip" data-sale-chip="2027" aria-pressed="false">2027年に売る</button>
+            <button type="button" class="chip is-active" data-sale-chip="2028" aria-pressed="true">2028年に売る</button>
+            <button type="button" class="chip" data-sale-chip="final" aria-pressed="false"><span id="chip-final-label">期限年</span>に売る</button>
+          </div>
+
+          <!-- 相続人の数 -->
+          <fieldset class="field fieldset">
+            <legend class="field-label">家屋・敷地を相続した相続人の数</legend>
+            <div class="option-grid cols-1">
+              <label class="option">
+                <input type="radio" name="heirs" value="1_2" checked>
+                <span class="radio-dot" aria-hidden="true"></span>
+                <span class="option-text">
+                  <span class="option-title">1〜2人</span>
+                  <span class="option-desc">相続人の数による上限の制限はありません</span>
+                </span>
+              </label>
+              <label class="option">
+                <input type="radio" name="heirs" value="3plus">
+                <span class="radio-dot" aria-hidden="true"></span>
+                <span class="option-text">
+                  <span class="option-title">3人以上</span>
+                  <span class="option-desc">現行の上限2,000万円（令和6年1月1日以後の譲渡）。新たに2028年から対象となる家屋の3人以上の取扱いは大綱に記載なし</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- 被相続人の居住状況 -->
+          <fieldset class="field fieldset">
+            <legend class="field-label">被相続人の居住状況（亡くなる直前）</legend>
+            <div class="option-grid cols-1">
+              <label class="option">
+                <input type="radio" name="deceasedUse" value="alone" checked>
+                <span class="radio-dot" aria-hidden="true"></span>
+                <span class="option-text">
+                  <span class="option-title">被相続人がその家に一人で住んでいた</span>
+                  <span class="option-desc">相続の開始の直前まで被相続人が居住し、ほかに住んでいた人はいなかった</span>
+                </span>
+              </label>
+              <label class="option">
+                <input type="radio" name="deceasedUse" value="facility">
+                <span class="radio-dot" aria-hidden="true"></span>
+                <span class="option-text">
+                  <span class="option-title">老人ホーム等に入所していた</span>
+                  <span class="option-desc">要介護認定など「特定事由」による入所は、一定要件（従前居住用家屋）で対象となり得ます（国税庁 No.3307）</span>
+                </span>
+              </label>
+              <label class="option">
+                <input type="radio" name="deceasedUse" value="other">
+                <span class="radio-dot" aria-hidden="true"></span>
+                <span class="option-text">
+                  <span class="option-title">他の人が住んでいた・居住していなかった</span>
+                  <span class="option-desc">被相続人が住んでおらず、他の人の居住があった場合などは対象外</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- 相続後の利用 -->
+          <fieldset class="field fieldset">
+            <legend class="field-label">相続してから売るまでの利用</legend>
+            <div class="option-grid cols-1">
+              <label class="option">
+                <input type="radio" name="afterUse" value="vacant" checked>
+                <span class="radio-dot" aria-hidden="true"></span>
+                <span class="option-text">
+                  <span class="option-title">空き家のまま（事業・賃貸・居住に使っていない）</span>
+                  <span class="option-desc">相続の時から譲渡の時まで、事業の用・貸付けの用・居住の用に供していない</span>
+                </span>
+              </label>
+              <label class="option">
+                <input type="radio" name="afterUse" value="used">
+                <span class="radio-dot" aria-hidden="true"></span>
+                <span class="option-text">
+                  <span class="option-title">貸した・住んだ・事業に使った</span>
+                  <span class="option-desc">待つ間に人に貸すと、この特例の対象から外れます</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- 区分所有 -->
+          <fieldset class="field fieldset">
+            <legend class="field-label">建物の区分所有</legend>
+            <div class="option-grid cols-1">
+              <label class="option">
+                <input type="radio" name="ownership" value="single" checked>
+                <span class="radio-dot" aria-hidden="true"></span>
+                <span class="option-text">
+                  <span class="option-title">区分所有建物登記なし（一戸建てなど）</span>
+                  <span class="option-desc">区分所有建物登記がされていない家屋</span>
+                </span>
+              </label>
+              <label class="option">
+                <input type="radio" name="ownership" value="condo">
+                <span class="radio-dot" aria-hidden="true"></span>
+                <span class="option-text">
+                  <span class="option-title">区分所有建物登記あり（分譲マンションなど）</span>
+                  <span class="option-desc">区分所有建物は対象外（大綱でも変更なし）</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- 譲渡価額 -->
+          <div class="field">
+            <label for="salePrice" class="field-label">譲渡価額（売却代金）</label>
+            <p class="field-hint" id="salePrice-hint">家屋・敷地の売却代金。1億円（10,000万円）以下が要件です（他の相続人との分割売却分を含めた合計で判定）</p>
+            <div class="input-unit">
+              <input id="salePrice" name="salePrice" type="number" inputmode="decimal" min="0" max="100000" step="10" value="3000" aria-describedby="salePrice-hint">
+              <span class="unit">万円</span>
+            </div>
+            <div class="chips" role="group" aria-label="譲渡価額のクイック入力">
+              <button type="button" class="chip" data-price="1000">1,000万円</button>
+              <button type="button" class="chip" data-price="2000">2,000万円</button>
+              <button type="button" class="chip" data-price="3000">3,000万円</button>
+              <button type="button" class="chip" data-price="5000">5,000万円</button>
+              <button type="button" class="chip" data-price="10000">1億円</button>
+            </div>
+          </div>
+
+          <!-- 取得費・譲渡費用 -->
+          <div class="field-row">
+            <div class="field">
+              <label for="acquisitionCost" class="field-label">取得費（購入代金など）</label>
+              <p class="field-hint" id="acquisitionCost-hint">被相続人が買ったときの価格＋改良費・設備費など（建物は減価償却相当額を差し引き）</p>
+              <div class="input-unit">
+                <input id="acquisitionCost" name="acquisitionCost" type="number" inputmode="decimal" min="0" max="100000" step="10" value="700" aria-describedby="acquisitionCost-hint">
+                <span class="unit">万円</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="transferCost" class="field-label">譲渡費用</label>
+              <p class="field-hint" id="transferCost-hint">仲介手数料・測量費・印紙代・解体費・立退料など</p>
+              <div class="input-unit">
+                <input id="transferCost" name="transferCost" type="number" inputmode="decimal" min="0" max="100000" step="10" value="100" aria-describedby="transferCost-hint">
+                <span class="unit">万円</span>
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <label class="checkbox-line">
+              <input type="checkbox" id="useEstimatedCost" name="useEstimatedCost">
+              <span>取得費が不明・資料がない（概算取得費：譲渡価額の5%で計算）</span>
+            </label>
+            <p class="field-note" id="acq-estimated-note" hidden></p>
+          </div>
+
+          <!-- 維持費 -->
+          <div class="field">
+            <label for="holdingCost" class="field-label">待つ間の維持費（1年あたり・任意）</label>
+            <p class="field-hint" id="holdingCost-hint">固定資産税・火災保険・管理・草刈り・修繕など。2028年以降まで待つ場合の比較と損益分岐に反映されます（0なら無視）</p>
+            <div class="input-unit">
+              <input id="holdingCost" name="holdingCost" type="number" inputmode="decimal" min="0" max="10000" step="1" value="0" aria-describedby="holdingCost-hint">
+              <span class="unit">万円/年</span>
+            </div>
+          </div>
+
+          <!-- その他の要件 -->
+          <details class="other-req" open>
+            <summary>その他の要件の確認（通常はすべてチェックのまま）</summary>
+            <div class="check-options">
+              <label class="checkbox-line"><input type="checkbox" id="reqUnrelated" name="reqUnrelated" checked><span>売却相手は、親子・夫婦・生計を一にする親族など「特別の関係がある人」ではない</span></label>
+              <label class="checkbox-line"><input type="checkbox" id="reqNoOther" name="reqNoOther" checked><span>相続財産を譲渡した場合の取得費の特例（取得費加算）など、他の特例を適用していない</span></label>
+              <label class="checkbox-line"><input type="checkbox" id="reqNoPrior" name="reqNoPrior" checked><span>同一の被相続人から相続した家屋・敷地について、この特例をまだ適用していない</span></label>
+            </div>
+            <div class="seismic-field" id="seismic-field" hidden>
+              <label class="checkbox-line"><input type="checkbox" id="seismicOk" name="seismicOk" checked><span>昭和56年5月31日以前の家屋：譲渡の時に一定の耐震基準を満たす（または譲渡日の属する年の翌年2月15日までに耐震改修・取壊しを行う）</span></label>
+            </div>
+            <p class="field-hint" id="seismic-note" hidden>新たに対象となる昭和56年6月1日〜平成13年12月31日の家屋は、耐震基準に適合するかの判定は不要です（大綱①）。</p>
+          </details>
+        </form>
+
+        <!-- ===== 結果 ===== -->
+        <div class="result-column" id="results" aria-live="polite">
+
+          <!-- メイン結果 -->
+          <section class="card result-card" aria-labelledby="result-title">
+            <div class="result-head">
+              <h2 id="result-title" class="card-title">試算結果</h2>
+              <span id="result-pill" class="pill pill-success">特別控除の対象</span>
+            </div>
+            <p class="result-period" id="result-period">譲渡予定日：2028年6月30日 ／ 令和10年1月1日以後の譲渡（大綱改正後）</p>
+
+            <div class="result-main">
+              <p class="result-main-label">推定税額（目安・長期譲渡所得20.315%）</p>
+              <p class="result-main-value" id="tax-value">40.6万円</p>
+              <p class="result-main-sub" id="tax-yen">406,300円</p>
+            </div>
+
+            <dl class="stat-grid">
+              <div class="stat">
+                <dt>特別控除額</dt>
+                <dd id="deduction-value">2,000万円</dd>
+              </div>
+              <div class="stat">
+                <dt>課税長期譲渡所得</dt>
+                <dd id="taxable-value">200万円</dd>
+              </div>
+              <div class="stat">
+                <dt>実手取り目安</dt>
+                <dd id="net-value">2,859.4万円</dd>
+              </div>
+            </dl>
+
+            <p class="limit-reason" id="deduction-reason">昭和56年6月1日〜平成13年12月31日の家屋 × 令和10年1月1日以後の譲渡 → 2,000万円（大綱①：耐震判定不要）</p>
+
+            <div class="table-scroll">
+              <table class="breakdown-table">
+                <caption class="sr-only">譲渡所得と税額の内訳</caption>
+                <tbody id="breakdown-body">
+                  <tr><th scope="row">譲渡価額（売却代金）</th><td>3,000万円</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="result-note" id="result-note" hidden></p>
+          </section>
+
+          <!-- 2027 vs 2028 -->
+          <section class="card compare-card" aria-labelledby="compare-title">
+            <h2 id="compare-title" class="card-title">2027年に売る vs 2028年以降に売る</h2>
+            <p class="card-lead">同じ家・同じ売却価額で、売る年を変えた場合の比較です（税額は長期譲渡所得20.315%で計算。2028年以降の欄は待つ年数×維持費を差し引いた実手取り）。</p>
+            <div class="compare-grid cols-3">
+              <div class="compare-box" id="cmp-2027-box">
+                <p class="compare-year" id="cmp-2027-title">2027年に売る</p>
+                <dl>
+                  <div><dt>特別控除</dt><dd id="cmp-2027-ded">—</dd></div>
+                  <div><dt>推定税額</dt><dd id="cmp-2027-tax">—</dd></div>
+                  <div><dt>実手取り</dt><dd id="cmp-2027-net">—</dd></div>
+                </dl>
+                <p class="compare-tag is-off" id="cmp-2027-tag">—</p>
+              </div>
+              <div class="compare-box" id="cmp-2028-box">
+                <p class="compare-year" id="cmp-2028-title">2028年に売る</p>
+                <dl>
+                  <div><dt>特別控除</dt><dd id="cmp-2028-ded">—</dd></div>
+                  <div><dt>推定税額</dt><dd id="cmp-2028-tax">—</dd></div>
+                  <div><dt>実手取り</dt><dd id="cmp-2028-net">—</dd></div>
+                </dl>
+                <p class="compare-tag is-off" id="cmp-2028-tag">—</p>
+              </div>
+              <div class="compare-box" id="cmp-final-box">
+                <p class="compare-year" id="cmp-final-title">期限年に売る</p>
+                <dl>
+                  <div><dt>特別控除</dt><dd id="cmp-final-ded">—</dd></div>
+                  <div><dt>推定税額</dt><dd id="cmp-final-tax">—</dd></div>
+                  <div><dt>実手取り</dt><dd id="cmp-final-net">—</dd></div>
+                </dl>
+                <p class="compare-tag is-off" id="cmp-final-tag">—</p>
+              </div>
+            </div>
+            <p class="compare-diff" id="compare-diff">—</p>
+            <div class="breakeven-box" id="breakeven-box">
+              <p class="breakeven-title">損益分岐：待って得になる値下がり率</p>
+              <p class="breakeven-text" id="breakeven-text">—</p>
+            </div>
+            <p class="card-footnote" id="compare-footnote">※ 2028年以降の欄は、待つ年数（2027年からその年まで）×「待つ間の維持費（年額）」を差し引いた実手取りです。控除額・税額は令和9年度与党税制改正大綱（2026年12月18日公表）に基づく試算で、法律成立前の内容です。</p>
+          </section>
+
+          <!-- 要件チェック -->
+          <section class="card check-card" aria-labelledby="check-title">
+            <h2 id="check-title" class="card-title">要件チェック</h2>
+            <ul id="checklist" class="checklist">
+              <li class="check-item is-pass"><span class="check-icon" aria-hidden="true">✓</span><span class="check-text"><span class="check-label">建築時期</span><span class="check-detail">昭和56年6月1日〜平成13年12月31日の家屋 → 令和10年1月1日以後の譲渡から対象（大綱①の拡大）</span></span></li>
+            </ul>
+          </section>
+
+          <p class="disclaimer-box">本シミュレーターは一般的な情報提供を目的とした概算ツールであり、税務相談・申告代行・個別の税務判断を行うものではありません。実際の税額や適用可否は、税務署や税理士などの専門家にご確認ください。2028年以降の内容は令和9年度与党税制改正大綱（2026年12月18日公表）に基づく試算で、法律成立前の内容です。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 相続年別 早見表 ===== -->
+  <section id="table" class="section alt" aria-labelledby="table-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="table-title" class="section-title">相続した年別 控除額 早見表（2027年〜2031年）</h2>
+        <p class="section-lead">「相続開始日から3年を経過する日の属する年」が期限年です。相続した年（亡くなった年）と売る年の組み合わせで、空き家の特別控除がいくら使えるかを示します（単位：万円）。相続開始日は各年の6月15日と仮定した代表値で、1月1日に亡くなった場合の1年前倒しは注記をご覧ください。</p>
+      </div>
+
+      <!-- 新たに対象となる家屋 -->
+      <div class="card table-card" style="margin-bottom:18px">
+        <div class="table-scroll">
+          <table class="matrix-table" id="matrix-new">
+            <caption>① 昭和56年6月1日〜平成13年12月31日に建築された家屋（新たに対象・2028年1月1日以後の譲渡から・耐震基準の判定は不要）</caption>
+            <thead>
+              <tr>
+                <th scope="col">相続した年<br><small>（亡くなった年）</small></th>
+                <th scope="col">3年目の期限</th>
+                <th scope="col">2027年<br><small>現行法</small></th>
+                <th scope="col" class="is-reform-col">2028年<br><small>改正後</small></th>
+                <th scope="col" class="is-reform-col">2029年</th>
+                <th scope="col" class="is-reform-col">2030年</th>
+                <th scope="col" class="is-reform-col">2031年<br><small>延長後の期限</small></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">2024年</th>
+                <td>2027年12月31日</td>
+                <td class="cell-off" data-build="new" data-inherit="2024" data-sale="2027">—</td>
+                <td class="cell-off" data-build="new" data-inherit="2024" data-sale="2028">—</td>
+                <td class="cell-off" data-build="new" data-inherit="2024" data-sale="2029">—</td>
+                <td class="cell-off" data-build="new" data-inherit="2024" data-sale="2030">—</td>
+                <td class="cell-off" data-build="new" data-inherit="2024" data-sale="2031">—</td>
+              </tr>
+              <tr>
+                <th scope="row">2025年</th>
+                <td>2028年12月31日</td>
+                <td class="cell-off" data-build="new" data-inherit="2025" data-sale="2027">—</td>
+                <td class="cell-reduced" data-build="new" data-inherit="2025" data-sale="2028">1,500<small>期限年</small></td>
+                <td class="cell-off" data-build="new" data-inherit="2025" data-sale="2029">—</td>
+                <td class="cell-off" data-build="new" data-inherit="2025" data-sale="2030">—</td>
+                <td class="cell-off" data-build="new" data-inherit="2025" data-sale="2031">—</td>
+              </tr>
+              <tr>
+                <th scope="row">2026年</th>
+                <td>2029年12月31日</td>
+                <td class="cell-off" data-build="new" data-inherit="2026" data-sale="2027">—</td>
+                <td class="cell-ok" data-build="new" data-inherit="2026" data-sale="2028">2,000</td>
+                <td class="cell-reduced" data-build="new" data-inherit="2026" data-sale="2029">1,500<small>期限年</small></td>
+                <td class="cell-off" data-build="new" data-inherit="2026" data-sale="2030">—</td>
+                <td class="cell-off" data-build="new" data-inherit="2026" data-sale="2031">—</td>
+              </tr>
+              <tr>
+                <th scope="row">2027年</th>
+                <td>2030年12月31日</td>
+                <td class="cell-off" data-build="new" data-inherit="2027" data-sale="2027">—</td>
+                <td class="cell-ok" data-build="new" data-inherit="2027" data-sale="2028">2,000</td>
+                <td class="cell-ok" data-build="new" data-inherit="2027" data-sale="2029">2,000</td>
+                <td class="cell-reduced" data-build="new" data-inherit="2027" data-sale="2030">1,500<small>期限年</small></td>
+                <td class="cell-off" data-build="new" data-inherit="2027" data-sale="2031">—</td>
+              </tr>
+              <tr>
+                <th scope="row">2028年</th>
+                <td>2031年12月31日</td>
+                <td class="cell-off" data-build="new" data-inherit="2028" data-sale="2027">—</td>
+                <td class="cell-ok" data-build="new" data-inherit="2028" data-sale="2028">2,000</td>
+                <td class="cell-ok" data-build="new" data-inherit="2028" data-sale="2029">2,000</td>
+                <td class="cell-ok" data-build="new" data-inherit="2028" data-sale="2030">2,000</td>
+                <td class="cell-reduced" data-build="new" data-inherit="2028" data-sale="2031">1,500<small>期限年</small></td>
+              </tr>
+              <tr>
+                <th scope="row">2029年<small>期限年は2032年</small></th>
+                <td>2032年12月31日<small>制度期限は2031年12月31日</small></td>
+                <td class="cell-off" data-build="new" data-inherit="2029" data-sale="2027">—</td>
+                <td class="cell-off" data-build="new" data-inherit="2029" data-sale="2028">—</td>
+                <td class="cell-ok" data-build="new" data-inherit="2029" data-sale="2029">2,000</td>
+                <td class="cell-ok" data-build="new" data-inherit="2029" data-sale="2030">2,000</td>
+                <td class="cell-ok" data-build="new" data-inherit="2029" data-sale="2031">2,000<sup>※</sup></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="matrix-legend" aria-hidden="true">
+          <span><i class="lg-ok"></i>控除あり（期限年の前）</span>
+          <span><i class="lg-reduced"></i>期限年（控除額が下がる年）</span>
+          <span><i class="lg-off"></i>対象外・相続前</span>
+        </div>
+        <div class="table-notes">
+          <p><strong>読み方：</strong>たとえば2026年に相続した家屋（昭和56年6月1日〜平成13年12月31日建築）は、2028年に売ると2,000万円、期限年の2029年に売ると1,500万円の控除になります。2027年に売っても対象外（控除0）です。2,000万円の控除を使いたいなら、期限年の前の年までに売るのが基本です。</p>
+          <p><sup>※</sup> 2029年に相続した場合、3年を経過する日の属する年は2032年ですが、制度の適用期限が令和13年12月31日（2031年12月31日）までのため、期限年の減額はなく2031年まで通常の控除額（2,000万円）で売却できます。</p>
+          <p><strong>1月1日に亡くなった場合：</strong>相続開始日を起算日に含めるため「3年を経過する日」が前年の12月31日となり、期限・期限年が1年前倒しになります（例：2025年1月1日相続 → 期限は2027年12月31日で、拡大の対象外）。2023年に相続した場合の期限は2026年12月31日で、2027年以降の売却は対象外です。</p>
+          <p><strong>相続人が3人以上の場合：</strong>新たに対象となる家屋の控除額（2,000万円・1,500万円）と3人以上の上限との関係は、大綱に記載がありません。本表は1〜2人の場合です。</p>
+        </div>
+      </div>
+
+      <!-- 従来から対象の家屋 -->
+      <div class="card table-card">
+        <div class="table-scroll">
+          <table class="matrix-table" id="matrix-old">
+            <caption>② 昭和56年5月31日以前に建築された家屋（現行制度の対象・譲渡時に一定の耐震基準を満たすこと等が必要）</caption>
+            <thead>
+              <tr>
+                <th scope="col">相続した年<br><small>（亡くなった年）</small></th>
+                <th scope="col">3年目の期限</th>
+                <th scope="col">2027年<br><small>現行法</small></th>
+                <th scope="col" class="is-reform-col">2028年<br><small>改正後</small></th>
+                <th scope="col" class="is-reform-col">2029年</th>
+                <th scope="col" class="is-reform-col">2030年</th>
+                <th scope="col" class="is-reform-col">2031年<br><small>延長後の期限</small></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">2024年</th>
+                <td>2027年12月31日</td>
+                <td class="cell-ok" data-build="old" data-inherit="2024" data-sale="2027">3,000<small>現行法（期限年も同額）</small></td>
+                <td class="cell-off" data-build="old" data-inherit="2024" data-sale="2028">—</td>
+                <td class="cell-off" data-build="old" data-inherit="2024" data-sale="2029">—</td>
+                <td class="cell-off" data-build="old" data-inherit="2024" data-sale="2030">—</td>
+                <td class="cell-off" data-build="old" data-inherit="2024" data-sale="2031">—</td>
+              </tr>
+              <tr>
+                <th scope="row">2025年</th>
+                <td>2028年12月31日</td>
+                <td class="cell-ok" data-build="old" data-inherit="2025" data-sale="2027">3,000</td>
+                <td class="cell-reduced" data-build="old" data-inherit="2025" data-sale="2028">2,000<small>期限年</small></td>
+                <td class="cell-off" data-build="old" data-inherit="2025" data-sale="2029">—</td>
+                <td class="cell-off" data-build="old" data-inherit="2025" data-sale="2030">—</td>
+                <td class="cell-off" data-build="old" data-inherit="2025" data-sale="2031">—</td>
+              </tr>
+              <tr>
+                <th scope="row">2026年</th>
+                <td>2029年12月31日</td>
+                <td class="cell-ok" data-build="old" data-inherit="2026" data-sale="2027">3,000</td>
+                <td class="cell-ok" data-build="old" data-inherit="2026" data-sale="2028">3,000</td>
+                <td class="cell-reduced" data-build="old" data-inherit="2026" data-sale="2029">2,000<small>期限年</small></td>
+                <td class="cell-off" data-build="old" data-inherit="2026" data-sale="2030">—</td>
+                <td class="cell-off" data-build="old" data-inherit="2026" data-sale="2031">—</td>
+              </tr>
+              <tr>
+                <th scope="row">2027年</th>
+                <td>2030年12月31日</td>
+                <td class="cell-ok" data-build="old" data-inherit="2027" data-sale="2027">3,000</td>
+                <td class="cell-ok" data-build="old" data-inherit="2027" data-sale="2028">3,000</td>
+                <td class="cell-ok" data-build="old" data-inherit="2027" data-sale="2029">3,000</td>
+                <td class="cell-reduced" data-build="old" data-inherit="2027" data-sale="2030">2,000<small>期限年</small></td>
+                <td class="cell-off" data-build="old" data-inherit="2027" data-sale="2031">—</td>
+              </tr>
+              <tr>
+                <th scope="row">2028年</th>
+                <td>2031年12月31日</td>
+                <td class="cell-off" data-build="old" data-inherit="2028" data-sale="2027">—</td>
+                <td class="cell-ok" data-build="old" data-inherit="2028" data-sale="2028">3,000</td>
+                <td class="cell-ok" data-build="old" data-inherit="2028" data-sale="2029">3,000</td>
+                <td class="cell-ok" data-build="old" data-inherit="2028" data-sale="2030">3,000</td>
+                <td class="cell-reduced" data-build="old" data-inherit="2028" data-sale="2031">2,000<small>期限年</small></td>
+              </tr>
+              <tr>
+                <th scope="row">2029年<small>期限年は2032年</small></th>
+                <td>2032年12月31日<small>制度期限は2031年12月31日</small></td>
+                <td class="cell-off" data-build="old" data-inherit="2029" data-sale="2027">—</td>
+                <td class="cell-off" data-build="old" data-inherit="2029" data-sale="2028">—</td>
+                <td class="cell-ok" data-build="old" data-inherit="2029" data-sale="2029">3,000</td>
+                <td class="cell-ok" data-build="old" data-inherit="2029" data-sale="2030">3,000</td>
+                <td class="cell-ok" data-build="old" data-inherit="2029" data-sale="2031">3,000<sup>※</sup></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="matrix-legend" aria-hidden="true">
+          <span><i class="lg-ok"></i>控除あり（期限年の前）</span>
+          <span><i class="lg-reduced"></i>期限年（控除額が下がる年）</span>
+          <span><i class="lg-off"></i>対象外・相続前</span>
+        </div>
+        <div class="table-notes">
+          <p><strong>2028年改正のポイント（大綱②）：</strong>昭和56年5月31日以前の家屋でも、相続開始日から3年を経過する日の属する年の1月1日〜12月31日（期限年）に譲渡すると、控除額は2,000万円（現行3,000万円）に下がります。たとえば2025年に相続した場合は、2027年に売れば3,000万円、2028年（期限年）に売ると2,000万円です。</p>
+          <p><strong>相続人が3人以上の場合：</strong>控除3,000万円の年は上限2,000万円になります（令和6年1月1日以後の譲渡・国税庁 No.3306）。期限年の控除額2,000万円と同じ額になります。</p>
+          <p><sup>※</sup> 2029年に相続した場合、3年を経過する日の属する年は2032年ですが、制度の適用期限が2031年12月31日までのため、期限年の減額はなく2031年まで3,000万円で売却できます。</p>
+          <p><strong>1月1日に亡くなった場合：</strong>期限・期限年が1年前倒しになります（例：2025年1月1日相続 → 期限は2027年12月31日。2027年は期限年ですが現行法のため3,000万円、2028年以降は対象外）。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 制度と要件の解説 ===== -->
+  <section id="requirements" class="section" aria-labelledby="req-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="req-title" class="section-title">制度のしくみと要件</h2>
+        <p class="section-lead">令和9年度与党税制改正大綱（2026年12月18日公表）で決まった「相続空き家の3,000万円特別控除」の2028年改正と、現行法（国税庁 No.3306）の要件を整理しました。改正は令和10年（2028年）1月1日以後の譲渡に適用されます。</p>
+      </div>
+
+      <div class="info-grid">
+        <article class="card info-card">
+          <h3>現行法（〜2027年12月31日の譲渡）</h3>
+          <ul class="info-list">
+            <li><strong>対象期間：</strong>平成28年4月1日〜令和9年（2027年）12月31日の譲渡</li>
+            <li><strong>建築時期：</strong>昭和56年5月31日以前に建築された家屋（区分所有建物登記がされている建物は除く）</li>
+            <li><strong>控除額：</strong>最高3,000万円（令和6年1月1日以後の譲渡で、家屋・敷地を相続した相続人が3人以上のときは2,000万円）</li>
+            <li><strong>耐震基準：</strong>譲渡の時に一定の耐震基準を満たすこと（譲渡日から翌年2月15日までの耐震改修・取壊しでも可）</li>
+            <li><strong>期限：</strong>相続開始日から3年を経過する日の属する年の12月31日まで</li>
+            <li><strong>主な要件：</strong>亡くなる直前まで被相続人が一人で住んでいた／相続後、事業・貸付・居住に使っていない／売却代金1億円以下／特別の関係がある人に売らない／他の特例（取得費加算など）を適用しない など</li>
+          </ul>
+        </article>
+
+        <article class="card info-card is-outline">
+          <h3>令和9年度大綱（2028年1月1日以後の譲渡）</h3>
+          <ul class="info-list">
+            <li><strong>4年延長：</strong>適用期限を令和13年（2031年）12月31日まで延長</li>
+            <li><strong>建築時期の拡大（①）：</strong>平成13年（2001年）12月31日以前に建築された家屋まで対象を拡大</li>
+            <li><strong>新たな対象（昭和56年6月1日〜平成13年12月31日建築）：</strong>耐震基準に適合することの要件の判定が不要。控除額は2,000万円（相続開始日から3年を経過する日の属する年の1月1日〜12月31日の譲渡は1,500万円）</li>
+            <li><strong>従来の対象（昭和56年5月31日以前建築）（②）：</strong>控除額は原則3,000万円のまま。ただし期限年に譲渡した場合は2,000万円（現行3,000万円から減額）</li>
+            <li><strong>遺贈の追加（③）：</strong>相続税法の規定により遺贈による財産の取得とみなされる取得を、特例の対象に追加</li>
+            <li><strong>適用開始：</strong>令和10年1月1日以後の譲渡（大綱の注）</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="card table-card" style="margin-bottom:18px">
+        <div class="table-scroll">
+          <table class="limits-table">
+            <caption>建築時期・譲渡時期別の控除額（単位：万円）</caption>
+            <thead>
+              <tr>
+                <th scope="col">家屋の建築時期</th>
+                <th scope="col">現行法<br><small>〜2027年12月31日の譲渡</small></th>
+                <th scope="col" class="is-outline">2028年1月1日以後の譲渡<br><small>令和9年度大綱・期限年の前</small></th>
+                <th scope="col" class="is-outline">同・期限年の譲渡<br><small>3年を経過する日の属する年</small></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">昭和56年5月31日以前（旧耐震）</th>
+                <td>3,000<sup>※1</sup></td>
+                <td class="is-outline"><strong>3,000</strong><sup>※1</sup></td>
+                <td class="is-outline"><strong>2,000</strong><br><small>現行は3,000（大綱②）</small></td>
+              </tr>
+              <tr>
+                <th scope="row">昭和56年6月1日〜平成13年12月31日（2001年12月31日以前）</th>
+                <td>対象外（0）</td>
+                <td class="is-outline"><strong>2,000</strong><br><small>耐震基準の判定は不要</small></td>
+                <td class="is-outline"><strong>1,500</strong></td>
+              </tr>
+              <tr>
+                <th scope="row">平成14年1月1日以後（2002年以降）</th>
+                <td>対象外（0）</td>
+                <td class="is-outline">対象外（0）</td>
+                <td class="is-outline">対象外（0）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-notes">
+          <p><sup>※1</sup> 家屋・敷地を相続した相続人が3人以上の場合は上限2,000万円（令和6年1月1日以後の譲渡・国税庁 No.3306）。</p>
+          <p>昭和56年5月31日以前の家屋は、譲渡の時に一定の耐震基準を満たすこと（または翌年2月15日までに耐震改修・取壊し）が必要です。</p>
+          <p>期限年＝相続開始日から3年を経過する日の属する年（1月1日〜12月31日）。1月1日に相続が開始された場合は期限年が1年前倒しになります。</p>
+        </div>
+      </div>
+
+      <div class="info-grid two-col">
+        <article class="card info-card">
+          <h3>待つか、待たないか — 判断のポイント</h3>
+          <ul class="info-list">
+            <li><strong>2024年以前に相続した：</strong>3年目の期限が2027年以前に来るため、2028年を待っても使えません。売却価格と維持費だけで判断します。</li>
+            <li><strong>2025年に相続した（新たに対象となる家屋）：</strong>使えるのは2028年の1年間だけ（期限年・控除1,500万円）。買い手探しが長引くと期限を過ぎるため、2027年のうちに測量・片付けを進めます。昭和56年5月31日以前の家屋なら、2027年に3,000万円・2028年（期限年）に2,000万円です。</li>
+            <li><strong>2026年に相続した：</strong>2028年に売れば2,000万円、2029年（期限年）は1,500万円。2,000万円を使うなら2028年の1年間が勝負です。</li>
+            <li><strong>売却益がほとんど出ない：</strong>控除がなくても税金は少ないので、待つ利点は小さくなります。</li>
+            <li><strong>取得費の資料がない：</strong>概算取得費（譲渡価額の5%）になると売却益が大きくなるため、控除の効果も大きくなります。</li>
+            <li><strong>値下がり・維持費：</strong>待つ間に価格が下がったり、固定資産税・保険・管理の費用がかさんだりすると、控除額の差は消えていきます（上の試算で損益分岐を確認）。</li>
+            <li><strong>貸して待つのは不可：</strong>待つ間に人に貸したり住んだりすると、この特例の対象から外れます。</li>
+          </ul>
+        </article>
+
+        <article class="card info-card is-unknown">
+          <h3>大綱に記載がない点（未確定・要確認）</h3>
+          <ul class="unknown-list">
+            <li><strong>相続人3人以上の場合の控除額：</strong>新たに対象となる家屋（2,000万円・1,500万円）について、現行の「3人以上は上限2,000万円」との関係が大綱に書かれていません。</li>
+            <li><strong>取り壊して土地だけを売る場合：</strong>新たに対象となる昭和56年6月1日以後の家屋を取り壊して土地だけを売る場合の取扱い（控除額・手続き）は、大綱に個別の記載がありません。</li>
+            <li><strong>確認書の様式・必要書類：</strong>市区町村が発行する「被相続人居住用家屋等確認書」の様式や添付書類は、大綱に記載がなく法案・政令等で定められます。</li>
+            <li><strong>成立時期：</strong>大綱は与党の方針で、法律の成立（2027年3月ごろが見込まれています）後に内容が確定します。成立する法律・政令により変わる場合があります。</li>
+            <li><strong>1月1日に亡くなった場合：</strong>現行の国税庁の取扱いでは「3年を経過する日」が前年の12月31日となり、期限が1年前倒しになります。改正後も同じ考え方が適用されるものとして本ツールは試算しています。</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="info-grid two-col" style="margin-top:18px">
+        <article class="card info-card">
+          <h3>計算の前提</h3>
+          <ul class="info-list">
+            <li><strong>税率：</strong>長期譲渡所得（所有期間5年超）＝所得税15%＋復興特別所得税（所得税額×2.1%＝0.315%）＋住民税5%＝20.315%。所有期間が5年以下の短期譲渡所得（39.63%）は扱っていません（被相続人の所有期間を引き継ぎます）。</li>
+            <li><strong>取得費：</strong>購入代金＋改良費・設備費など（建物は減価償却相当額を差し引き）。不明な場合は譲渡価額の5%（概算取得費）を選べます（国税庁 No.3208）。</li>
+            <li><strong>特別控除：</strong>譲渡所得の金額が上限（控除しきれない部分は切り捨て）。</li>
+            <li><strong>実手取り：</strong>譲渡価額 − 譲渡費用 − 税額。比較欄の2028年以降は、待つ年数×「待つ間の維持費（年額）」を差し引いています。</li>
+            <li><strong>損益分岐：</strong>2027年に売る場合と、2028年以降のいちばん有利な年（控除が減る前、または期限年）に売る場合の実手取りが等しくなる売却価格を計算しています（取得費・譲渡費用は同じ前提）。</li>
+            <li><strong>取得費加算の特例：</strong>相続税の一部を取得費に加算する特例とは、どちらか一方しか使えません。</li>
+          </ul>
+        </article>
+        <article class="card info-card">
+          <h3>手続きの流れ・必要書類</h3>
+          <ol class="steps">
+            <li><strong>建築日と期限を確認：</strong>登記事項証明書で建築日を確認し、相続開始日から3年を経過する日の属する年（期限年）を数えます。期限年は1月1日〜12月31日です。</li>
+            <li><strong>相続登記・遺産分割：</strong>不動産の名義を相続人に移し、売却の準備をします。</li>
+            <li><strong>市区町村の確認書：</strong>家屋所在地の市区町村に「被相続人居住用家屋等確認書」の交付を申請します。</li>
+            <li><strong>耐震基準適合証明書など：</strong>昭和56年5月31日以前の家屋は、譲渡日前2年以内に調査が終了した耐震基準適合証明書または建設住宅性能評価書の写しなどが必要です（新たに対象となる家屋は判定不要＝大綱①）。</li>
+            <li><strong>確定申告：</strong>譲渡の年の翌年2月1日〜3月15日に、売買契約書の写し・登記事項証明書などを添えて確定申告します。</li>
+          </ol>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section id="faq" class="section alt" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="faq-title" class="section-title">よくある質問（FAQ）</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>2028年（令和10年）から相続空き家の3,000万円特別控除はどう変わりますか？</summary>
+          <p>2026年12月18日公表の令和9年度与党税制改正大綱では、適用期限を4年延長して令和13年12月31日（2031年12月31日）までとし、対象となる家屋の建築時期を現行の昭和56年5月31日以前から平成13年12月31日以前に広げるとされています。新たに対象となる昭和56年6月1日〜平成13年12月31日建築の家屋は、譲渡時の耐震基準適合の判定が不要となる一方、控除額は2,000万円（相続開始日から3年を経過する日の属する年の譲渡は1,500万円）です。昭和56年5月31日以前の家屋も、同じ「3年を経過する日の属する年」に売ると控除額が2,000万円（現行3,000万円）に下がります。改正は令和10年1月1日以後の譲渡に適用されます（大綱33〜34頁）。大綱は法律成立前の内容で、成立する法律・政令により変わる場合があります。</p>
+        </details>
+        <details class="faq-item">
+          <summary>1990年（平成2年）に建てられた実家を2027年に売ったら控除は使えますか？</summary>
+          <p>使えません。昭和56年6月1日以後に建てられた家屋が対象になるのは、2028年（令和10年）1月1日以後の譲渡からです（大綱の注）。2027年中の売却では、現行法どおり昭和56年5月31日以前に建築された家屋だけが対象です。</p>
+        </details>
+        <details class="faq-item">
+          <summary>2002年（平成14年）以降に建てられた家は対象になりますか？</summary>
+          <p>なりません。大綱で広がるのは、平成13年（2001年）12月31日以前に建築された家屋までです。平成14年1月1日以後に建築された家屋は、今回の改正でも対象外です。</p>
+        </details>
+        <details class="faq-item">
+          <summary>相続した年によって、控除を使える年と控除額はどう変わりますか？</summary>
+          <p>売却の期限は、相続開始日から3年を経過する日の属する年の12月31日です。新たに対象となる昭和56年6月1日〜平成13年12月31日建築の家屋は、2025年に相続なら2028年の1年間だけ1,500万円、2026年に相続なら2028年が2,000万円・2029年（期限年）が1,500万円、2027年に相続なら2028年〜2029年が2,000万円・2030年（期限年）が1,500万円です。2024年以前に相続した人は、2028年を待つ前に期限が来るため使えません。1月1日に亡くなった場合は3年を経過する日が前年の12月31日となり、期限が1年前倒しになります（例：2025年1月1日相続→期限は2027年12月31日で、拡大の対象外）。</p>
+        </details>
+        <details class="faq-item">
+          <summary>昭和56年5月31日以前の古い家屋は、2028年以降どうなりますか？</summary>
+          <p>控除額は原則3,000万円のままですが、相続開始日から3年を経過する日の属する年の1月1日〜12月31日（期限年）に譲渡すると、控除額は2,000万円に下がります（大綱②）。現行法では期限年でも3,000万円なので、2028年以降に期限年を迎える人は、控除額だけを見ると早めに売るほうが有利になる場合があります。昭和56年5月31日以前の家屋は、譲渡の時に一定の耐震基準を満たすこと（または譲渡日の属する年の翌年2月15日までに耐震改修・取壊し）が必要です。</p>
+        </details>
+        <details class="faq-item">
+          <summary>控除を使うと税金はいくらくらい安くなりますか？</summary>
+          <p>長期譲渡所得（所有期間5年超）の税率は、所得税15%・復興特別所得税0.315%・住民税5%を合わせて20.315%です。例えば売却代金3,000万円・取得費と譲渡費用の合計800万円（売却益2,200万円）の場合、控除なしの税額は約447万円、2,000万円控除なら約41万円、1,500万円控除なら約142万円が目安です。所有期間が5年以下の短期譲渡所得（39.63%）は本ツールの計算に含めていません。</p>
+        </details>
+        <details class="faq-item">
+          <summary>2028年まで待つデメリットはありますか？</summary>
+          <p>待つ間に売却価格が下がる、固定資産税・火災保険・管理費などの維持費がかかる、家屋が傷むといったリスクがあります。上の例（売却代金3,000万円・取得費と譲渡費用800万円）では、2,000万円控除で売却価格が約447万円（約15%）下がると、2027年に売る場合と実手取りが同じになります。また、待つ間に人に貸したり住んだりすると、この特例の対象から外れます。相続税の取得費加算の特例は、相続税の申告期限の翌日から3年を経過する日までの売却が対象で、空き家の特例とはどちらか一方しか使えません。</p>
+        </details>
+        <details class="faq-item">
+          <summary>相続人が3人以上いる場合はどうなりますか？</summary>
+          <p>現行制度（令和6年1月1日以後の譲渡）では、家屋と敷地を相続した相続人の数が3人以上の場合は控除額の上限が2,000万円です（国税庁 No.3306）。新たに対象となる昭和56年6月1日〜平成13年12月31日の家屋について、相続人が3人以上の場合の控除額との関係は大綱に記載がありません。本シミュレーターは大綱に書かれた2,000万円・1,500万円のまま計算していますが、成立する法律・政令の内容をご確認ください。</p>
+        </details>
+        <details class="faq-item">
+          <summary>新たに対象となる家屋は、耐震基準を満たす必要がありますか？</summary>
+          <p>大綱では、昭和56年6月1日〜平成13年12月31日に建築された家屋については、譲渡の時点で耐震基準に適合することの要件の判定を不要としています。一方、昭和56年5月31日以前の家屋は、これまでどおり譲渡の時に一定の耐震基準を満たすこと（または譲渡日の属する年の翌年2月15日までに耐震改修・取壊しを行うこと）が必要です。</p>
+        </details>
+        <details class="faq-item">
+          <summary>家を取り壊して土地だけを売る場合や、ほかに気をつける要件はありますか？</summary>
+          <p>大綱は、新たに対象となる昭和56年6月1日以後の家屋を取り壊して土地だけを売る場合について個別の記載がありません。解体の契約は、法律や国の案内で扱いが分かってから決めるのが安全です。ほかの要件は現行どおりで、被相続人が亡くなる直前まで一人で住んでいたこと、区分所有建物でないこと、相続後に事業・賃貸・居住に使っていないこと、売却代金が1億円以下であること、親子・夫婦など特別の関係がある人に売らないこと、市区町村の確認書を添えて確定申告することなどが必要です。</p>
+        </details>
+        <details class="faq-item">
+          <summary>このシミュレーターの結果をそのまま申告に使えますか？</summary>
+          <p>本ツールは一般的な情報提供を目的とした概算シミュレーターです。2028年以降の内容は令和9年度与党税制改正大綱（2026年12月18日公表）に基づく試算で、国会での法律成立前の内容です。実際の適用可否や税額は、税務署や税理士などの専門家にご確認ください。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 出典 ===== -->
+  <section id="sources" class="section" aria-labelledby="sources-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="sources-title" class="section-title">出典・参考文献</h2>
+        <p class="section-lead">本ページの試算は、以下の公的資料・与党大綱・専門家の解説に基づいています（2026年12月21日確認）。</p>
+      </div>
+      <ol class="source-list">
+        <li>
+          <a href="https://storage.jimin.jp/pdf/news/policy/214884_1.pdf" target="_blank" rel="noopener">自由民主党・日本維新の会「令和9年度税制改正大綱」（2026年12月18日）33〜34頁（PDF 37〜38ページ）</a>
+          <span class="source-note">「空き家に係る譲渡所得の3,000万円特別控除の特例」の4年延長、建築時期を平成13年12月31日以前に拡大（①・耐震判定不要・2,000万円／期限年1,500万円）、昭和56年5月31日以前の期限年控除額2,000万円（②）、遺贈の追加（③）、令和10年1月1日以後の譲渡に適用（注）</span>
+        </li>
+        <li>
+          <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3306.htm" target="_blank" rel="noopener">国税庁 タックスアンサー No.3306「被相続人の居住用財産（空き家）を売ったときの特例」</a>
+          <span class="source-note">現行法の要件（昭和56年5月31日以前・区分所有建物でない・直前まで被相続人が居住・事業貸付居住に不使用・耐震基準・3年を経過する日の属する年の12月31日まで・売却代金1億円以下・特別の関係がある人に売らない 等）、相続人3人以上の上限2,000万円、適用期間（〜令和9年12月31日）</span>
+        </li>
+        <li>
+          <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3208.htm" target="_blank" rel="noopener">国税庁 タックスアンサー No.3208「長期譲渡所得の税額の計算」</a>
+          <span class="source-note">課税長期譲渡所得＝譲渡価額−（取得費＋譲渡費用）−特別控除額、税率15%（住民税5%）＋復興特別所得税2.1%、概算取得費（譲渡価額の5%）</span>
+        </li>
+        <li>
+          <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3307.htm" target="_blank" rel="noopener">国税庁 タックスアンサー No.3307「被相続人が老人ホーム等に入所していた場合の被相続人居住用家屋」</a>
+          <span class="source-note">老人ホーム等に入所していた場合（従前居住用家屋）の特例の要件</span>
+        </li>
+        <li>
+          <a href="https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk2_000030.html" target="_blank" rel="noopener">国土交通省「空き家の発生を抑制するための特例措置（空き家の譲渡所得の3,000万円特別控除）」</a>
+          <span class="source-note">特例の概要・確認書の様式・よくある質問（令和6年1月1日以降の譲渡）</span>
+        </li>
+        <li>
+          <a href="https://m-assets.com/lp/inheritance/blog/akiya-tokubetsu-kojo-2001nen-kenchiku-2028" target="_blank" rel="noopener">税理士法人 辻総合会計「空き家の特別控除が2001年築まで拡大へ｜2028年まで売るのを待つ？相続した年別の早見表【令和9年度 大綱】」（2026年12月18日）</a>
+          <span class="source-note">大綱本文との照合、相続年別早見表、税額シミュレーション例（3,000万円・取得費等800万円）、損益分岐（約2,553万円・約15%）、大綱に記載がない点</span>
+        </li>
+        <li>
+          <a href="https://zeirishi-miyake.jp/adviser/post-3735/" target="_blank" rel="noopener">三宅正一郎税理士事務所「相続空き家特例の適用期限とは？相続開始日から3年を経過する日の考え方」</a>
+          <span class="source-note">相続開始日を起算日に含める取扱い（1月1日相続の場合は3年を経過する日が前年の12月31日になる）</span>
+        </li>
+        <li>
+          <a href="https://suehirotax.jp/blog/14347" target="_blank" rel="noopener">タクスリンク税理士事務所「相続空き家の3,000万円控除が拡大？2001年以前の住宅を税理士が解説」（2026年12月18日）</a>
+          <span class="source-note">改正案の控除額区分（従来対象3,000万円→期限年2,000万円、新たな対象2,000万円→期限年1,500万円）の照合</span>
+        </li>
+      </ol>
+      <p class="source-footnote">※ 公的資料・大綱の内容は改定される場合があります。最新の内容は各リンク先・所轄の税務署でご確認ください。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <strong>相続空き家 3,000万円特別控除（2028年改正対応）判定＆売却税シミュレーター</strong>
+      <p>現行法（国税庁 No.3306・No.3208）および令和9年度与党税制改正大綱（2026年12月18日公表）対応。</p>
+    </div>
+    <div class="related-tools">
+      <strong>関連ツール</strong>
+      <a href="https://yukio34294-dot.github.io/jp-gift-2027/" target="_blank" rel="noopener">住宅取得等資金の贈与税 非課税シミュレーター【2027年（令和9年度与党大綱）対応】</a>
+      <span> … 住宅の購入・新築・増改築資金をもらったときの贈与税の非課税限度額と贈与税額を試算</span>
+    </div>
+    <div class="footer-meta">
+      <p><strong>免責事項：</strong>本サイトは一般的な情報提供を目的とした概算シミュレーターであり、税務相談・申告代行・個別の税務判断を行うものではありません。2028年（令和10年）以降の譲渡分は国会での法律成立前の与党大綱に基づく試算です。実際の適用可否・税額は、税務署や税理士などの専門家にご確認ください。</p>
+      <p class="footer-updated">最終更新：<time datetime="2026-12-21">2026年12月21日</time> ／ <a href="#top">ページ上部へ戻る</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- スマホ用の追従バー -->
+<div class="mobile-bar" id="mobile-bar">
+  <div class="mobile-bar-info">
+    <span class="mobile-bar-label">推定税額（目安）</span>
+    <strong id="bar-tax">40.6万円</strong>
+    <span class="mobile-bar-sub" id="bar-ded">特別控除 2,000万円</span>
+  </div>
+  <a href="#results" class="mobile-bar-link">結果を見る</a>
+</div>
+
+<noscript>
+  <div class="noscript">このシミュレーターの計算にはJavaScriptを有効にしてください。制度の概要・控除額早見表・FAQはJavaScriptなしでもご覧いただけます。</div>
+</noscript>
+
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

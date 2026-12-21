@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yukio34294-dot.github.io/jp-kaji-2028/sitemap.xml
