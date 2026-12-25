@@ -11,8 +11,8 @@
   gtag('js', new Date());
   gtag('config', 'G-ZM87JR21ND');
 </script>
-<title>계산기 · 시뮬레이터 모음</title>
-<meta name="description" content="1주택자 전세대출 2027 계산기, 住宅取得等資金の贈与税 非課税シミュレーター, 2027 KBO 예상 라인업 빌더, 2027年 開運日・吉方位フィルター, 家事支援・ベビーシッター 税額控除シミュレーター, 相続空き家 3,000万円特別控除 判定＆税金比較シミュレーター 바로가기">
+<title>계산기 · 시뮬레이터 · BOOTH 도구 모음</title>
+<meta name="description" content="1주택자 전세대출 2027 계산기, 住宅取得等資金の贈与税 非課税シミュレーター, 2027 KBO 예상 라인업 빌더, 2027年 開運日・吉方位フィルター, 家事支援・ベビーシッター 税額控除シミュレーター, 相続空き家 3,000万円特別控除 判定＆税金比較シミュレーター, ユキオ｜TRPG・配信者向けツール 無料Web体験版(キャンペーン思い出帳・シナリオ配布セット・配信スケジュール→告知ワンストップ) 바로가기">
 <meta name="naver-site-verification" content="375f9519626988cdb8a08de8fa53bc2d565f07ec" />
 <style>
   :root { color-scheme: light dark; }
@@ -54,17 +54,33 @@
   .desc { display: block; margin-top: 6px; font-size: 0.9rem; color: #5b6674; line-height: 1.5; }
   .url { display: block; margin-top: 10px; font-size: 0.8rem; color: #8a95a3; word-break: break-all; }
   footer { margin-top: 28px; text-align: center; font-size: 0.8rem; color: #8a95a3; }
+  .booth-direct { margin-top: 30px; padding-top: 22px; border-top: 1px dashed #cbd5e1; }
+  .booth-direct h2 { margin: 0 0 12px; font-size: 0.95rem; font-weight: 800; text-align: center; color: #334155; }
+  .booth-direct ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .booth-direct a {
+    display: block; padding: 12px 12px; border-radius: 12px; text-align: center;
+    background: #ffffff; border: 1px solid #e1e6ec; text-decoration: none; color: inherit;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .booth-direct a:hover, .booth-direct a:focus-visible { border-color: #0ea5e9; transform: translateY(-1px); outline: none; }
+  .booth-direct .b-no { display: block; font-size: 0.72rem; font-weight: 700; color: #0ea5e9; }
+  .booth-direct .b-name { display: block; margin-top: 2px; font-size: 0.86rem; font-weight: 700; line-height: 1.4; }
+  @media (max-width: 600px) { .booth-direct ul { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) { h1 { font-size: 1.15rem; } }
   @media (prefers-color-scheme: dark) {
     body { background: #0f1420; color: #e6ebf2; }
     a.card { background: #171e2e; border-color: #27324a; box-shadow: none; }
     .desc { color: #9aa7ba; }
     .url, footer { color: #6f7d93; }
+    .booth-direct { border-top-color: #27324a; }
+    .booth-direct h2 { color: #cbd5e1; }
+    .booth-direct a { background: #171e2e; border-color: #27324a; }
   }
 </style>
 </head>
 <body>
 <main>
-  <h1>계산기 · 시뮬레이터 모음</h1>
+  <h1>계산기 · 시뮬레이터 · BOOTH 도구 모음</h1>
   <ul>
     <li>
       <a class="card" href="/jeonse-2027/">
@@ -114,7 +130,23 @@
         <span class="url">/jp-akiya-2028/</span>
       </a>
     </li>
+    <li>
+      <a class="card" href="/booth-tools/" lang="ja">
+        <span class="tag">BOOTH · 日本 · TRPG / 配信者向け</span>
+        <span class="title">ユキオ｜TRPG・配信者向けツール 無料Web体験版</span>
+        <span class="desc">キャンペーン思い出帳（ココフォリアログ→年表・成長カード）・シナリオ配布セット（原稿→配布物一式）・配信スケジュール→告知ワンストップ（週間表PNG＆告知文）をブラウザでそのまま体験（インストール不要）</span>
+        <span class="url">/booth-tools/</span>
+      </a>
+    </li>
   </ul>
+  <section class="booth-direct" lang="ja" aria-label="BOOTH 툴 무료 Web 체험판">
+    <h2>BOOTH 툴 무료 Web 체험판 바로가기</h2>
+    <ul>
+      <li><a href="/booth-tools/omoide/"><span class="b-no">ツール 1</span><span class="b-name">キャンペーン思い出帳</span></a></li>
+      <li><a href="/booth-tools/haifu/"><span class="b-no">ツール 2</span><span class="b-name">シナリオ配布セット</span></a></li>
+      <li><a href="/booth-tools/stream-schedule/"><span class="b-no">ツール 3</span><span class="b-name">配信スケジュール→告知ワンストップ</span></a></li>
+    </ul>
+  </section>
   <footer>yukio34294-dot.github.io</footer>
 </main>
 </body>

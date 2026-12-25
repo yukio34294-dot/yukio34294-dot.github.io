@@ -1,0 +1,3469 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZM87JR21ND"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZM87JR21ND');
+</script>
+
+<title>キャンペーン思い出帳 無料体験版｜ココフォリアログから作る継続探索者年表・成長カード</title>
+<meta name="description" content="ココフォリアのHTMLログを入れるだけで、キャンペーンの年表・ダイス統計・CoC成長チェック候補・探索者カードPNGが作れるブラウザツールの無料体験版。">
+<meta name="author" content="Campaign Omoidecho">
+<style>
+/* =====================================================================
+   キャンペーン思い出帳 — styles.css
+   ===================================================================== */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic", "Meiryo", "IPAGothic", sans-serif;
+  background: #e9edf2;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+button, input, select, textarea { font-family: inherit; }
+button { cursor: pointer; }
+.ic { flex: none; vertical-align: -0.18em; }
+
+#app {
+  --bg: #f2f4f7; --bg-soft: #e8edf3; --panel: #ffffff; --panel2: #f4f6fa;
+  --ink: #17263a; --sub: #5c6d84; --line: #dbe2ea;
+  --accent: #2b5f9e; --accent-strong: #1f4b82; --accent-soft: #e6eff9; --accent-ink: #ffffff;
+  --accent2: #0e7c7b; --accent2-soft: #e0f2f1;
+  --good: #1f7a54; --good-soft: #e2f2ea;
+  --bad: #b3453c; --bad-soft: #f8e7e4;
+  --crit: #93691a; --crit-soft: #f5edd9;
+  --header: #14243a; --header2: #22406a; --header-ink: #f3f6fa; --header-sub: #aebfd4;
+  --shadow: 0 10px 30px rgba(23, 38, 58, 0.07), 0 2px 6px rgba(23, 38, 58, 0.05);
+  --shadow-lg: 0 24px 60px rgba(10, 20, 35, 0.28);
+  min-height: 100vh;
+  background: var(--bg); color: var(--ink);
+  transition: background .25s, color .25s;
+}
+#app[data-theme="dark"] {
+  --bg: #0c1420; --bg-soft: #101a29; --panel: #152030; --panel2: #1b293c;
+  --ink: #e9eff8; --sub: #9db0c8; --line: #293a52;
+  --accent: #78aef5; --accent-strong: #9cc4fb; --accent-soft: #1d3350; --accent-ink: #0b1524;
+  --accent2: #4fc7bd; --accent2-soft: #173535;
+  --good: #6fd09c; --good-soft: #173526;
+  --bad: #f08c82; --bad-soft: #3a2020;
+  --crit: #e0c06a; --crit-soft: #3a3220;
+  --header: #080f1a; --header2: #13243c; --header-ink: #f2f6fb; --header-sub: #8fa6c2;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+#app[data-theme="parchment"] {
+  --bg: #efe9da; --bg-soft: #e6dfce; --panel: #fbf8f0; --panel2: #f1ebdc;
+  --ink: #352b20; --sub: #7a6a55; --line: #dcd0bb;
+  --accent: #8a5630; --accent-strong: #6e421f; --accent-soft: #f1e4d4; --accent-ink: #fff8ee;
+  --accent2: #3f6f5c; --accent2-soft: #dfeee6;
+  --good: #3f7350; --good-soft: #e4efe5;
+  --bad: #a8442f; --bad-soft: #f5e3dc;
+  --crit: #92661c; --crit-soft: #f2e8cf;
+  --header: #4a3626; --header2: #6b4f38; --header-ink: #fbf6ea; --header-sub: #d8c5ab;
+  --shadow: 0 10px 30px rgba(53, 43, 32, 0.09), 0 2px 6px rgba(53, 43, 32, 0.06);
+}
+#app[data-theme="classic"] {
+  --bg: #e6ece5; --bg-soft: #dde6dd; --panel: #faf7ee; --panel2: #eef1e8;
+  --ink: #1a2a25; --sub: #5b6f67; --line: #cbd6cc;
+  --accent: #2f6b57; --accent-strong: #245445; --accent-soft: #dfece5; --accent-ink: #f6faf7;
+  --accent2: #8d6f36; --accent2-soft: #efe8d6;
+  --good: #2f6b57; --good-soft: #e0ece6;
+  --bad: #a8442f; --bad-soft: #f4e3dc;
+  --crit: #83651f; --crit-soft: #f0e8d3;
+  --header: #122b24; --header2: #1f463a; --header-ink: #f4f1e4; --header-sub: #b9cbbf;
+  --shadow: 0 10px 30px rgba(18, 43, 36, 0.09), 0 2px 6px rgba(18, 43, 36, 0.06);
+}
+
+/* ------------------------------------------------------------- topbar */
+.topbar {
+  position: sticky; top: 0; z-index: 60;
+  display: flex; align-items: center; justify-content: space-between; gap: 18px;
+  padding: 14px 28px;
+  background: linear-gradient(100deg, var(--header), var(--header2));
+  color: var(--header-ink);
+  box-shadow: 0 6px 24px rgba(8, 18, 32, 0.22);
+}
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.brand-mark {
+  width: 42px; height: 42px; border-radius: 12px; flex: none;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.22);
+  color: var(--header-ink);
+}
+.brand-text h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: 0.04em; line-height: 1.2; }
+.brand-text p { margin: 2px 0 0; font-size: 11.5px; color: var(--header-sub); letter-spacing: 0.03em; }
+.edition-badge {
+  font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; letter-spacing: 0.04em;
+}
+.edition-badge.free { background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.35); color: var(--header-ink); }
+.edition-badge.full { background: #eef3fa; color: #16263c; }
+.top-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border-radius: 10px; padding: 9px 14px; font-size: 13.5px; font-weight: 700;
+  border: 1px solid transparent; transition: transform .05s, background .15s, border-color .15s;
+  white-space: nowrap;
+}
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.primary:hover { background: var(--accent-strong); }
+.btn.ghost { background: transparent; color: inherit; border-color: rgba(255, 255, 255, 0.28); }
+.topbar .btn.ghost:hover { background: rgba(255, 255, 255, 0.12); }
+.btn.ghost { }
+.tab-body .btn.ghost, .modal .btn.ghost, .panel .btn.ghost { color: var(--ink); border-color: var(--line); background: var(--panel); }
+.tab-body .btn.ghost:hover, .modal .btn.ghost:hover { border-color: var(--accent); color: var(--accent); }
+.btn.dark { background: var(--header); color: var(--header-ink); }
+.btn.subtle { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.btn.danger { background: var(--bad); color: #fff; }
+.btn.sm { padding: 6px 11px; font-size: 12.5px; border-radius: 8px; }
+.btn.lg { padding: 13px 20px; font-size: 15px; border-radius: 12px; }
+.btn.full-w { width: 100%; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn.danger-text { color: var(--bad); border-color: var(--bad); background: transparent; }
+
+.mini-btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--panel2); color: var(--ink);
+}
+.mini-btn:hover { border-color: var(--accent); color: var(--accent); }
+.mini-btn.accent { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.mini-btn.is-locked { opacity: 0.65; }
+.icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--panel); color: var(--sub);
+}
+.icon-btn:hover { color: var(--accent); border-color: var(--accent); }
+.icon-btn.danger:hover { color: var(--bad); border-color: var(--bad); }
+
+/* ------------------------------------------------------------- layout */
+.layout {
+  max-width: 1440px; margin: 0 auto; padding: 24px 28px 70px;
+  display: grid; grid-template-columns: 316px minmax(0, 1fr); gap: 24px; align-items: start;
+}
+.sidebar { position: sticky; top: 86px; display: flex; flex-direction: column; gap: 14px; }
+.main { min-width: 0; }
+
+.side-card {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 18px;
+  padding: 16px 16px 18px; box-shadow: var(--shadow);
+}
+.side-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.side-kicker { font-size: 11px; font-weight: 800; letter-spacing: 0.16em; color: var(--accent); text-transform: uppercase; }
+.side-empty { margin: 4px 0; font-size: 12.5px; color: var(--sub); line-height: 1.6; }
+
+.fld { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; min-width: 0; }
+.fld > span { font-size: 11px; font-weight: 700; color: var(--sub); letter-spacing: 0.04em; }
+.fld.full { grid-column: 1 / -1; }
+.fld.inline { flex-direction: row; align-items: center; gap: 6px; margin: 0; }
+.fld.inline > span { white-space: nowrap; }
+.fld.inline em { font-style: normal; font-size: 12px; color: var(--sub); white-space: nowrap; }
+.fld-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.field {
+  width: 100%; padding: 8px 10px; font-size: 13.5px; color: var(--ink);
+  background: var(--panel2); border: 1px solid var(--line); border-radius: 10px;
+  min-width: 0;
+}
+.field:focus { outline: 2px solid var(--accent); outline-offset: 1px; background: var(--panel); }
+textarea.field { resize: vertical; line-height: 1.55; }
+.field.num { width: 84px; text-align: right; }
+.side-counts { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; }
+.count-pill {
+  display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600;
+  background: var(--panel2); border: 1px solid var(--line); color: var(--sub); padding: 4px 9px; border-radius: 999px;
+}
+
+.char-list { display: flex; flex-direction: column; gap: 10px; }
+.char-card { background: var(--panel2); border: 1px solid var(--line); border-radius: 13px; padding: 10px 11px; }
+.char-top { display: flex; align-items: center; gap: 9px; }
+.char-avatar {
+  width: 34px; height: 34px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center;
+  background: var(--accent); color: var(--accent-ink); font-weight: 800; font-size: 15px;
+}
+.char-names { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.char-names strong { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.char-names small { font-size: 11.5px; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.char-stats { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.char-stats span { font-size: 11.5px; font-weight: 600; padding: 3px 7px; border-radius: 6px; background: var(--panel); border: 1px solid var(--line); color: var(--sub); }
+.char-stats .c-san { color: var(--accent2); }
+.char-stats .c-hp { color: var(--bad); }
+.char-alias { margin-top: 6px; font-size: 11px; color: var(--sub); }
+
+.upgrade-card { background: linear-gradient(160deg, var(--header), var(--header2)); color: var(--header-ink); border: none; }
+.upgrade-kicker { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; color: var(--header-sub); }
+.upgrade-lead { margin: 8px 0 10px; font-size: 17px; font-weight: 800; }
+.upgrade-list { margin: 0 0 14px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.upgrade-list li { font-size: 12px; color: var(--header-sub); padding-left: 14px; position: relative; line-height: 1.4; }
+.upgrade-list li::before { content: ""; position: absolute; left: 2px; top: 7px; width: 5px; height: 5px; border-radius: 50%; background: var(--header-ink); opacity: .7; }
+.upgrade-card .btn.dark { background: var(--header-ink); color: var(--header); }
+
+/* --------------------------------------------------------------- tabs */
+.tabs {
+  display: flex; gap: 4px; padding: 6px; background: var(--panel);
+  border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow);
+}
+.tab {
+  flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  padding: 10px 10px; border-radius: 11px; border: none; background: transparent;
+  font-size: 14px; font-weight: 700; color: var(--sub); white-space: nowrap;
+}
+.tab:hover { color: var(--ink); background: var(--panel2); }
+.tab.active { background: var(--accent); color: var(--accent-ink); }
+
+.tab-body { margin-top: 20px; display: flex; flex-direction: column; gap: 18px; }
+
+.sec-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.sec-head h2 { margin: 0; font-size: 19px; display: inline-flex; align-items: center; gap: 7px; }
+.sec-head h3 { margin: 0; font-size: 15px; }
+.sec-head .count { font-size: 12px; font-weight: 700; background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 2px 9px; }
+.sec-sub { font-size: 12.5px; color: var(--sub); }
+
+/* ----------------------------------------------------------- overview */
+.overview-row {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px; box-shadow: var(--shadow);
+}
+.ov-item { display: flex; flex-direction: column; gap: 2px; }
+.ov-item span { font-size: 11.5px; color: var(--sub); font-weight: 600; }
+.ov-item b { font-size: 22px; font-weight: 800; letter-spacing: 0.01em; }
+
+/* -------------------------------------------------------------- pins */
+.pin-section { display: flex; flex-direction: column; gap: 10px; }
+.pin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.pin-card {
+  margin: 0; padding: 13px 15px 11px; background: var(--panel); border: 1px solid var(--line);
+  border-left: 4px solid var(--accent); border-radius: 12px; box-shadow: var(--shadow);
+}
+.pin-card p { margin: 0 0 8px; font-size: 13.5px; line-height: 1.65; }
+.pin-card footer { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--sub); font-weight: 600; }
+
+/* ---------------------------------------------------------- sessions */
+.session-list { display: flex; flex-direction: column; gap: 12px; }
+.session-card {
+  display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; gap: 16px; align-items: center;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; box-shadow: var(--shadow);
+}
+.session-no {
+  display: flex; flex-direction: row; align-items: baseline; justify-content: center; gap: 1px;
+  padding-right: 14px; border-right: 1px solid var(--line); height: 100%;
+}
+.session-no span { font-size: 12px; color: var(--sub); font-weight: 700; }
+.session-no b { font-size: 30px; font-weight: 800; color: var(--accent); line-height: 1.05; }
+.session-card h3 { margin: 0 0 4px; font-size: 17.5px; font-weight: 800; }
+.session-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12.5px; color: var(--sub); align-items: center; }
+.session-meta .src { font-size: 11px; color: var(--sub); opacity: .8; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.chips { display: flex; flex-wrap: wrap; gap: 0 0; margin-top: 8px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600;
+  background: var(--panel2); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 999px; padding: 3px 10px; margin: 4px 6px 0 0; white-space: nowrap;
+}
+.chip.ok { background: var(--good-soft); color: var(--good); border-color: transparent; }
+.chip.crit { background: var(--crit-soft); color: var(--crit); border-color: transparent; }
+.chip.spec { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.chip.bad { background: var(--bad-soft); color: var(--bad); border-color: transparent; }
+.chip.pin-chip { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.chip.hp-chip { font-family: inherit; }
+.session-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.row-btns { display: flex; gap: 5px; }
+
+.unreg-box { background: var(--panel); border: 1px dashed var(--line); border-radius: 16px; padding: 14px 18px; display: flex; flex-direction: column; gap: 8px; }
+.unreg-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--line); }
+.unreg-name { font-size: 13.5px; font-weight: 700; }
+.unreg-name em { font-style: normal; font-weight: 500; color: var(--sub); font-size: 12px; margin-left: 5px; }
+.unreg-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.lock-note { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; color: var(--sub); }
+
+/* --------------------------------------------------------- empty hero */
+.empty-hero {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 52px 32px 44px;
+  text-align: center; box-shadow: var(--shadow); display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+.empty-art {
+  width: 86px; height: 86px; border-radius: 24px; display: flex; align-items: center; justify-content: center;
+  background: var(--accent-soft); color: var(--accent);
+}
+.empty-hero h2 { margin: 6px 0 0; font-size: 25px; font-weight: 800; letter-spacing: 0.02em; }
+.empty-hero p { margin: 0; color: var(--sub); font-size: 14px; line-height: 1.8; }
+.empty-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
+.empty-hints { display: flex; gap: 8px 18px; flex-wrap: wrap; justify-content: center; margin-top: 10px; font-size: 12px; color: var(--sub); }
+.empty-hints span { display: inline-flex; align-items: center; gap: 5px; }
+
+/* ---------------------------------------------------------------- stats */
+.tab-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.tab-head h2 { margin: 0 0 4px; font-size: 21px; font-weight: 800; }
+.tab-desc { margin: 0; font-size: 13px; color: var(--sub); line-height: 1.6; }
+.head-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; }
+.inline-fld { display: flex; flex-direction: column; gap: 3px; }
+.inline-fld > span { font-size: 11px; font-weight: 700; color: var(--sub); }
+.inline-fld .field { width: auto; min-width: 150px; }
+.inline-fld.is-locked > span { opacity: .75; }
+.inline-fld .field:disabled { opacity: .6; cursor: not-allowed; }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.kpi {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 13px 15px 12px;
+  box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 2px; min-width: 0;
+}
+.kpi-label { font-size: 11.5px; font-weight: 700; color: var(--sub); letter-spacing: 0.03em; }
+.kpi-value { font-size: 28px; font-weight: 800; line-height: 1.15; }
+.kpi-value small { font-size: 13px; font-weight: 700; margin-left: 2px; color: var(--sub); }
+.kpi-sub { font-size: 10.5px; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kpi.crit .kpi-value { color: var(--crit); }
+.kpi.spec .kpi-value { color: var(--accent); }
+.kpi.bad .kpi-value { color: var(--bad); }
+
+.two-col { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; align-items: start; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; box-shadow: var(--shadow); min-width: 0; }
+.panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+.panel-head h3 { margin: 0; font-size: 16px; font-weight: 800; }
+.panel-sub { font-size: 12px; color: var(--sub); }
+.muted { color: var(--sub); font-size: 13px; }
+.table-wrap { overflow-x: auto; }
+.skill-table, .hist-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.skill-table th, .hist-table th {
+  text-align: left; font-size: 11px; font-weight: 700; color: var(--sub); letter-spacing: 0.05em;
+  padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap;
+}
+.skill-table td, .hist-table td { padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.skill-table tr:last-child td, .hist-table tr:last-child td { border-bottom: none; }
+.skill-table .num, .hist-table .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.skill-name { font-weight: 700; white-space: nowrap; }
+.rate-cell { display: inline-flex; align-items: center; gap: 7px; justify-content: flex-end; }
+.rate-bar { width: 52px; height: 6px; border-radius: 3px; background: var(--panel2); overflow: hidden; display: inline-block; }
+.rate-bar i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+
+.badge {
+  display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px;
+  background: var(--panel2); color: var(--sub); white-space: nowrap; line-height: 1.5;
+}
+.badge.ok { background: var(--good-soft); color: var(--good); }
+.badge.crit { background: var(--crit-soft); color: var(--crit); }
+.badge.spec { background: var(--accent-soft); color: var(--accent); }
+.badge.bad { background: var(--bad-soft); color: var(--bad); }
+.badge.fail { background: var(--panel2); color: var(--sub); }
+
+.chart-block { margin-bottom: 10px; }
+.chart-block:last-child { margin-bottom: 0; }
+.chart-label { font-size: 11.5px; font-weight: 700; color: var(--sub); display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.dot.san { background: #0e7c7b; }
+.dot.hp { background: #b3453c; }
+.line-chart { width: 100%; height: auto; display: block; }
+.chart-tick { font-size: 11px; fill: var(--sub); font-family: sans-serif; }
+.chart-val { font-size: 11.5px; font-weight: 700; fill: var(--ink); font-family: sans-serif; }
+
+.lock-box { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); min-height: 286px; background: var(--panel2); display: flex; }
+.lock-blur { width: 100%; padding: 16px 18px; filter: blur(2.6px); opacity: .6; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+.fake-chart svg { width: 100%; height: 110px; display: block; }
+.lock-overlay {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  text-align: center; background: var(--panel); opacity: .93; color: var(--ink); padding: 16px;
+}
+@supports (background: color-mix(in srgb, red 50%, blue)) {
+  .lock-overlay { background: color-mix(in srgb, var(--panel) 76%, transparent); backdrop-filter: blur(1.5px); }
+}
+.lock-overlay strong { font-size: 15px; }
+.lock-overlay span { font-size: 12px; color: var(--sub); line-height: 1.6; }
+.lock-overlay .ic { color: var(--accent); }
+
+.placeholder-box {
+  background: var(--panel); border: 1px dashed var(--line); border-radius: 16px; padding: 36px 20px;
+  text-align: center; color: var(--sub); font-size: 13.5px; line-height: 1.7;
+}
+
+/* -------------------------------------------------------------- growth */
+.notice-bar {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12.5px;
+  background: var(--accent-soft); color: var(--ink); border: 1px solid transparent; border-radius: 12px; padding: 10px 14px;
+}
+.notice-bar span { flex: 1; min-width: 200px; line-height: 1.5; }
+.notice-bar .ic { color: var(--accent); }
+.growth-summary { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 13px; color: var(--sub); }
+.growth-summary b { color: var(--ink); }
+.gs-char { font-weight: 800; color: var(--ink); font-size: 15px; }
+.gs-filter { margin-left: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 3px 11px; font-weight: 600; }
+.growth-list { display: flex; flex-direction: column; gap: 8px; }
+.growth-row {
+  display: flex; align-items: center; gap: 12px; padding: 11px 15px; background: var(--panel);
+  border: 1px solid var(--line); border-radius: 13px; cursor: pointer; box-shadow: var(--shadow);
+}
+.growth-row:hover { border-color: var(--accent); }
+.growth-row input { position: absolute; opacity: 0; pointer-events: none; }
+.g-check {
+  width: 22px; height: 22px; border-radius: 7px; border: 2px solid var(--line); flex: none;
+  display: inline-flex; align-items: center; justify-content: center; color: transparent; background: var(--panel);
+}
+.growth-row input:checked + .g-check { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.growth-row.checked { border-color: var(--accent); background: var(--accent-soft); }
+.growth-row.locked { cursor: not-allowed; }
+.growth-row.locked .g-check { background: var(--panel2); }
+.g-skill { font-size: 15px; font-weight: 800; min-width: 110px; }
+.g-sessions { display: flex; gap: 4px; flex-wrap: wrap; }
+.ses-tag { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: var(--panel2); border: 1px solid var(--line); color: var(--sub); }
+.g-count { font-size: 12.5px; color: var(--sub); margin-left: auto; white-space: nowrap; }
+.g-count b { color: var(--ink); font-size: 14px; }
+.g-best { white-space: nowrap; }
+.g-lock { color: var(--sub); display: inline-flex; }
+.more-locked { text-align: center; font-size: 13px; color: var(--sub); padding: 12px; background: var(--panel); border: 1px dashed var(--line); border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.footnote { margin: 2px 0 0; font-size: 11.5px; color: var(--sub); line-height: 1.7; }
+
+/* --------------------------------------------------------------- cards */
+.cards-layout { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 20px; align-items: start; }
+.card-options { display: flex; flex-direction: column; gap: 16px; }
+.opt-block { display: flex; flex-direction: column; gap: 7px; }
+.opt-label { font-size: 11.5px; font-weight: 700; color: var(--sub); letter-spacing: 0.04em; }
+.opt-hint { margin: 0; font-size: 11.5px; color: var(--sub); line-height: 1.6; display: flex; gap: 5px; align-items: flex-start; }
+.seg { display: inline-flex; background: var(--panel2); border: 1px solid var(--line); border-radius: 11px; padding: 3px; gap: 2px; }
+.seg-btn { border: none; background: transparent; font-size: 12.5px; font-weight: 700; color: var(--sub); padding: 7px 12px; border-radius: 8px; display: inline-flex; align-items: center; gap: 4px; }
+.seg-btn.active { background: var(--panel); color: var(--ink); box-shadow: 0 1px 3px rgba(10, 20, 35, 0.14); }
+.seg-btn.is-locked { opacity: .7; }
+.theme-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.theme-chip {
+  display: flex; align-items: center; gap: 8px; padding: 7px 9px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--panel2); font-size: 12.5px; font-weight: 700; color: var(--ink);
+}
+.theme-chip:hover { border-color: var(--accent); }
+.theme-chip.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.theme-chip.is-locked { opacity: .62; }
+.swatch { width: 30px; height: 30px; border-radius: 8px; border: 2px solid; display: inline-flex; align-items: flex-end; justify-content: center; gap: 2px; padding-bottom: 4px; flex: none; }
+.swatch i { width: 7px; height: 12px; border-radius: 2px; display: block; }
+.card-preview-wrap { display: flex; flex-direction: column; gap: 10px; }
+.preview-top { display: flex; justify-content: space-between; align-items: center; }
+.preview-label { font-size: 11.5px; font-weight: 700; color: var(--sub); letter-spacing: 0.06em; }
+.preview-meta { font-size: 11.5px; color: var(--sub); }
+.canvas-frame {
+  background: var(--bg-soft); border-radius: 16px; padding: 18px; display: flex; justify-content: center; border: 1px solid var(--line);
+}
+.canvas-frame canvas { width: 100%; max-width: 440px; height: auto; border-radius: 10px; box-shadow: 0 12px 34px rgba(10, 20, 35, 0.22); display: block; background: #fff; }
+
+/* -------------------------------------------------------------- modals */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 120; background: rgba(7, 14, 24, 0.58);
+  display: flex; align-items: center; justify-content: center; padding: 24px;
+}
+.modal {
+  background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 20px;
+  width: min(1040px, 100%); max-height: 90vh; display: flex; flex-direction: column; box-shadow: var(--shadow-lg);
+}
+.modal.modal-md { width: min(740px, 100%); }
+.modal.modal-sm { width: min(640px, 100%); }
+.modal.modal-xs { width: min(440px, 100%); }
+.modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 22px; border-bottom: 1px solid var(--line); }
+.modal-head h2 { margin: 0; font-size: 18px; font-weight: 800; }
+.modal-body { overflow-y: auto; padding: 16px 22px 22px; }
+.modal-lead { margin: 0 0 12px; font-size: 13px; color: var(--sub); line-height: 1.6; }
+.modal-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 18px; }
+.confirm-text { margin: 4px 0 0; font-size: 14px; line-height: 1.7; }
+.confirm-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+
+.ses-modal-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: flex-start; margin-bottom: 10px; }
+.sm-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; font-size: 12.5px; color: var(--sub); }
+.sm-no { font-weight: 800; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 10px; font-size: 12px; }
+.sm-meta .src { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; opacity: .8; }
+.speaker-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0 12px; }
+.sr-label { font-size: 11.5px; font-weight: 700; color: var(--sub); }
+.sp-chip {
+  display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; padding: 4px 9px;
+  border-radius: 999px; background: var(--panel2); border: 1px solid var(--line);
+}
+.sp-chip em { font-style: normal; font-weight: 500; color: var(--sub); font-size: 11px; }
+.sp-chip.ok { background: var(--good-soft); border-color: transparent; color: var(--good); }
+.sp-chip.ok em { color: inherit; opacity: .85; }
+.sp-chip.un { background: var(--bad-soft); border-color: transparent; color: var(--bad); }
+.sp-chip .mini-btn { padding: 2px 7px; }
+.log-toolbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.lt-hint { font-size: 11.5px; color: var(--sub); display: inline-flex; align-items: center; gap: 4px; }
+.lt-count { margin-left: auto; font-size: 11.5px; color: var(--sub); font-weight: 700; }
+.log-list { display: flex; flex-direction: column; gap: 3px; }
+.log-line { padding: 8px 12px 9px; border-radius: 10px; border-left: 3px solid transparent; }
+.log-line.tag-main { border-left-color: var(--line); }
+.log-line.tag-info { background: var(--accent2-soft); border-left-color: var(--accent2); }
+.log-line.tag-other { background: var(--panel2); border-left-color: var(--line); }
+.log-line.tag-system { opacity: .75; font-size: 12.5px; }
+.log-line.pinned { background: var(--accent-soft); border-left-color: var(--accent); }
+.log-head { display: flex; align-items: center; gap: 7px; font-size: 12px; min-height: 22px; }
+.log-tag { font-size: 10px; font-weight: 800; letter-spacing: 0.04em; color: var(--sub); background: var(--panel); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; }
+.dot-color { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; }
+.log-name { font-weight: 800; color: var(--ink); font-size: 12.5px; }
+.log-badges { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+.pin-btn {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 700;
+  background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; color: var(--sub);
+}
+.pin-btn:hover { border-color: var(--accent); color: var(--accent); }
+.pin-btn.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.log-body { margin-top: 2px; font-size: 13.5px; line-height: 1.72; word-break: break-word; }
+.log-body.clickable { cursor: pointer; border-radius: 6px; }
+.log-body.clickable:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.dice-line {
+  display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+  padding: 1px 6px; color: var(--sub); margin: 2px 0;
+}
+
+/* -------------------------------------------------------------- themes */
+.theme-pick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.theme-pick { display: flex; flex-direction: column; gap: 8px; padding: 9px; border-radius: 14px; border: 2px solid var(--line); background: var(--panel2); color: var(--ink); }
+.theme-pick:hover { border-color: var(--accent); }
+.theme-pick.active { border-color: var(--accent); background: var(--accent-soft); }
+.theme-preview { display: flex; flex-direction: column; gap: 5px; padding: 8px; border-radius: 9px; height: 112px; border: 1px solid var(--line); }
+.tp-band { height: 14px; border-radius: 4px; display: block; }
+.tp-line { height: 6px; width: 75%; border-radius: 3px; display: block; }
+.tp-line.short { width: 45%; }
+.tp-card { flex: 1; border-radius: 7px; border: 1px solid; padding: 7px; display: flex; flex-direction: column; gap: 5px; justify-content: center; }
+.tp-card i { display: block; height: 6px; width: 85%; border-radius: 3px; }
+.theme-pick-name { font-size: 13px; font-weight: 800; text-align: center; }
+
+/* --------------------------------------------------------- upgrade modal */
+.upgrade-modal { display: flex; flex-direction: column; gap: 12px; }
+.um-badge { display: inline-flex; align-items: center; gap: 5px; align-self: flex-start; font-size: 12px; font-weight: 800; color: var(--accent); background: var(--accent-soft); padding: 5px 11px; border-radius: 999px; }
+.um-reason { margin: 0; font-size: 13.5px; line-height: 1.7; color: var(--ink); }
+.um-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+.um-list li { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.55; color: var(--sub); }
+.um-list li .ic { color: var(--good); margin-top: 2px; }
+.um-list li b { color: var(--ink); }
+.um-url { display: flex; flex-direction: column; gap: 3px; background: var(--panel2); border: 1px dashed var(--line); border-radius: 10px; padding: 10px 12px; font-size: 12.5px; }
+.um-url-label { font-size: 11px; font-weight: 700; color: var(--sub); letter-spacing: 0.05em; }
+.um-actions { display: flex; justify-content: flex-end; }
+
+/* --------------------------------------------------------------- toast */
+#toast-root {
+  position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 18px); z-index: 250;
+  background: var(--header); color: var(--header-ink); font-size: 13.5px; font-weight: 600;
+  padding: 11px 20px; border-radius: 999px; box-shadow: var(--shadow-lg); opacity: 0; pointer-events: none;
+  transition: opacity .2s, transform .2s; max-width: min(90vw, 640px); text-align: center;
+}
+#toast-root.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ----------------------------------------------------------- responsive */
+@media (max-width: 1120px) {
+  .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .two-col { grid-template-columns: 1fr; }
+  .cards-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 980px) {
+  .layout { grid-template-columns: 1fr; padding: 18px 16px 60px; }
+  .sidebar { position: static; }
+  .topbar { flex-direction: column; align-items: stretch; padding: 12px 16px; gap: 10px; }
+  .top-actions { justify-content: flex-start; }
+}
+@media (max-width: 640px) {
+  .brand-text p { display: none; }
+  .brand-text h1 { font-size: 17px; }
+  .tab { font-size: 12.5px; padding: 9px 4px; gap: 4px; }
+  .tab .ic { display: none; }
+  .overview-row { grid-template-columns: repeat(3, 1fr); }
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .session-card { grid-template-columns: 1fr; gap: 10px; padding: 15px 16px; }
+  .session-no { flex-direction: row; border-right: none; padding: 0; gap: 2px; justify-content: flex-start; align-items: baseline; }
+  .session-no b { font-size: 24px; }
+  .session-actions { flex-direction: row; justify-content: space-between; align-items: center; }
+  .empty-hero { padding: 34px 18px; }
+  .empty-hero h2 { font-size: 20px; }
+  .modal-overlay { padding: 10px; }
+  .modal { max-height: 94vh; }
+  .theme-pick-grid { grid-template-columns: 1fr 1fr; }
+  .g-skills { min-width: 80px; }
+  .growth-row { flex-wrap: wrap; }
+  .g-count { margin-left: 0; }
+  .fld-row { grid-template-columns: 1fr; }
+}
+
+</style>
+
+<!-- SEO / OGP (added for the GitHub Pages demo) -->
+<meta name="robots" content="index, follow">
+<meta name="naver-site-verification" content="375f9519626988cdb8a08de8fa53bc2d565f07ec" />
+<meta name="theme-color" content="#0f172a">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://yukio34294-dot.github.io/booth-tools/omoide/">
+<link rel="icon" href="/booth-tools/assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="ユキオ｜TRPG・配信者向けツール">
+<meta property="og:title" content="キャンペーン思い出帳 無料体験版｜ココフォリアログから作る継続探索者年表・成長カード">
+<meta property="og:description" content="ココフォリアのHTMLログを入れるだけで、キャンペーンの年表・ダイス統計・CoC成長チェック候補・探索者カードPNGが作れるブラウザツールの無料体験版。">
+<meta property="og:url" content="https://yukio34294-dot.github.io/booth-tools/omoide/">
+<meta property="og:image" content="https://yukio34294-dot.github.io/booth-tools/assets/og-omoide.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="キャンペーン思い出帳 無料体験版｜ココフォリアログから作る継続探索者年表・成長カード">
+<meta name="twitter:description" content="ココフォリアのHTMLログを入れるだけで、キャンペーンの年表・ダイス統計・CoC成長チェック候補・探索者カードPNGが作れるブラウザツールの無料体験版。">
+<meta name="twitter:image" content="https://yukio34294-dot.github.io/booth-tools/assets/og-omoide.png">
+<style id="btg-bar-style">
+/* ==== BOOTH tools demo bar (injected for the standalone web demo page) ==== */
+.btg-bar {
+  position: relative; z-index: 9999;
+  display: flex; align-items: center; gap: 6px 10px; flex-wrap: nowrap;
+  padding: 6px 14px; margin: 0; width: 100%;
+  background: #0b1322;
+  border-bottom: 1px solid rgba(34, 211, 238, 0.3);
+  color: #e2e8f0;
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 12.5px; line-height: 1.4; letter-spacing: 0.01em;
+  box-sizing: border-box; text-align: left;
+  -webkit-font-smoothing: antialiased;
+}
+.btg-bar *, .btg-bar *::before, .btg-bar *::after { box-sizing: border-box; }
+.btg-bar a { text-decoration: none; font-family: inherit; }
+.btg-bar .btg-back {
+  display: inline-flex; align-items: center; gap: 3px; flex: none;
+  padding: 3px 8px 3px 5px; border-radius: 7px;
+  color: #f1f5f9; font-weight: 800; white-space: nowrap;
+}
+.btg-bar .btg-back:hover { background: rgba(148, 163, 184, 0.18); color: #22d3ee; }
+.btg-bar .btg-badge {
+  display: inline-flex; align-items: center; flex: none;
+  padding: 2px 9px; border-radius: 999px;
+  background: rgba(34, 211, 238, 0.13); border: 1px solid rgba(34, 211, 238, 0.42);
+  color: #a5f3fc; font-size: 11.5px; font-weight: 700; white-space: nowrap;
+}
+.btg-bar .btg-spacer { flex: 1 1 auto; min-width: 0; }
+.btg-bar .btg-bundle {
+  display: inline-flex; align-items: center; flex: none; white-space: nowrap;
+  padding: 4px 10px; border-radius: 8px;
+  background: rgba(239, 95, 65, 0.16); border: 1px solid rgba(251, 138, 114, 0.58);
+  color: #ffc4b6; font-weight: 800; font-size: 12px;
+}
+.btg-bar .btg-bundle:hover { background: rgba(239, 95, 65, 0.3); color: #ffe1da; }
+.btg-bar .btg-bundle .btg-lg-only { margin-right: 3px; }
+.btg-bar .btg-full {
+  display: inline-flex; align-items: center; flex: none; white-space: nowrap;
+  padding: 5px 12px; border-radius: 8px;
+  background: linear-gradient(135deg, #0ea5e9, #22d3ee);
+  color: #04131f; font-weight: 800; font-size: 12px;
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+}
+.btg-bar .btg-full:hover { filter: brightness(1.07); }
+@media (max-width: 620px) {
+  .btg-bar { padding: 5px 10px; gap: 5px 6px; font-size: 11.5px; }
+  .btg-bar .btg-lg-only { display: none; }
+  .btg-bar .btg-back { padding: 2px 5px 2px 2px; }
+  .btg-bar .btg-badge { font-size: 10.5px; padding: 2px 7px; }
+  .btg-bar .btg-bundle { font-size: 11px; padding: 3px 7px; margin-left: auto; }
+  .btg-bar .btg-full { font-size: 11px; padding: 4px 9px; }
+  .btg-bar .btg-spacer { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="btg-bar" role="navigation" aria-label="無料体験版ナビゲーション">
+  <a class="btg-back" href="/booth-tools/">← 一覧へ</a>
+  <span class="btg-badge">体験版<span class="btg-lg-only">（機能制限あり）</span></span>
+  <span class="btg-spacer"></span>
+  <a class="btg-bundle" href="https://booth.pm/ja/items/9501064" target="_blank" rel="noopener"><span class="btg-lg-only">セット割 </span>¥400お得</a>
+  <a class="btg-full" href="https://booth.pm/ja/items/9490084" target="_blank" rel="noopener">完全版を<span class="btg-lg-only">BOOTHで</span>見る</a>
+</div>
+
+<div id="app"></div>
+<script>window.OMOIDE_EDITION = "free";</script>
+<script>
+/* =====================================================================
+   キャンペーン思い出帳 — core.js
+   CCFOLIA HTML ログ解析 / CoC ダイス判定の集計 / 成長チェック候補 /
+   ステータス推移 / Canvas カード描画 / CSV 書き出し
+   ※ 外部通信なし・完全ローカル動作
+   ===================================================================== */
+(function (global) {
+  'use strict';
+
+  var EDITION = global.OMOIDE_EDITION === 'full' ? 'full' : 'free';
+
+  /* ---------------------------------------------------------------- utils */
+  function uid(prefix) {
+    return (prefix || 'id') + '_' + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4);
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function nfkc(s) {
+    try { return String(s == null ? '' : s).normalize('NFKC'); } catch (e) { return String(s == null ? '' : s); }
+  }
+  function normName(s) {
+    return nfkc(s).replace(/[（(][^）)]*[）)]\s*$/, '').replace(/[\s　]+/g, '').toLowerCase();
+  }
+  function normSkill(s) {
+    return nfkc(s).replace(/^[〈<「『]+|[〉>」』]+$/g, '').replace(/\s+/g, '').trim();
+  }
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function todayStr() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+
+  /* ------------------------------------------------------------ タブ分類 */
+  var TAB_ALIASES = {
+    'main': 'main', 'メイン': 'main', 'mainログ': 'main',
+    'info': 'info', '情報': 'info', 'インフォ': 'info',
+    'other': 'other', 'その他': 'other', '雑談': 'other', 'chat': 'other', 'ooc': 'other',
+    'secret': 'other', '秘話': 'other', '裏': 'other', 'whisper': 'other', 'direct': 'other',
+    'dice': 'other', 'ダイス': 'other', 'system': 'system', 'システム': 'system', 'note': 'info'
+  };
+  function mapTab(raw) {
+    var s = String(raw == null ? '' : raw).trim();
+    if (!s) return null;
+    var bracketed = /^[\[［].+[\]］]$/.test(s);
+    var inner = s.replace(/^[\[［]\s*/, '').replace(/\s*[\]］]$/, '').trim().toLowerCase();
+    if (TAB_ALIASES[inner]) return TAB_ALIASES[inner];
+    if (bracketed) return 'other';
+    return null;
+  }
+
+  /* --------------------------------------------------------- 本文の正規化 */
+  function normDice(s) {
+    return nfkc(s)
+      .replace(/\r\n?/g, '\n')
+      .replace(/[≦]/g, '<=')
+      .replace(/[＜]/g, '<')
+      .replace(/[＞]/g, '>')
+      .replace(/[＝]/g, '=')
+      .replace(/[−–—―]/g, '-')
+      .replace(/[→⇒]/g, '>')
+      .replace(/\u00a0/g, ' ');
+  }
+
+  /* =====================================================================
+     1) メッセージ抽出
+     ===================================================================== */
+  function spanText(el) {
+    var c = el.cloneNode(true);
+    c.querySelectorAll('img, script, style').forEach(function (n) { n.remove(); });
+    c.querySelectorAll('br').forEach(function (br) { br.replaceWith('\n'); });
+    return c.textContent.replace(/\u00a0/g, ' ').replace(/\n{3,}/g, '\n\n');
+  }
+
+  function textAfterSpans(p, n) {
+    var c = p.cloneNode(true);
+    c.querySelectorAll('img').forEach(function (e) { e.remove(); });
+    var kids = Array.prototype.filter.call(c.children, function (e) { return e.tagName === 'SPAN'; });
+    var targets = kids.length >= 2 ? kids : Array.prototype.slice.call(c.querySelectorAll('span'));
+    targets.slice(0, n).forEach(function (k) {
+      if (k.parentNode) k.parentNode.removeChild(k);
+    });
+    c.querySelectorAll('br').forEach(function (br) { br.replaceWith('\n'); });
+    var t = c.textContent.replace(/\u00a0/g, ' ');
+    t = t.replace(/^\s*[:：]\s*/, '');
+    return t.replace(/\n{3,}/g, '\n\n').trim();
+  }
+
+  function cleanName(s) {
+    return String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+  }
+
+  function colorOf(p) {
+    var m = String(p.getAttribute('style') || '').match(/color\s*:\s*([^;]+)/i);
+    return m ? m[1].trim() : '';
+  }
+
+  function parseColonOrTagLine(line) {
+    var s = String(line || '').trim();
+    if (!s) return null;
+    var m = s.match(/^\[([^\]]+)\]\s*(.*)$/);
+    if (m) {
+      var tag = mapTab('[' + m[1] + ']') || 'other';
+      var rest = m[2];
+      var m2 = rest.match(/^(.{1,30}?)\s*[:：]\s*(.+)$/);
+      if (m2) return { tag: tag, name: cleanName(m2[1]), body: m2[2].trim() };
+      return { tag: tag, name: cleanName(rest), body: '' };
+    }
+    var m3 = s.match(/^(.{1,24}?)\s*[:：]\s*(.+)$/);
+    if (m3) return { tag: 'main', name: cleanName(m3[1]), body: m3[2].trim() };
+    return null;
+  }
+
+  function msgFromParagraph(p) {
+    var color = colorOf(p);
+    var directSpans = Array.prototype.filter.call(p.children, function (e) { return e.tagName === 'SPAN'; });
+    var spans = directSpans.length >= 2 ? directSpans : Array.prototype.slice.call(p.querySelectorAll('span'));
+    var texts = spans.map(spanText);
+    var nonEmpty = texts.filter(function (t) { return t.trim() !== ''; });
+
+    if (spans.length >= 2 && nonEmpty.length >= 1) {
+      var tag = mapTab(texts[0]);
+      var name, body;
+      if (tag) {
+        name = cleanName(texts[1]);
+        body = textAfterSpans(p, 2);
+      } else {
+        tag = 'main';
+        name = cleanName(texts[0]);
+        body = textAfterSpans(p, 1);
+      }
+      if (!name && !body) return null;
+      if (!body) return null;
+      return { tag: tag, name: name, body: body, color: color };
+    }
+    // 1 span（または span なし）
+    var whole = spanText(p).trim();
+    if (!whole) return null;
+    var parsed = parseColonOrTagLine(whole);
+    if (parsed) {
+      if (!parsed.body) {
+        // 次行以降はセクションでまとめる（プレーンテキストとして再処理するため null）
+        var rest = whole.replace(/^\[[^\]]+\]\s*/, '').trim();
+        if (rest && !parsed.body) return null;
+      }
+      parsed.color = color;
+      return parsed;
+    }
+    return { tag: 'system', name: '', body: whole, color: color };
+  }
+
+  function extractFromHtml(html) {
+    var doc = new DOMParser().parseFromString(html, 'text/html');
+    var out = [];
+    var ps = Array.prototype.slice.call(doc.querySelectorAll('p'));
+    for (var i = 0; i < ps.length; i++) {
+      var m = msgFromParagraph(ps[i]);
+      if (m) out.push(m);
+    }
+    if (!out.length && doc.body) {
+      // <p> を使わない HTML は、ブロック境界で改行してテキストとして拾う
+      var tmp = doc.createElement('div');
+      tmp.innerHTML = doc.body.innerHTML
+        .replace(/<br\s*\/?>/gi, '\n')
+        .replace(/<\/(p|div|li|h[1-6]|tr|section|article)>/gi, '\n')
+        .replace(/<[^>]+>/g, '');
+      return extractFromPlain(tmp.textContent || '');
+    }
+    return out;
+  }
+
+  function extractFromPlain(text) {
+    var lines = String(text || '').replace(/\r\n?/g, '\n').split('\n');
+    var out = [];
+    var i = 0;
+    while (i < lines.length) {
+      var line = lines[i];
+      var trimmed = line.trim();
+      if (!trimmed) { i++; continue; }
+      var m = trimmed.match(/^\[([^\]]+)\]\s*(.*)$/);
+      if (m) {
+        var tag = mapTab('[' + m[1] + ']') || 'other';
+        var rest = m[2].trim();
+        var name = '', bodyParts = [];
+        var m2 = rest.match(/^(.{1,30}?)\s*[:：]\s*(.+)$/);
+        if (m2) {
+          name = cleanName(m2[1]); bodyParts.push(m2[2].trim());
+          i++;
+        } else {
+          name = cleanName(rest);
+          i++;
+          // 直後の行を本文として取り込む（次の [tag] 行まで）
+          while (i < lines.length && !/^\[[^\]]+\]/.test(lines[i].trim()) && lines[i].trim() !== '') {
+            bodyParts.push(lines[i].trim()); i++;
+          }
+        }
+        if (!name && bodyParts.length === 0) {
+          // 名前行なし形式: 次の行を名前として扱う
+          if (i < lines.length) {
+            name = cleanName(lines[i].trim()); i++;
+            while (i < lines.length && !/^\[[^\]]+\]/.test(lines[i].trim()) && lines[i].trim() !== '') {
+              bodyParts.push(lines[i].trim()); i++;
+            }
+          }
+        }
+        out.push({ tag: tag, name: name, body: bodyParts.join('\n').trim(), color: '' });
+        continue;
+      }
+      var c = trimmed.match(/^(.{1,24}?)\s*[:：]\s*(.+)$/);
+      if (c && !/^(http|https|\d{1,2}:\d{2})/.test(trimmed)) {
+        out.push({ tag: 'main', name: cleanName(c[1]), body: c[2].trim(), color: '' });
+      } else {
+        out.push({ tag: 'system', name: '', body: trimmed, color: '' });
+      }
+      i++;
+    }
+    return out;
+  }
+
+  /* =====================================================================
+     2) ダイス判定の抽出
+     ===================================================================== */
+  var LABEL_RULES = [
+    { re: /致命的失敗|ファンブル/, outcome: 'fumble', label: '致命的失敗' },
+    { re: /決定的成功|クリティカル/, outcome: 'crit', label: '決定的成功' },
+    { re: /スペシャル/, outcome: 'special', label: 'スペシャル' },
+    { re: /イクストリーム成功|イクストリーム/, outcome: 'extreme', label: 'イクストリーム成功' },
+    { re: /ハード成功|ハード/, outcome: 'hard', label: 'ハード成功' },
+    { re: /レギュラー成功|レギュラー/, outcome: 'success', label: 'レギュラー成功' },
+    { re: /部分的成功|部分成功/, outcome: 'partial', label: '部分的成功' },
+    { re: /自動成功/, outcome: 'success', label: '自動成功' },
+    { re: /自動失敗/, outcome: 'fail', label: '自動失敗' },
+    { re: /成功/, outcome: 'success', label: '成功' },
+    { re: /失敗/, outcome: 'fail', label: '失敗' },
+    { re: /故障/, outcome: 'fail', label: '故障' }
+  ];
+  var OUTCOME_RANK = { fumble: 0, fail: 1, partial: 2, success: 3, hard: 4, extreme: 5, special: 6, crit: 7 };
+  var SUCCESS_OUTCOMES = { crit: 1, special: 1, extreme: 1, hard: 1, success: 1, partial: 1 };
+
+  function isSuccessOutcome(o) { return !!SUCCESS_OUTCOMES[o]; }
+  function outcomeRank(o) { return OUTCOME_RANK[o] == null ? -1 : OUTCOME_RANK[o]; }
+
+  function classifyLabel(text) {
+    var s = String(text || '');
+    for (var i = 0; i < LABEL_RULES.length; i++) {
+      if (LABEL_RULES[i].re.test(s)) return { outcome: LABEL_RULES[i].outcome, label: LABEL_RULES[i].label };
+    }
+    return { outcome: 'fail', label: s.trim().slice(0, 20) || '失敗' };
+  }
+
+  function blankRanges(str, ranges) {
+    if (!ranges.length) return str;
+    var arr = str.split('');
+    ranges.forEach(function (r) {
+      for (var i = r[0]; i < r[1] && i < arr.length; i++) if (arr[i] !== '\n') arr[i] = ' ';
+    });
+    return arr.join('');
+  }
+
+  function findResults(nb) {
+    var out = { list: [], ranges: [] };
+    var used = [];
+    function overlaps(a, b) {
+      return used.some(function (u) { return a < u[1] && b > u[0]; });
+    }
+    // CoC7版の「ボーナス・ペナルティダイス[1]」表記は位置を保ったまま空白化してから読む
+    var work = nb.replace(/ボーナス[・･]?ペナルティダイス\s*\[[^\]]*\]/g, function (m) { return new Array(m.length + 1).join(' '); });
+    var re, m;
+
+    // (1) 組み合わせ判定（BCDice 共通）: (1d100<=50,20) ＞ 42[成功,失敗] ＞ 部分的成功
+    re = /\(?\s*1D100\s*<=\s*(\d{1,3})\s*[,，]\s*(\d{1,3})\s*\)?\s*>\s*(\d{1,3})\s*\[([^\]]+)\]\s*>\s*([^\n>]+)/gi;
+    while ((m = re.exec(work))) {
+      if (overlaps(m.index, m.index + m[0].length)) continue;
+      var subLabels = m[4].split(/[,，\/／]/).map(function (s) { return s.trim(); }).filter(Boolean);
+      var cv = Number(m[3]);
+      out.list.push({
+        combo: true, targets: [Number(m[1]), Number(m[2])], values: [cv, cv], labels: subLabels,
+        rankText: m[5].trim(), raw: m[0].trim(), index: m.index
+      });
+      used.push([m.index, m.index + m[0].length]);
+    }
+
+    // (2) 組み合わせ判定（別表記）: (1D100<=65, 1D100<=60) ＞ 42, 77 ＞ 成功, 失敗
+    re = /\(?\s*1D100\s*<=\s*(\d{1,3})\s*[,，]\s*1D100\s*<=\s*(\d{1,3})\s*\)?\s*>\s*(\d{1,3})(?:\s*[,，]\s*(\d{1,3}))?\s*>\s*([^\n>]+)/gi;
+    while ((m = re.exec(work))) {
+      if (overlaps(m.index, m.index + m[0].length)) continue;
+      var labelsTxt = m[5].split(/[,，\/／]/).map(function (s) { return s.trim(); }).filter(Boolean);
+      var values = [Number(m[3])];
+      if (m[4] != null) values.push(Number(m[4]));
+      out.list.push({
+        combo: true, targets: [Number(m[1]), Number(m[2])], values: values, labels: labelsTxt,
+        raw: m[0].trim(), index: m.index
+      });
+      used.push([m.index, m.index + m[0].length]);
+    }
+
+    // (3) 単発の判定: (1D100<=65) ボーナス[0] ＞ 42, 42 ＞ 42 ＞ レギュラー成功 / (1D100<=65) ＞ 23 ＞ 成功
+    re = /\(?\s*1D100\s*<=\s*(\d{1,3})\s*\)?\s*>\s*((?:\d{1,3}(?:\s*[,，]\s*\d{1,3})?\s*>\s*)+)([^\n>]+)/gi;
+    while ((m = re.exec(work))) {
+      if (overlaps(m.index, m.index + m[0].length)) continue;
+      var nums = (m[2].match(/\d{1,3}/g) || []).map(Number);
+      var finalVal = nums.length ? nums[nums.length - 1] : null;
+      out.list.push({
+        combo: false, targets: [Number(m[1])], values: [finalVal], labels: [m[3].trim()],
+        diceList: nums, raw: m[0].trim(), index: m.index
+      });
+      used.push([m.index, m.index + m[0].length]);
+    }
+
+    // (4) 抵抗表の自動成功／自動失敗（ダイスなし）: (1d100<=5) ＞ 自動失敗
+    re = /\(?\s*1D100\s*<=\s*(-?\d{1,3})\s*\)?\s*>\s*(自動成功|自動失敗)/gi;
+    while ((m = re.exec(work))) {
+      if (overlaps(m.index, m.index + m[0].length)) continue;
+      out.list.push({
+        combo: false, targets: [Number(m[1])], values: [null], labels: [m[2].trim()],
+        auto: true, raw: m[0].trim(), index: m.index
+      });
+      used.push([m.index, m.index + m[0].length]);
+    }
+
+    out.list.sort(function (a, b) { return a.index - b.index; });
+    out.ranges = used;
+    return out;
+  }
+
+  function findPlainDice(masked, msgIndex, speaker) {
+    var out = [];
+    var re = /\(?\s*(\d{1,2})\s*D\s*(\d{1,3})\s*\)?\s*>\s*([0-9０-９]+(?:\s*[,，+＋]\s*[0-9０-９]+)*)/gi;
+    var m;
+    while ((m = re.exec(masked))) {
+      var rawVals = nfkc(m[3]).split(/[,，+＋]/).map(function (s) { return Number(s.trim()); }).filter(function (n) { return !isNaN(n); });
+      var total = rawVals.reduce(function (a, b) { return a + b; }, 0);
+      out.push({
+        kind: 'dice', sides: Number(m[2]), count: Number(m[1]) || 1, values: rawVals, value: total,
+        msgIndex: msgIndex, speaker: speaker || '', raw: m[0].trim()
+      });
+    }
+    return out;
+  }
+
+  function findCommand(masked) {
+    var nb = masked;
+    var m;
+    // CBR(65,60) / CBRB(90,80,70)
+    m = nb.match(/\b(CBRB?)\s*\(\s*(\d{1,3})\s*[,，]\s*(\d{1,3})(?:\s*[,，]\s*(\d{1,3}))?\s*\)/i);
+    if (m) {
+      return {
+        type: /B$/i.test(m[1]) ? 'cbrb' : 'cbr',
+        targets: [Number(m[2]), Number(m[3])],
+        cmdRaw: m[0]
+      };
+    }
+    // CC / CCB （ボーナス・ペナルティ・難易度サフィックス対応）
+    m = nb.match(/\b(CCB?)\s*(?:\(\s*([+-]?\d+)\s*\)|([+-]\s*\d+)\s*|(\d+)\s*)?<=\s*(\d{1,3})\s*([rhce])?/i);
+    if (m) {
+      return {
+        type: /B$/i.test(m[1]) ? 'ccb' : 'cc',
+        bonus: (m[2] || m[3] || m[4] || '').replace(/\s+/g, ''),
+        target: Number(m[5]),
+        difficulty: (m[6] || '').toLowerCase(),
+        cmdRaw: m[0]
+      };
+    }
+    // CC（目標値なし = 1D100 だけ振る）
+    m = nb.match(/\b(CCB?)\s*(?:\(\s*([+-]?\d+)\s*\)|([+-]\s*\d+)|(\d+))?\s*(?![<])(?=\s*(?:$|[\n【「『〈]))/i);
+    if (m && m[0].trim().length >= 2) {
+      return { type: 'cc', bonus: (m[2] || m[3] || m[4] || '').replace(/\s+/g, ''), target: null, cmdRaw: m[0].trim() };
+    }
+    // RES(13-10) / RESB(13-10)
+    m = nb.match(/\b(RESB?)\s*\(\s*(\d{1,3})\s*-\s*(\d{1,3})\s*\)/i);
+    if (m) {
+      return { type: /B$/i.test(m[1]) ? 'resb' : 'res', target: Number(m[2]), passive: Number(m[2]), active: Number(m[3]), cmdRaw: m[0] };
+    }
+    m = nb.match(/\bRESB?\s*\(([^)]{1,24})\)/i);
+    if (m) return { type: 'res', target: null, cmdRaw: m[0] };
+    // 1D100<=NN （SAN チェックなど）
+    m = nb.match(/\b1D100\s*<=\s*(\d{1,3})/i);
+    if (m) return { type: 'd100', target: Number(m[1]), cmdRaw: m[0] };
+    return null;
+  }
+
+  function extractSkill(nb, cmd) {
+    var m = nb.match(/【\s*([^】]{1,30}?)\s*】/);
+    if (m) return normSkill(m[1]);
+    m = nb.match(/[「『〈]\s*([^」』〉]{1,30}?)\s*[」』〉]/);
+    if (m && cmd) return normSkill(m[1]);
+    if (cmd && cmd.cmdRaw) {
+      var idx = nb.indexOf(cmd.cmdRaw);
+      if (idx >= 0) {
+        var rest = nb.slice(idx + cmd.cmdRaw.length).split('\n')[0];
+        rest = rest.split('(')[0].trim();
+        if (rest && rest.length <= 24 && !/^\d+$/.test(rest)) return normSkill(rest);
+      }
+    }
+    return '';
+  }
+
+  function isSanSkill(skill) {
+    return /^(san|san値|san値チェック|正気度|正気度ロール|正気度チェック)$/i.test(String(skill || '').trim()) || /^san/i.test(String(skill || '').trim());
+  }
+  function isIgnoredGrowthSkill(skill) {
+    var s = String(skill || '').trim();
+    if (!s) return true;
+    if (isSanSkill(s)) return true;
+    return /^(知識|アイデア|幸運|クトゥルフ神話|言語|母国語|ＰＯＷ|POW|STR|CON|DEX|APP|SIZ|INT|EDU)$/i.test(s);
+  }
+
+  function buildRoll(ctx, resultMsgIndex, cmd, r, skill) {
+    var roll = {
+      kind: 'skill', speaker: ctx.speaker || '', name: ctx.name || '',
+      msgIndex: ctx.msgIndex, resultMsgIndex: resultMsgIndex,
+      cmd: cmd.cmdRaw || '', cmdType: cmd.type, target: null, value: null,
+      skill: skill || '', outcome: null, label: '', raw: r.raw,
+      crit: false, special: false, hard: false, fumble: false, success: false
+    };
+    if (r.combo) {
+      var subs = r.targets.map(function (t, k) {
+        var info = classifyLabel(r.labels[k] || '');
+        return { target: t, value: r.values[k] == null ? null : r.values[k], label: info.label, outcome: info.outcome };
+      });
+      roll.combo = subs;
+      roll.target = subs.map(function (s) { return s.target; }).join('/');
+      roll.value = subs.map(function (s) { return s.value; }).join('/');
+      var okCount = subs.filter(function (s) { return isSuccessOutcome(s.outcome); }).length;
+      var best = subs.reduce(function (a, b) { return outcomeRank(b.outcome) > outcomeRank(a.outcome) ? b : a; }, subs[0]);
+      if (okCount === subs.length) {
+        roll.outcome = best.outcome; roll.label = subs.map(function (s) { return s.label; }).join(' / ');
+      } else if (okCount > 0) {
+        roll.outcome = 'partial'; roll.label = subs.map(function (s) { return s.label; }).join(' / ') || '部分的成功';
+      } else {
+        roll.outcome = 'fail'; roll.label = subs.map(function (s) { return s.label; }).join(' / ');
+      }
+      roll.kind = (cmd.type === 'cbr' || cmd.type === 'cbrb') ? 'cbr' : 'skill';
+      roll.skill = skill || '組み合わせ判定';
+    } else {
+      var info2 = classifyLabel(r.labels[0] || '');
+      roll.target = r.targets[0];
+      roll.value = r.values[0];
+      roll.outcome = info2.outcome;
+      roll.label = info2.label;
+      if (cmd.type === 'res' || cmd.type === 'resb') roll.kind = 'res';
+      else if (cmd.type === 'd100' && (isSanSkill(skill) || isSanSkill(extractSkillHint(r.raw)))) roll.kind = 'san';
+      else if (cmd.type === 'cc' || cmd.type === 'ccb') roll.kind = 'skill';
+      else if (cmd.type === 'd100') roll.kind = 'skill';
+    }
+    if (roll.kind === 'san' && !roll.skill) roll.skill = 'SANチェック';
+    if (!roll.skill) roll.skill = roll.kind === 'res' ? '抵抗表' : '判定';
+    roll.crit = roll.outcome === 'crit';
+    roll.special = roll.outcome === 'special' || roll.outcome === 'extreme';
+    roll.hard = roll.outcome === 'hard';
+    roll.fumble = roll.outcome === 'fumble';
+    roll.success = isSuccessOutcome(roll.outcome);
+    return roll;
+  }
+  function extractSkillHint(txt) {
+    var m = String(txt || '').match(/【\s*([^】]{1,20}?)\s*】/);
+    return m ? m[1] : '';
+  }
+
+  function extractDice(messages) {
+    var rolls = [];
+    var plainDice = [];
+    var pending = null;
+    var sanWatch = []; // {roll, untilIndex}
+
+    for (var i = 0; i < messages.length; i++) {
+      var m = messages[i];
+      var nb = normDice(m.body || '');
+      var res = findResults(nb);
+      var masked = blankRanges(nb, res.ranges);
+      var cmd = findCommand(masked);
+      var skill = extractSkill(nb, cmd);
+      var plains = findPlainDice(masked, i, m.name || '');
+
+      if (res.list.length) {
+        var created = [];
+        if (cmd) {
+          res.list.forEach(function (r) { created.push(buildRoll({ speaker: m.name, name: m.name, msgIndex: i }, i, cmd, r, skill)); });
+          pending = null;
+        } else if (pending && (i - pending.msgIndex) <= 2) {
+          res.list.forEach(function (r) {
+            created.push(buildRoll({ speaker: pending.speaker, name: pending.speaker, msgIndex: pending.msgIndex }, i, pending.cmd, r, pending.skill));
+          });
+          pending = null;
+        } else {
+          res.list.forEach(function (r) {
+            created.push(buildRoll({ speaker: m.name, name: m.name, msgIndex: i }, i, { type: 'd100', targets: r.targets, cmdRaw: '' }, r, skill || extractSkillHint(nb)));
+          });
+        }
+        created.forEach(function (roll) {
+          roll.id = uid('roll');
+          rolls.push(roll);
+          if (roll.kind === 'san') sanWatch.push({ roll: roll, done: false });
+        });
+      } else if (cmd) {
+        // コマンドのみ → 次のメッセージの結果と結合する
+        if (pending) pending = null;
+        pending = { msgIndex: i, speaker: m.name, cmd: cmd, skill: skill };
+      } else if (pending && !plains.length) {
+        // 無関係な発言が挟まったら保留を破棄
+        if (res.list.length === 0) pending = null;
+      }
+
+      // SAN チェック後の減少ダイス（同じメッセージ内でも可）を監視
+      plains.forEach(function (p) {
+        for (var k = sanWatch.length - 1; k >= 0; k--) {
+          var w = sanWatch[k];
+          if (i - w.roll.msgIndex > 2) { sanWatch.splice(k, 1); continue; }
+          if (w.done) continue;
+          if (p.sides === 4 || p.sides === 6 || p.sides === 10 || p.sides === 3) {
+            var sameSpeaker = !p.speaker || normName(p.speaker) === normName(w.roll.speaker) || /ダイス|dice|system/i.test(p.speaker);
+            if (sameSpeaker || i > w.roll.msgIndex) {
+              w.roll.sanFollowups = w.roll.sanFollowups || [];
+              w.roll.sanFollowups.push({ sides: p.sides, value: p.value, raw: p.raw, msgIndex: i });
+              w.done = true;
+            }
+          }
+        }
+        plainDice.push(p);
+      });
+    }
+    // SAN チェックの変動候補を計算
+    rolls.forEach(function (roll) {
+      if (roll.kind === 'san' && roll.sanFollowups && roll.sanFollowups.length) {
+        var f = roll.sanFollowups[0];
+        var delta = -Math.abs(f.value);
+        roll.sanSuggestion = {
+          delta: delta,
+          dice: '1D' + f.sides + '=' + f.value,
+          basis: isSuccessOutcome(roll.outcome) ? '成功時' : '失敗時'
+        };
+      }
+    });
+    return { rolls: rolls, plainDice: plainDice };
+  }
+
+  /* =====================================================================
+     3) ステータス記録（HP / SAN）の抽出
+     ===================================================================== */
+  function parseStatusHints(messages) {
+    var hints = [];
+    for (var i = 0; i < messages.length; i++) {
+      var m = messages[i];
+      var lines = String(m.body || '').split('\n');
+      for (var li = 0; li < lines.length; li++) {
+        var line = lines[li].trim();
+        if (!line) continue;
+        if (!/(SAN|正気度|HP)/i.test(line)) continue;
+        var name = null, rest = line;
+        var mm = line.match(/^(.{1,20}?)\s*[:：]\s*(.+)$/);
+        if (mm && /(SAN|正気度|HP)/i.test(mm[2])) { name = mm[1].trim(); rest = mm[2]; }
+        else if (m.tag === 'main' && m.name) { name = m.name; }
+        else if (m.tag === 'info' || m.tag === 'other') { name = m.name || ''; }
+        if (!name) continue;
+        var hint = { name: name, msgIndex: i, san: null, sanMax: null, hp: null, hpMax: null, deltaSan: null, deltaHp: null };
+        var any = false;
+        var ms, mh, md;
+        var reSan = /(?:SAN|正気度)(?:値)?\s*[:：]?\s*(\d{1,3})(?:\s*[\/／]\s*(\d{1,3}))?/ig;
+        while ((ms = reSan.exec(rest))) {
+          // 「SAN -4」のような差分表記は下で扱うので除外
+          if (/^[-+＋−]\s*\d/.test(rest.slice(ms.index + 3))) continue;
+          hint.san = Number(ms[1]);
+          if (ms[2] != null) { hint.sanMax = Number(ms[2]); }
+          any = true;
+        }
+        var reHp = /\bHP\s*[:：]?\s*(\d{1,3})(?:\s*[\/／]\s*(\d{1,3}))?/ig;
+        while ((mh = reHp.exec(rest))) {
+          hint.hp = Number(mh[1]);
+          if (mh[2] != null) { hint.hpMax = Number(mh[2]); }
+          any = true;
+        }
+        var reDeltaSan = /(?:SAN|正気度)\s*([-+＋−])\s*(\d{1,3})/ig;
+        while ((md = reDeltaSan.exec(rest))) {
+          var sign = (md[1] === '+' || md[1] === '＋') ? 1 : -1;
+          hint.deltaSan = (hint.deltaSan || 0) + sign * Number(md[2]);
+          any = true;
+        }
+        var reDeltaHp = /\bHP\s*([-+＋−])\s*(\d{1,3})/ig;
+        while ((md = reDeltaHp.exec(rest))) {
+          var sign2 = (md[1] === '+' || md[1] === '＋') ? 1 : -1;
+          hint.deltaHp = (hint.deltaHp || 0) + sign2 * Number(md[2]);
+          any = true;
+        }
+        if (any && hint.san == null && hint.hp == null && hint.deltaSan == null && hint.deltaHp == null) continue;
+        if (any) hints.push(hint);
+      }
+    }
+    return hints;
+  }
+
+  /* =====================================================================
+     4) メインのログ解析 API
+     ===================================================================== */
+  function parseLog(raw) {
+    var text = String(raw == null ? '' : raw);
+    var result = {
+      ok: false, error: '', format: 'text',
+      messages: [], rolls: [], plainDice: [], statusHints: [],
+      speakers: [], stats: null
+    };
+    if (!text.trim()) { result.error = 'ログが空です'; return result; }
+    var looksHtml = /<(p|div|span|br|body|html)\b/i.test(text);
+    var messages = [];
+    try {
+      if (looksHtml) {
+        messages = extractFromHtml(text);
+        result.format = 'html';
+      }
+      if (!messages.length && !looksHtml) {
+        messages = extractFromPlain(text);
+      }
+    } catch (e) {
+      result.error = '解析エラー: ' + (e && e.message ? e.message : e);
+      return result;
+    }
+    if (!messages.length) { result.error = 'メッセージを検出できませんでした'; return result; }
+    // 空メッセージ除去・整形
+    messages = messages.filter(function (m) { return m && String(m.body || '').trim() !== ''; }).map(function (m, idx) {
+      return {
+        tag: m.tag || 'main', name: cleanName(m.name || ''),
+        body: String(m.body || '').replace(/\r\n?/g, '\n').trim(),
+        color: m.color || '', idx: idx
+      };
+    });
+    result.messages = messages;
+    var d = extractDice(messages);
+    result.rolls = d.rolls;
+    result.plainDice = d.plainDice;
+    result.statusHints = parseStatusHints(messages);
+    var seen = {}, speakers = [];
+    messages.forEach(function (m) {
+      if (m.tag === 'main' && m.name) {
+        var k = normName(m.name);
+        if (!seen[k]) { seen[k] = 1; speakers.push(m.name); }
+      }
+    });
+    result.speakers = speakers;
+    result.stats = computeStats(d.rolls);
+    result.ok = true;
+    return result;
+  }
+
+  /* =====================================================================
+     5) 統計・成長チェック
+     ===================================================================== */
+  function emptyStats() {
+    return { total: 0, judgments: 0, success: 0, successRate: 0, crit: 0, special: 0, hard: 0, extreme: 0, regular: 0, fail: 0, fumble: 0, partial: 0, diceTotal: 0, bySkill: [] };
+  }
+  function computeStats(rolls) {
+    var st = emptyStats();
+    var skillMap = {};
+    var list = Array.isArray(rolls) ? rolls : [];
+    list.forEach(function (r) {
+      if (!r) return;
+      st.total++;
+      if (r.kind === 'roll') return;
+      if (!r.outcome) return;
+      st.judgments++;
+      if (r.outcome === 'crit') st.crit++;
+      else if (r.outcome === 'special') st.special++;
+      else if (r.outcome === 'extreme') { st.extreme++; st.special++; }
+      else if (r.outcome === 'hard') st.hard++;
+      else if (r.outcome === 'partial') st.partial++;
+      else if (r.outcome === 'success') st.regular++;
+      else if (r.outcome === 'fumble') st.fumble++;
+      else if (r.outcome === 'fail') st.fail++;
+      if (isSuccessOutcome(r.outcome)) st.success++;
+      if (r.kind === 'skill' || r.kind === 'san' || r.kind === 'res' || r.kind === 'cbr') {
+        var key = r.skill || '判定';
+        if (!skillMap[key]) skillMap[key] = { skill: key, total: 0, success: 0, crit: 0, special: 0, hard: 0, fumble: 0 };
+        var s = skillMap[key];
+        s.total++;
+        if (isSuccessOutcome(r.outcome)) s.success++;
+        if (r.outcome === 'crit') s.crit++;
+        if (r.outcome === 'special' || r.outcome === 'extreme') s.special++;
+        if (r.outcome === 'hard') s.hard++;
+        if (r.outcome === 'fumble') s.fumble++;
+      }
+    });
+    st.successRate = st.judgments ? Math.round((st.success / st.judgments) * 1000) / 10 : 0;
+    st.bySkill = Object.keys(skillMap).map(function (k) {
+      var s = skillMap[k];
+      s.successRate = s.total ? Math.round((s.success / s.total) * 1000) / 10 : 0;
+      return s;
+    }).sort(function (a, b) {
+      if (b.success !== a.success) return b.success - a.success;
+      if (b.total !== a.total) return b.total - a.total;
+      return a.skill.localeCompare(b.skill, 'ja');
+    });
+    // diceTotal: 判定 + 単独ダイス（plainDice は別情報）
+    st.diceTotal = st.judgments;
+    return st;
+  }
+
+  function collectCharacterRolls(campaign, char) {
+    var out = [];
+    if (!campaign || !char) return out;
+    campaign.sessions.forEach(function (ses) {
+      (ses.rolls || []).forEach(function (r) {
+        if (matchesCharacter(char, r.speaker)) out.push(r);
+      });
+    });
+    return out;
+  }
+  function matchesCharacter(char, speaker) {
+    if (!char || !speaker) return false;
+    var key = normName(speaker);
+    if (!key) return false;
+    if (key === normName(char.name)) return true;
+    return (char.aliases || []).some(function (a) { return normName(a) === key; });
+  }
+  function collectCampaignRolls(campaign) {
+    var out = [];
+    (campaign.sessions || []).forEach(function (s) { (s.rolls || []).forEach(function (r) { out.push(r); }); });
+    return out;
+  }
+
+  // キャンペーン全体 or 指定セッションの成長チェック候補を返す
+  function growthCandidates(campaign, char, sessionId) {
+    var map = {};
+    var sessions = (campaign.sessions || []).filter(function (s) { return !sessionId || sessionId === 'all' || s.id === sessionId; });
+    sessions.forEach(function (ses) {
+      (ses.rolls || []).forEach(function (r) {
+        if (!matchesCharacter(char, r.speaker)) return;
+        if (r.kind !== 'skill') return;
+        if (!r.skill || isIgnoredGrowthSkill(r.skill)) return;
+        if (!isSuccessOutcome(r.outcome)) return;
+        var key = normSkill(r.skill);
+        if (!map[key]) map[key] = { key: key, skill: r.skill, sessions: [], sessionIds: [], count: 0, crit: 0, special: 0, hard: 0, best: 'success' };
+        var e = map[key];
+        e.count++;
+        if (e.sessionIds.indexOf(ses.id) === -1) { e.sessionIds.push(ses.id); e.sessions.push(ses.no || ''); }
+        if (r.outcome === 'crit') e.crit++;
+        if (r.outcome === 'special' || r.outcome === 'extreme') e.special++;
+        if (r.outcome === 'hard') e.hard++;
+        var order = { crit: 4, special: 3, extreme: 3, hard: 2, success: 1, partial: 1 };
+        if ((order[r.outcome] || 0) > (order[e.best] || 0)) e.best = r.outcome;
+      });
+    });
+    return Object.keys(map).map(function (k) { return map[k]; }).sort(function (a, b) {
+      if (b.count !== a.count) return b.count - a.count;
+      return a.skill.localeCompare(b.skill, 'ja');
+    });
+  }
+
+  function applyStatusHints(campaign, session, hints) {
+    // hints をキャラクターに紐づけて session.hpSan に反映し、最大値も更新
+    (hints || []).forEach(function (h) {
+      var ch = (campaign.characters || []).find(function (c) { return matchesCharacter(c, h.name); });
+      if (!ch) return;
+      if (!session.hpSan) session.hpSan = {};
+      var cur = session.hpSan[ch.id] || { hp: null, san: null };
+      if (h.san != null) cur.san = h.san;
+      if (h.hp != null) cur.hp = h.hp;
+      if (h.sanMax != null) ch.sanMax = h.sanMax;
+      if (h.hpMax != null) ch.hpMax = h.hpMax;
+      if (h.deltaSan != null && cur.san == null) cur.san = (ch.san != null ? ch.san : 0) + h.deltaSan;
+      if (h.deltaHp != null && cur.hp == null) cur.hp = (ch.hp != null ? ch.hp : 0) + h.deltaHp;
+      session.hpSan[ch.id] = cur;
+    });
+    return session;
+  }
+
+  function sanSuggestionsForSession(session, char) {
+    var out = [];
+    (session.rolls || []).forEach(function (r) {
+      if (r.kind === 'san' && r.sanSuggestion && matchesCharacter(char, r.speaker)) out.push(r);
+    });
+    return out;
+  }
+
+  /* =====================================================================
+     6) CSV 書き出し
+     ===================================================================== */
+  function csvCell(v) {
+    var s = String(v == null ? '' : v);
+    if (/[",\n\r]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+  function toCsv(rows) {
+    return '\ufeff' + rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n') + '\r\n';
+  }
+  function growthCsv(campaign, char, sessionId) {
+    var rows = [['キャラクター', 'セッション', 'スキル', '成功回数', '最高判定', 'チェック']];
+    var filter = sessionId || 'all';
+    if (filter === 'all') {
+      var all = growthCandidates(campaign, char, 'all');
+      var checksAll = (char.growthChecks && char.growthChecks['__all']) || {};
+      all.forEach(function (c) {
+        rows.push([char.name, 'キャンペーン全体', c.skill, c.count, bestLabel(c.best), checksAll[c.key] ? '○' : '']);
+      });
+    } else {
+      var ses = (campaign.sessions || []).find(function (s) { return s.id === filter; });
+      if (ses) {
+        var cands = growthCandidates(campaign, char, ses.id);
+        var checks = (char.growthChecks && char.growthChecks[ses.id]) || {};
+        cands.forEach(function (c) {
+          rows.push([char.name, '第' + (ses.no || '') + '話 ' + (ses.title || ''), c.skill, c.count, bestLabel(c.best), checks[c.key] ? '○' : '']);
+        });
+      }
+    }
+    return toCsv(rows);
+  }
+  function bestLabel(b) {
+    return { crit: '決定的成功', special: 'スペシャル', extreme: 'イクストリーム成功', hard: 'ハード成功', success: '成功', partial: '部分的成功' }[b] || '成功';
+  }
+  function statsCsv(campaign, char) {
+    var rolls = collectCharacterRolls(campaign, char);
+    var rows = [['キャラクター', 'セッション', '発言者', '種別', 'スキル', '目標', '出目', '判定']];
+    var sesMap = {};
+    (campaign.sessions || []).forEach(function (s) { sesMap[s.id] = '第' + (s.no || '') + '話'; });
+    (campaign.sessions || []).forEach(function (ses) {
+      (ses.rolls || []).forEach(function (r) {
+        if (!matchesCharacter(char, r.speaker)) return;
+        rows.push([char.name, sesMap[ses.id] || '', r.speaker, r.kind, r.skill, r.target == null ? '' : r.target, r.value == null ? '' : r.value, r.label]);
+      });
+    });
+    return toCsv(rows);
+  }
+
+  /* =====================================================================
+     7) テーマとカード描画（Canvas）
+     ===================================================================== */
+  var THEMES = {
+    light: {
+      name: 'ライト',
+      card: { bg: '#f1f4f8', band: '#16263c', band2: '#28527f', panel: '#ffffff', panel2: '#edf1f6', ink: '#17263a', sub: '#5c6d84', line: '#d9e1ea', accent: '#2b5f9e', accent2: '#0e7c7b', good: '#1f7a54', bad: '#b3453c', bandInk: '#f4f7fb', bandSub: '#b9cbe2', crit: '#a8791f', chip: '#e5edf7', water: 'rgba(23,38,58,0.28)' }
+    },
+    dark: {
+      name: 'ダーク',
+      card: { bg: '#0c1420', band: '#08101b', band2: '#152a45', panel: '#152030', panel2: '#1c2b3f', ink: '#e9eff8', sub: '#9db0c8', line: '#2a3a52', accent: '#78aef5', accent2: '#4fc7bd', good: '#6fd09c', bad: '#f08c82', bandInk: '#f2f6fb', bandSub: '#8fa6c2', crit: '#e0c06a', chip: '#1e3049', water: 'rgba(233,239,248,0.30)' }
+    },
+    parchment: {
+      name: '羊皮紙',
+      card: { bg: '#efe8d8', band: '#4a3626', band2: '#6b4f38', panel: '#fbf8f0', panel2: '#f0e9d9', ink: '#352b20', sub: '#7a6a55', line: '#dcd0bb', accent: '#8a5630', accent2: '#3f6f5c', good: '#3f7350', bad: '#a8442f', bandInk: '#fbf6ea', bandSub: '#d8c5ab', crit: '#9a6b1f', chip: '#f0e5d0', water: 'rgba(53,43,32,0.30)' }
+    },
+    classic: {
+      name: 'クラシック',
+      card: { bg: '#e6ece5', band: '#122b24', band2: '#1f463a', panel: '#faf7ee', panel2: '#edf1e8', ink: '#1a2a25', sub: '#5b6f67', line: '#cbd6cc', accent: '#2f6b57', accent2: '#96783c', good: '#2f6b57', bad: '#a8442f', bandInk: '#f4f1e4', bandSub: '#b9cbbf', crit: '#8a6a24', chip: '#e2ebe2', water: 'rgba(26,42,37,0.30)' }
+    }
+  };
+  var THEME_KEYS = ['light', 'dark', 'parchment', 'classic'];
+  var FONT_SANS = '"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic","Meiryo","IPAGothic",sans-serif';
+
+  function rrect(ctx, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+  function setFont(ctx, weight, size) {
+    ctx.font = weight + ' ' + size + 'px ' + FONT_SANS;
+  }
+  function wrapLines(ctx, text, maxWidth, maxLines) {
+    var s = String(text == null ? '' : text).replace(/\s+/g, ' ').trim();
+    var lines = [];
+    var line = '';
+    var chars = Array.from(s);
+    for (var i = 0; i < chars.length; i++) {
+      var ch = chars[i];
+      if (ch === '\n') { lines.push(line); line = ''; continue; }
+      var test = line + ch;
+      if (ctx.measureText(test).width > maxWidth && line) {
+        if (/[、。，．」』）】〉》・ー…！？]/.test(ch)) {
+          lines.push(test); line = '';
+        } else {
+          lines.push(line); line = ch;
+        }
+      } else {
+        line = test;
+      }
+    }
+    if (line) lines.push(line);
+    if (lines.length > maxLines) {
+      lines = lines.slice(0, maxLines);
+      lines[maxLines - 1] = lines[maxLines - 1].replace(/[、。，．…]+$/, '') + '…';
+    }
+    return lines.length ? lines : [''];
+  }
+  function fitFont(ctx, weight, text, maxWidth, startSize, minSize) {
+    var size = startSize;
+    var min = minSize || 14;
+    while (size > min) {
+      setFont(ctx, weight, size);
+      if (ctx.measureText(String(text)).width <= maxWidth) break;
+      size -= 2;
+    }
+    setFont(ctx, weight, size);
+    return size;
+  }
+  function drawChip(ctx, text, x, y, opts) {
+    var padX = opts.padX || 18, h = opts.h || 38, size = opts.size || 20;
+    setFont(ctx, opts.weight || '600', size);
+    var w = ctx.measureText(text).width + padX * 2;
+    rrect(ctx, x, y, w, h, h / 2);
+    ctx.fillStyle = opts.bg || 'rgba(255,255,255,0.12)';
+    ctx.fill();
+    if (opts.border) { ctx.strokeStyle = opts.border; ctx.lineWidth = 1.5; ctx.stroke(); }
+    ctx.fillStyle = opts.fg || '#fff';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, x + padX, y + h / 2 + 1);
+    ctx.textBaseline = 'alphabetic';
+    return w;
+  }
+
+  function drawSparkline(ctx, x, y, w, h, values, color, fill) {
+    var pts = values.map(function (v, i) { return { i: i, v: v }; }).filter(function (p) { return p.v != null && !isNaN(p.v); });
+    if (pts.length < 2) return;
+    var min = Math.min.apply(null, pts.map(function (p) { return p.v; }));
+    var max = Math.max.apply(null, pts.map(function (p) { return p.v; }));
+    if (max === min) { max = min + 1; }
+    var pad = (max - min) * 0.15;
+    min -= pad; max += pad;
+    var n = values.length;
+    function px(i) { return x + (n <= 1 ? 0 : (i / (n - 1)) * w); }
+    function py(v) { return y + h - ((v - min) / (max - min)) * h; }
+    ctx.beginPath();
+    ctx.moveTo(px(pts[0].i), py(pts[0].v));
+    for (var k = 1; k < pts.length; k++) ctx.lineTo(px(pts[k].i), py(pts[k].v));
+    ctx.strokeStyle = color; ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.stroke();
+    if (fill) {
+      ctx.lineTo(px(pts[pts.length - 1].i), y + h);
+      ctx.lineTo(px(pts[0].i), y + h);
+      ctx.closePath();
+      ctx.fillStyle = fill;
+      ctx.fill();
+    }
+    pts.forEach(function (p) {
+      ctx.beginPath();
+      ctx.arc(px(p.i), py(p.v), 5, 0, Math.PI * 2);
+      ctx.fillStyle = color; ctx.fill();
+      ctx.lineWidth = 2; ctx.strokeStyle = '#fff'; ctx.stroke();
+    });
+  }
+
+  function roundRectClip(ctx, x, y, w, h, r) {
+    rrect(ctx, x, y, w, h, r);
+    ctx.clip();
+  }
+
+  /* -------------------------- 探索者カルテカード 1080×1350 --------------- */
+  function renderProfileCard(canvas, model) {
+    var W = 1080, H = 1350;
+    canvas.width = W; canvas.height = H;
+    var ctx = canvas.getContext('2d');
+    var t = THEMES[model.theme] ? THEMES[model.theme].card : THEMES.light.card;
+    var ch = model.character || {};
+    var st = model.stats || emptyStats();
+    var isFree = model.edition !== 'full';
+
+    // 背景
+    ctx.fillStyle = t.bg; ctx.fillRect(0, 0, W, H);
+
+    // トップバンド
+    var g = ctx.createLinearGradient(0, 0, W, 230);
+    g.addColorStop(0, t.band); g.addColorStop(1, t.band2);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, 230);
+    // 装飾（同心円）
+    ctx.save();
+    ctx.globalAlpha = 0.10; ctx.strokeStyle = t.bandInk; ctx.lineWidth = 2;
+    for (var i = 0; i < 5; i++) { ctx.beginPath(); ctx.arc(960, 30, 90 + i * 42, 0, Math.PI * 2); ctx.stroke(); }
+    ctx.restore();
+
+    setFont(ctx, '600', 20);
+    ctx.fillStyle = t.bandSub;
+    ctx.fillText('CAMPAIGN MEMORY BOOK  /  探索者カルテ', 64, 58);
+
+    // 右の版バッジ
+    if (isFree) {
+      setFont(ctx, '700', 20);
+      var badgeTxt = '無料体験版';
+      var bw = ctx.measureText(badgeTxt).width + 34;
+      rrect(ctx, W - 64 - bw, 34, bw, 42, 21);
+      ctx.fillStyle = 'rgba(255,255,255,0.16)'; ctx.fill();
+      ctx.fillStyle = t.bandInk; ctx.textBaseline = 'middle';
+      ctx.fillText(badgeTxt, W - 64 - bw + 17, 56);
+      ctx.textBaseline = 'alphabetic';
+    }
+
+    // キャラクター名
+    var nameSize = fitFont(ctx, '800', ch.name || '名前未設定', 700, 68, 34);
+    ctx.fillStyle = t.bandInk;
+    ctx.fillText(ch.name || '名前未設定', 64, 138);
+    var subParts = [];
+    if (ch.occupation) subParts.push(ch.occupation);
+    if (ch.player) subParts.push('PL: ' + ch.player);
+    if (subParts.length) {
+      setFont(ctx, '500', 24);
+      ctx.fillStyle = t.bandSub;
+      ctx.fillText(subParts.join('　/　'), 66, 180);
+    }
+    // 右側: システム & セッション数
+    setFont(ctx, '600', 22);
+    ctx.fillStyle = t.bandSub; ctx.textAlign = 'right';
+    ctx.fillText((model.campaign.system || 'CoC') + '　·　全' + (model.sessionCount || 0) + '話', W - 64, 138);
+    ctx.textAlign = 'left';
+
+    // メインパネル
+    var px = 48, py = 206, pw = W - 96, ph = H - 206 - 60;
+    ctx.save();
+    ctx.shadowColor = 'rgba(10,20,35,0.18)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 10;
+    rrect(ctx, px, py, pw, ph, 30); ctx.fillStyle = t.panel; ctx.fill();
+    ctx.restore();
+    rrect(ctx, px, py, pw, ph, 30); ctx.strokeStyle = t.line; ctx.lineWidth = 1.5; ctx.stroke();
+
+    var ix = px + 48, iw = pw - 96, y = py + 58;
+
+    // キャンペーン名
+    setFont(ctx, '600', 22);
+    ctx.fillStyle = t.accent;
+    ctx.fillText('のこした冒険', ix, y + 4);
+    setFont(ctx, '700', 34);
+    ctx.fillStyle = t.ink;
+    var cpTitle = model.campaign.title || '名称未設定のキャンペーン';
+    var cpLines = wrapLines(ctx, cpTitle, iw - 240, 1);
+    ctx.fillText(cpLines[0], ix, y + 48);
+    // 期間
+    setFont(ctx, '500', 20); ctx.fillStyle = t.sub; ctx.textAlign = 'right';
+    ctx.fillText(model.period || '', ix + iw, y + 48);
+    ctx.textAlign = 'left';
+    y += 86;
+
+    // KPI タイル 4枚
+    var tiles = [
+      { label: '判定数', value: st.judgments + '回', sub: '成功 ' + st.success + '回' },
+      { label: '成功率', value: st.successRate + '%', sub: st.success + ' / ' + st.judgments },
+      { label: '決定的成功', value: st.crit + '回', sub: st.crit ? 'お見事！' : '次こそ' },
+      { label: '致命的失敗', value: st.fumble + '回', sub: 'ハード ' + st.hard + '・特殊 ' + st.special }
+    ];
+    var gap = 16, tw = (iw - gap * 3) / 4, th = 112;
+    tiles.forEach(function (tl, i) {
+      var tx = ix + i * (tw + gap);
+      rrect(ctx, tx, y, tw, th, 18); ctx.fillStyle = t.panel2; ctx.fill();
+      setFont(ctx, '600', 19); ctx.fillStyle = t.sub;
+      ctx.fillText(tl.label, tx + 18, y + 32);
+      setFont(ctx, '800', 38); ctx.fillStyle = i === 2 ? t.crit : (i === 3 ? t.bad : t.ink);
+      ctx.fillText(tl.value, tx + 18, y + 76);
+      setFont(ctx, '500', 16); ctx.fillStyle = t.sub;
+      ctx.fillText(tl.sub, tx + 18, y + 99);
+    });
+    y += th + 54;
+
+    // セクション: よく使った技能（最大5）
+    setFont(ctx, '700', 24); ctx.fillStyle = t.ink;
+    ctx.fillText('よく使った技能', ix, y);
+    setFont(ctx, '500', 18); ctx.fillStyle = t.sub; ctx.textAlign = 'right';
+    ctx.fillText('成功数 / 判定数', ix + iw, y);
+    ctx.textAlign = 'left';
+    y += 20;
+    var skills = (st.bySkill || []).filter(function (s) { return s.skill !== 'SANチェック' && s.skill !== '抵抗表'; }).slice(0, 5);
+    if (!skills.length) {
+      setFont(ctx, '500', 20); ctx.fillStyle = t.sub;
+      ctx.fillText('まだ技能判定の記録がありません。', ix, y + 42);
+      y += 62;
+    } else {
+      var rowH = 46;
+      skills.forEach(function (s) {
+        setFont(ctx, '600', 22); ctx.fillStyle = t.ink;
+        ctx.fillText(s.skill, ix, y + 30);
+        // バー
+        var bx = ix + 240, bwid = iw - 240 - 164;
+        rrect(ctx, bx, y + 12, bwid, 16, 8); ctx.fillStyle = t.panel2; ctx.fill();
+        var rate = s.total ? s.success / s.total : 0;
+        if (rate > 0) {
+          rrect(ctx, bx, y + 12, Math.max(16, bwid * rate), 16, 8);
+          ctx.fillStyle = t.accent; ctx.fill();
+        }
+        setFont(ctx, '600', 19); ctx.fillStyle = t.sub; ctx.textAlign = 'right';
+        ctx.fillText(s.success + ' / ' + s.total + '（' + Math.round(rate * 100) + '%）', ix + iw, y + 29);
+        ctx.textAlign = 'left';
+        y += rowH;
+      });
+      y += 10;
+    }
+    y += 28;
+
+    // 成長チェック候補
+    setFont(ctx, '700', 24); ctx.fillStyle = t.ink;
+    ctx.fillText('成長チェック候補', ix, y);
+    setFont(ctx, '500', 18); ctx.fillStyle = t.sub; ctx.textAlign = 'right';
+    ctx.fillText('成功した技能 ' + (model.growthTotal == null ? (st.bySkill || []).length : model.growthTotal) + '種', ix + iw, y);
+    ctx.textAlign = 'left';
+    y += 20;
+    var cands = model.growth || [];
+    if (!cands.length) {
+      setFont(ctx, '500', 20); ctx.fillStyle = t.sub;
+      ctx.fillText('ログを取り込むと、成功した技能がここに並びます。', ix, y + 40);
+      y += 58;
+    } else {
+      var cx = ix, cy = y;
+      cands.slice(0, 8).forEach(function (c, idx) {
+        var label = '✓ ' + c.skill + ' ×' + c.count;
+        setFont(ctx, '600', 21);
+        var cw = ctx.measureText(label).width + 36;
+        if (cx + cw > ix + iw) { cx = ix; cy += 50; }
+        drawChip(ctx, label, cx, cy, { h: 42, size: 21, padX: 18, bg: t.chip, fg: t.accent, border: t.line });
+        cx += cw + 10;
+      });
+      y = cy + 78;
+    }
+    if (cands.length > 8) {
+      setFont(ctx, '500', 18); ctx.fillStyle = t.sub;
+      ctx.fillText('ほか ' + (cands.length - 8) + ' 技能', ix, y - 8);
+      y += 14;
+    }
+
+    // HP / SAN 推移（小型スパークライン）
+    var series = model.series || [];
+    var hpVals = series.map(function (s) { return s.hp; });
+    var sanVals = series.map(function (s) { return s.san; });
+    var hasHp = hpVals.some(function (v) { return v != null; });
+    var hasSan = sanVals.some(function (v) { return v != null; });
+    if (hasHp || hasSan) {
+      var boxH = 104;
+      if (y + boxH > py + ph - 100) { y = py + ph - 100 - boxH - 12; }
+      rrect(ctx, ix, y, iw, boxH, 18); ctx.fillStyle = t.panel2; ctx.fill();
+      var colW = iw / 2;
+      if (hasSan) {
+        setFont(ctx, '600', 19); ctx.fillStyle = t.sub;
+        ctx.fillText('SAN 推移', ix + 20, y + 30);
+        var lastSan = sanVals.filter(function (v) { return v != null; }).slice(-1)[0];
+        setFont(ctx, '700', 20); ctx.fillStyle = t.accent2; ctx.textAlign = 'right';
+        ctx.fillText('現在 ' + lastSan + (ch.sanMax ? ' / ' + ch.sanMax : ''), ix + colW - 20, y + 30);
+        ctx.textAlign = 'left';
+        drawSparkline(ctx, ix + 20, y + 42, colW - 40, 46, sanVals, t.accent2, null);
+      }
+      if (hasHp) {
+        var ox = ix + colW;
+        setFont(ctx, '600', 19); ctx.fillStyle = t.sub;
+        ctx.fillText('HP 推移', ox + 20, y + 30);
+        var lastHp = hpVals.filter(function (v) { return v != null; }).slice(-1)[0];
+        setFont(ctx, '700', 20); ctx.fillStyle = t.bad; ctx.textAlign = 'right';
+        ctx.fillText('現在 ' + lastHp + (ch.hpMax ? ' / ' + ch.hpMax : ''), ox + colW - 20, y + 30);
+        ctx.textAlign = 'left';
+        drawSparkline(ctx, ox + 20, y + 42, colW - 40, 46, hpVals, t.bad, null);
+      }
+      y += boxH + 46;
+    }
+
+    // 思い出のひとこと（ピン留め）
+    var pins = (model.pins || []).slice(0, 2);
+    if (pins.length) {
+      setFont(ctx, '700', 24); ctx.fillStyle = t.ink;
+      ctx.fillText('忘れられないひとこと', ix, y + 6);
+      setFont(ctx, '600', 20); ctx.fillStyle = t.sub; ctx.textAlign = 'right';
+      ctx.fillText('全' + (model.pinCount || pins.length) + '件のピン留め', ix + iw, y + 6);
+      ctx.textAlign = 'left';
+      y += 20;
+      pins.forEach(function (p) {
+        var qh = 86;
+        if (y + qh > py + ph - 66) return;
+        rrect(ctx, ix, y, iw, qh, 16); ctx.fillStyle = t.panel2; ctx.fill();
+        ctx.fillStyle = t.accent; ctx.fillRect(ix, y + 14, 5, qh - 28);
+        setFont(ctx, '800', 30); ctx.fillStyle = t.accent;
+        ctx.fillText('“', ix + 18, y + 40);
+        setFont(ctx, '600', 22); ctx.fillStyle = t.ink;
+        var qLines = wrapLines(ctx, p.text, iw - 80, 2);
+        qLines.forEach(function (ln, li) { ctx.fillText(ln, ix + 52, y + 36 + li * 30); });
+        setFont(ctx, '500', 16); ctx.fillStyle = t.sub; ctx.textAlign = 'right';
+        ctx.fillText('— ' + p.speaker + (p.sessionNo ? '（第' + p.sessionNo + '話）' : ''), ix + iw - 18, y + qh - 12);
+        ctx.textAlign = 'left';
+        y += qh + 10;
+      });
+    }
+
+    // フッター
+    setFont(ctx, '500', 19); ctx.fillStyle = t.sub;
+    ctx.fillText('キャンペーン思い出帳　—　ココフォリアログから生まれた探索者の記録', px + 6, H - 24);
+    setFont(ctx, '600', 19); ctx.fillStyle = t.sub; ctx.textAlign = 'right';
+    ctx.fillText(model.generatedOn || '', W - px - 6 - (isFree ? 96 : 0), H - 24);
+    ctx.textAlign = 'left';
+
+    // 無料版: 小さな「体験版」表示（右下）
+    if (isFree) {
+      setFont(ctx, '700', 20);
+      var wt = '体験版';
+      var ww = ctx.measureText(wt).width + 26;
+      rrect(ctx, W - 40 - ww, H - 60, ww, 34, 10);
+      ctx.fillStyle = t.water; ctx.fill();
+      ctx.fillStyle = t.panel; ctx.textBaseline = 'middle';
+      ctx.fillText(wt, W - 40 - ww + 13, H - 42);
+      ctx.textBaseline = 'alphabetic';
+    }
+  }
+
+  /* -------------------------- キャンペーン年表カード 1080×1350 --------- */
+  function renderTimelineCard(canvas, model) {
+    var W = 1080, H = 1350;
+    canvas.width = W; canvas.height = H;
+    var ctx = canvas.getContext('2d');
+    var t = THEMES[model.theme] ? THEMES[model.theme].card : THEMES.light.card;
+    var isFree = model.edition !== 'full';
+
+    ctx.fillStyle = t.bg; ctx.fillRect(0, 0, W, H);
+
+    var g = ctx.createLinearGradient(0, 0, W, 220);
+    g.addColorStop(0, t.band); g.addColorStop(1, t.band2);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, 220);
+    ctx.save();
+    ctx.globalAlpha = 0.10; ctx.strokeStyle = t.bandInk; ctx.lineWidth = 2;
+    for (var i = 0; i < 5; i++) { ctx.beginPath(); ctx.arc(980, 20, 70 + i * 40, 0, Math.PI * 2); ctx.stroke(); }
+    ctx.restore();
+
+    setFont(ctx, '600', 20); ctx.fillStyle = t.bandSub;
+    ctx.fillText('CAMPAIGN CHRONICLE  /  キャンペーン年表', 64, 56);
+
+    setFont(ctx, '800', 50);
+    ctx.fillStyle = t.bandInk;
+    var titleLines = wrapLines(ctx, model.campaign.title || '名称未設定のキャンペーン', W - 128, 1);
+    ctx.fillText(titleLines[0], 64, 122);
+
+    setFont(ctx, '500', 23); ctx.fillStyle = t.bandSub;
+    var meta = [];
+    if (model.campaign.system) meta.push(model.campaign.system);
+    if (model.campaign.keeper) meta.push('KP: ' + model.campaign.keeper);
+    if (model.period) meta.push(model.period);
+    meta.push('全' + (model.sessions || []).length + '話');
+    ctx.fillText(meta.join('　·　'), 64, 176);
+
+    if (isFree) {
+      setFont(ctx, '700', 20);
+      var bw = ctx.measureText('無料体験版').width + 34;
+      rrect(ctx, W - 64 - bw, 32, bw, 42, 21);
+      ctx.fillStyle = 'rgba(255,255,255,0.16)'; ctx.fill();
+      ctx.fillStyle = t.bandInk; ctx.textBaseline = 'middle';
+      ctx.fillText('無料体験版', W - 64 - bw + 17, 54);
+      ctx.textBaseline = 'alphabetic';
+    }
+
+    // パネル
+    var px = 48, py = 200, pw = W - 96, ph = H - 200 - 56;
+    ctx.save();
+    ctx.shadowColor = 'rgba(10,20,35,0.18)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 10;
+    rrect(ctx, px, py, pw, ph, 30); ctx.fillStyle = t.panel; ctx.fill();
+    ctx.restore();
+    rrect(ctx, px, py, pw, ph, 30); ctx.strokeStyle = t.line; ctx.lineWidth = 1.5; ctx.stroke();
+
+    var sessions = (model.sessions || []).slice(0, 7);
+    var top = py + 40, bottom = py + ph - 32;
+    var areaH = bottom - top;
+    var n = Math.max(1, sessions.length);
+    var slotH = Math.min(areaH / n, 300);
+    var totalH = slotH * n;
+    var startY = top + Math.max(0, (areaH - totalH) / 2);
+
+    // 左の年表レール
+    var railX = px + 214;
+    ctx.strokeStyle = t.line; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(railX, startY + 26); ctx.lineTo(railX, startY + totalH - 30); ctx.stroke();
+
+    sessions.forEach(function (s, idx) {
+      var sy = startY + idx * slotH + 6;
+      // 日付（左カラム）
+      setFont(ctx, '700', 21); ctx.fillStyle = t.ink;
+      ctx.fillText(s.date || '日付未設定', px + 34, sy + 32);
+      setFont(ctx, '600', 17); ctx.fillStyle = t.accent;
+      ctx.fillText('SESSION ' + pad2(s.no || (idx + 1)), px + 34, sy + 58);
+
+      // ノード
+      ctx.beginPath(); ctx.arc(railX, sy + 24, 12, 0, Math.PI * 2);
+      ctx.fillStyle = t.accent; ctx.fill();
+      ctx.beginPath(); ctx.arc(railX, sy + 24, 6, 0, Math.PI * 2);
+      ctx.fillStyle = t.panel; ctx.fill();
+
+      // 右ブロック
+      var bx = railX + 36, bwid = px + pw - 44 - bx;
+      setFont(ctx, '800', 30); ctx.fillStyle = t.ink;
+      var tl = wrapLines(ctx, s.title || ('第' + (s.no || idx + 1) + '話'), bwid, 1)[0];
+      ctx.fillText(tl, bx, sy + 32);
+      setFont(ctx, '500', 19); ctx.fillStyle = t.sub;
+      ctx.fillText('『' + (s.scenario || model.campaign.title || '') + '』', bx, sy + 60);
+
+      // 判定チップ
+      var cx = bx, cy = sy + 76;
+      var chips = [
+        { txt: '判定 ' + s.stats.judgments, bg: t.panel2, fg: t.ink },
+        { txt: '成功 ' + s.stats.success, bg: t.chip, fg: t.accent }
+      ];
+      if (s.stats.hard + s.stats.special > 0) chips.push({ txt: 'ハード＋特殊 ' + (s.stats.hard + s.stats.special), bg: t.panel2, fg: t.ink });
+      if (s.stats.crit > 0) chips.push({ txt: 'クリティカル ' + s.stats.crit, bg: t.chip, fg: t.crit });
+      if (s.stats.fumble > 0) chips.push({ txt: 'ファンブル ' + s.stats.fumble, bg: t.panel2, fg: t.bad });
+      chips.forEach(function (c) {
+        setFont(ctx, '600', 18);
+        var cw = ctx.measureText(c.txt).width + 28;
+        drawChip(ctx, c.txt, cx, cy, { h: 34, size: 18, padX: 14, bg: c.bg, fg: c.fg });
+        cx += cw + 8;
+      });
+
+      // ひとこと（ピン）
+      if (s.pin && slotH >= 190) {
+        setFont(ctx, '600', 21); ctx.fillStyle = t.ink;
+        var ql = wrapLines(ctx, '“' + s.pin.text + '”', bwid - 10, 2);
+        ql.forEach(function (ln, li) { ctx.fillText(ln, bx, sy + 142 + li * 28); });
+        setFont(ctx, '500', 17); ctx.fillStyle = t.sub; ctx.textAlign = 'right';
+        ctx.fillText('— ' + s.pin.speaker, bx + bwid, sy + 142 + ql.length * 28);
+        ctx.textAlign = 'left';
+      }
+    });
+    if ((model.sessions || []).length > 7) {
+      setFont(ctx, '600', 20); ctx.fillStyle = t.sub;
+      ctx.fillText('…ほか ' + (model.sessions.length - 7) + ' 話', railX + 36, bottom - 6);
+    }
+
+    // フッター
+    setFont(ctx, '500', 19); ctx.fillStyle = t.sub;
+    ctx.fillText('キャンペーン思い出帳　—　キャンペーンの歩みを一枚に', px + 6, H - 22);
+    setFont(ctx, '600', 19); ctx.fillStyle = t.sub; ctx.textAlign = 'right';
+    ctx.fillText(model.generatedOn || '', W - px - 6 - (isFree ? 96 : 0), H - 22);
+    ctx.textAlign = 'left';
+
+    if (isFree) {
+      setFont(ctx, '700', 20);
+      var wt = '体験版';
+      var ww = ctx.measureText(wt).width + 26;
+      rrect(ctx, W - 40 - ww, H - 58, ww, 34, 10);
+      ctx.fillStyle = t.water; ctx.fill();
+      ctx.fillStyle = t.panel; ctx.textBaseline = 'middle';
+      ctx.fillText(wt, W - 40 - ww + 13, H - 40);
+      ctx.textBaseline = 'alphabetic';
+    }
+  }
+
+  /* =====================================================================
+     Export
+     ===================================================================== */
+  global.Omoide = {
+    EDITION: EDITION,
+    THEMES: THEMES,
+    THEME_KEYS: THEME_KEYS,
+    uid: uid, esc: esc, nfkc: nfkc, normName: normName, normSkill: normSkill,
+    todayStr: todayStr,
+    parseLog: parseLog,
+    parseStatusHints: parseStatusHints,
+    computeStats: computeStats,
+    emptyStats: emptyStats,
+    matchesCharacter: matchesCharacter,
+    collectCharacterRolls: collectCharacterRolls,
+    collectCampaignRolls: collectCampaignRolls,
+    growthCandidates: growthCandidates,
+    applyStatusHints: applyStatusHints,
+    sanSuggestionsForSession: sanSuggestionsForSession,
+    isSanSkill: isSanSkill,
+    isIgnoredGrowthSkill: isIgnoredGrowthSkill,
+    isSuccessOutcome: isSuccessOutcome,
+    bestLabel: bestLabel,
+    growthCsv: growthCsv,
+    statsCsv: statsCsv,
+    renderProfileCard: renderProfileCard,
+    renderTimelineCard: renderTimelineCard
+  };
+})(window);
+
+</script>
+<script>
+window.OMOIDE_SAMPLE = {"title": "霧の灯台 ― 潮騒の島の記憶", "system": "CoC 7版", "keeper": "霧島", "memo": "全3話のオリジナル体験キャンペーン。霧に閉ざされた離島・潮見島を舞台に、灯台守の失踪を追う。", "characters": [{"name": "篠宮 凪", "occupation": "新聞記者", "player": "ゆう", "aliases": ["ナギ"]}, {"name": "白石 澪", "occupation": "看護師", "player": "みお", "aliases": []}], "sessions": [{"title": "「呼ばれない島」", "date": "2026-11-08", "scenario": "霧の灯台 ― 潮騒の島の記憶", "log": "<!DOCTYPE html>\n<html lang=\"ja\">\n<head>\n<meta charset=\"UTF-8\" />\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n<title>霧の灯台 ― 第1話「呼ばれない島」 (2026-11-08)<\/title>\n<style>\n  html { font-size: 14px; }\n  body { background-color: #1f2530; margin: 0; padding: 16px; }\n  p { color: #eef1f5; margin: 6px 0; line-height: 1.65; overflow-wrap: break-word; }\n  span { white-space: pre-wrap; }\n<\/style>\n<\/head>\n<body>\n<p style=\"color:#9fd3c7;\"><span>[info]<\/span><span>KP<\/span><span>導入。霧に閉ざされた離島・潮見島。灯台守の佐伯が、三週間前から戻らないという。<br>二人は取材と看護ボランティアの名目で、朝いちばんの連絡船に乗り込んだ。<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>篠宮 凪<\/span><span>「灯台守が消えた島、か。取材としては美味しいが……船、本当に来るんだろうな。」<\/span><\/p>\n<p style=\"color:#f0a6c8;\"><span>[main]<\/span><span>白石 澪<\/span><span>「船着き場の人の話だと、霧の日は船が出ないって。今日は運がいいみたい。」<\/span><\/p>\n<p style=\"color:#c3cfa8;\"><span>[other]<\/span><span>カフェの店主<\/span><span>「あんたたち、潮見島に行くのかい？　あの島には近づかないほうがいいよ。<br>灯台の光が、夜になると勝手に回るんだ。」<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>篠宮 凪<\/span><span>CC&lt;=65 【目星】<br>(1D100&lt;=65) ＞ 23 ＞ レギュラー成功<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>篠宮 凪<\/span><span>「店主の話、瞳が泳いでいなかった。噂じゃなくて、本当に何かを見てるな。」<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>篠宮 凪<\/span><span>CC&lt;=60 【心理学】<\/span><\/p>\n<p style=\"color:#b9c2cf;\"><span>[other]<\/span><span>ダイス<\/span><span>(1D100&lt;=60) ＞ 71 ＞ 失敗<\/span><\/p>\n<p style=\"color:#f0a6c8;\"><span>[main]<\/span><span>白石 澪<\/span><span>「あの店主さんの震え方……ただの迷信じゃないと思う。」<\/span><\/p>\n<p style=\"color:#f0a6c8;\"><span>[main]<\/span><span>白石 澪<\/span><span>CC&lt;=70 【聞き耳】<br>(1D100&lt;=70) ＞ 12 ＞ ハード成功<\/span><\/p>\n<p style=\"color:#f0a6c8;\"><span>[main]<\/span><span>白石 澪<\/span><span>「今、かすかに鐘の音が聞こえた。海のほうから。」<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>篠宮 凪<\/span><span>「鐘？　あの島の灯台に、鐘なんてあったっけ。」<br>（忘れられない一言になりそうだ）<\/span><\/p>\n<p style=\"color:#9fd3c7;\"><span>[info]<\/span><span>KP<\/span><span>連絡船は潮見島の桟橋に着いた。<br>港には誰もおらず、民家の戸はすべて開け放たれている。<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>篠宮 凪<\/span><span>CC&lt;=70 【目星】<br>(1D100&lt;=70) ＞ 01 ＞ 決定的成功 (クリティカル)<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>篠宮 凪<\/span><span>「桟橋のロープが、新しい。誰かが昨日もここに船を着けたんだ。」<\/span><\/p>\n<p style=\"color:#f0a6c8;\"><span>[main]<\/span><span>白石 澪<\/span><span>CC&lt;=60 【医学】<br>(1D100&lt;=60) ＞ 33 ＞ レギュラー成功<\/span><\/p>\n<p style=\"color:#f0a6c8;\"><span>[main]<\/span><span>白石 澪<\/span><span>「民家の台所、薬の瓶が散らかってる。誰かが急いで出て行ったみたい。」<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>篠宮 凪<\/span><span>CC&lt;=65 【図書館】<br>(1D100&lt;=65) ＞ 47 ＞ レギュラー成功<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>篠宮 凪<\/span><span>「漁協の古い記録に、灯台の運用日誌が挟まってた。二十年前に一度、運用が止まってる。」<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>篠宮 凪<\/span><span>CC&lt;=50 【言いくるめ】<br>(1D100&lt;=50) ＞ 09 ＞ ハード成功<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>篠宮 凪<\/span><span>「漁協の職員から灯台の鍵を借りた。『夕方までに返せよ』だって。」<\/span><\/p>\n<p style=\"color:#f0a6c8;\"><span>[main]<\/span><span>白石 澪<\/span><span>CC&lt;=65 【応急手当】<br>(1D100&lt;=65) ＞ 82 ＞ 失敗<\/span><\/p>\n<p style=\"color:#f0a6c8;\"><span>[main]<\/span><span>白石 澪<\/span><span>「ごめん、包帯巻くの失敗した。凪、自分で押さえてて。」<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>篠宮 凪<\/span><span>CC&lt;=60 【回避】<br>(1D100&lt;=60) ＞ 97 ＞ 致命的失敗 (ファンブル)<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>篠宮 凪<\/span><span>「足場が崩れた！　くそ、足が挟まった……！」<\/span><\/p>\n<p style=\"color:#9fd3c7;\"><span>[info]<\/span><span>KP<\/span><span>夕暮れ。ようやく灯台の麓にたどり着くと、鍵は開いていた。<\/span><\/p>\n<p style=\"color:#f0a6c8;\"><span>[main]<\/span><span>白石 澪<\/span><span>1D100&lt;=70 【SANチェック】<br>(1D100&lt;=70) ＞ 88 ＞ 失敗<br>(1D6) ＞ 3<\/span><\/p>\n<p style=\"color:#f0a6c8;\"><span>[main]<\/span><span>白石 澪<\/span><span>「灯台の壁……爪痕？　人の爪じゃない。どうしてこんなものが……」<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>篠宮 凪<\/span><span>1D100&lt;=65 【SANチェック】<br>(1D100&lt;=65) ＞ 82 ＞ 失敗<br>(1D6) ＞ 4<\/span><\/p>\n<p style=\"color:#9fd3c7;\"><span>[info]<\/span><span>KP<\/span><span>霧の奥から、誰もいないはずの灯台の階段を、ゆっくりと何かが降りてくる足音が聞こえる。<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>篠宮 凪<\/span><span>「壁の爪痕……人のものじゃない。戻ろう、今すぐ。」<\/span><\/p>\n<p style=\"color:#9fd3c7;\"><span>[info]<\/span><span>KP<\/span><span>【記録】<br>篠宮 凪：SAN 61/65　HP 12/12<br>白石 澪：SAN 67/70　HP 11/11<\/span><\/p>\n<\/body>\n<\/html>\n"}, {"title": "「灯台の下の記録」", "date": "2026-11-22", "scenario": "霧の灯台 ― 潮騒の島の記憶", "log": "<!DOCTYPE html>\n<html lang=\"ja\">\n<head>\n<meta charset=\"UTF-8\" />\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n<title>霧の灯台 ― 第2話「灯台の下の記録」 (2026-11-22)<\/title>\n<style>\n  html { font-size: 14px; }\n  body { background-color: #1f2530; margin: 0; padding: 16px; }\n  p { color: #eef1f5; margin: 6px 0; line-height: 1.65; overflow-wrap: break-word; }\n  span { white-space: pre-wrap; }\n<\/style>\n<\/head>\n<body>\n<p style=\"color:#9fd3c7;\"><span>[info]<\/span><span>KP<\/span><span>前回の恐怖から二週間。凪は潮見島の古文書を調べるため、島の郷土資料館を訪れていた。<br>澪は付き添いで、館長の様子が気にかかっている。<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>篠宮 凪<\/span><span>CC&lt;=70 【目星】<br>(1D100&lt;=70) ＞ 18 ＞ ハード成功<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>篠宮 凪<\/span><span>「展示ケースの奥に、古い航海日誌がしまわれてる。鍵はかかってないな。」<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>篠宮 凪<\/span><span>CC&lt;=65 【図書館】<br>(1D100&lt;=65) ＞ 39 ＞ レギュラー成功<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>篠宮 凪<\/span><span>「日誌の持ち主は、初代の灯台守。島の『夜の記録』を書き続けてる。」<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>篠宮 凪<\/span><span>CC&lt;=60 【心理学】<br>(1D100&lt;=60) ＞ 92 ＞ 失敗<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>篠宮 凪<\/span><span>「館長の顔色が悪い。何を隠してるんだ……？」<\/span><\/p>\n<p style=\"color:#f0a6c8;\"><span>[main]<\/span><span>白石 澪<\/span><span>CC&lt;=60 【医学】<br>(1D100&lt;=60) ＞ 27 ＞ レギュラー成功<\/span><\/p>\n<p style=\"color:#f0a6c8;\"><span>[main]<\/span><span>白石 澪<\/span><span>「館長さんの手の震え、薬物の離脱症状の跡だ。何かを飲まされてる。」<\/span><\/p>\n<p style=\"color:#c3cfa8;\"><span>[other]<\/span><span>郷土資料館の館長<\/span><span>「あの日誌を読んだ者は、みな島を出て行く。……君たちには関係のないことだ。」<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>篠宮 凪<\/span><span>CC&lt;=65 【目星】<br>(1D100&lt;=65) ＞ 05 ＞ イクストリーム成功<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>篠宮 凪<\/span><span>「日誌の最後のページ、日付が切り取られてる。……残ってるのは、三日前のものだ。」<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>篠宮 凪<\/span><span>CBR(65,60) 【目星・図書館】<br>(1D100&lt;=65, 1D100&lt;=60) ＞ 42, 77 ＞ 成功, 失敗<\/span><\/p>\n<p style=\"color:#f0a6c8;\"><span>[main]<\/span><span>白石 澪<\/span><span>CC&lt;=70 【聞き耳】<br>(1D100&lt;=70) ＞ 31 ＞ レギュラー成功<\/span><\/p>\n<p style=\"color:#f0a6c8;\"><span>[main]<\/span><span>白石 澪<\/span><span>「地下から潮の匂いがする。ここ、海のすぐ下じゃないの？」<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>篠宮 凪<\/span><span>CC&lt;=45 【鍵開け】<br>(1D100&lt;=45) ＞ 08 ＞ ハード成功<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>篠宮 凪<\/span><span>「地下室の鍵、古いけど開いた。……ちょっと待って、中から誰かの気配がする。」<\/span><\/p>\n<p style=\"color:#f0a6c8;\"><span>[main]<\/span><span>白石 澪<\/span><span>CC&lt;=50 【隠れる】<br>(1D100&lt;=50) ＞ 31 ＞ レギュラー成功<\/span><\/p>\n<p style=\"color:#f0a6c8;\"><span>[main]<\/span><span>白石 澪<\/span><span>「本棚の影、隠れよう。お願い、見つからないで。」<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>篠宮 凪<\/span><span>CC&lt;=50 【回避】<br>(1D100&lt;=50) ＞ 66 ＞ 失敗<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>篠宮 凪<\/span><span>「うわっ、本棚が崩れる——！」<\/span><\/p>\n<p style=\"color:#f0a6c8;\"><span>[main]<\/span><span>白石 澪<\/span><span>CC&lt;=65 【応急手当】<br>(1D100&lt;=65) ＞ 20 ＞ ハード成功<\/span><\/p>\n<p style=\"color:#f0a6c8;\"><span>[main]<\/span><span>白石 澪<\/span><span>「ちょっと、凪！　腕、切ってる。じっとして。」<\/span><\/p>\n<p style=\"color:#f0a6c8;\"><span>[main]<\/span><span>白石 澪<\/span><span>1D100&lt;=67 【SANチェック】<br>(1D100&lt;=67) ＞ 75 ＞ 失敗<br>(1D6) ＞ 4<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>篠宮 凪<\/span><span>1D100&lt;=61 【SANチェック】<br>(1D100&lt;=61) ＞ 42 ＞ 成功<br>(1D3) ＞ 1<\/span><\/p>\n<p style=\"color:#9fd3c7;\"><span>[info]<\/span><span>KP<\/span><span>地下室の壁一面に、島の住民たちの名前と日付が、びっしりと刻まれていた。<br>一番新しい日付は、三日前。<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>篠宮 凪<\/span><span>「三日前……佐伯さんは、まだこの島にいる。」<\/span><\/p>\n<p style=\"color:#f0a6c8;\"><span>[main]<\/span><span>白石 澪<\/span><span>「この記録、あたしたちの名前も……ある。」<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>篠宮 凪<\/span><span>1D100<\/span><\/p>\n<p style=\"color:#b9c2cf;\"><span>[other]<\/span><span>ダイス<\/span><span>(1D100) ＞ 44<\/span><\/p>\n<p style=\"color:#9fd3c7;\"><span>[info]<\/span><span>KP<\/span><span>【記録】<br>篠宮 凪：SAN 60/65　HP 10/12<br>白石 澪：SAN 63/70　HP 11/11<\/span><\/p>\n<\/body>\n<\/html>\n"}, {"title": "「夜明けの潮騒」", "date": "2026-12-06", "scenario": "霧の灯台 ― 潮騒の島の記憶", "log": "<!DOCTYPE html>\n<html lang=\"ja\">\n<head>\n<meta charset=\"UTF-8\" />\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n<title>霧の灯台 ― 第3話「夜明けの潮騒」 (2026-12-06)<\/title>\n<style>\n  html { font-size: 14px; }\n  body { background-color: #1f2530; margin: 0; padding: 16px; }\n  p { color: #eef1f5; margin: 6px 0; line-height: 1.65; overflow-wrap: break-word; }\n  span { white-space: pre-wrap; }\n<\/style>\n<\/head>\n<body>\n<p style=\"color:#9fd3c7;\"><span>[info]<\/span><span>KP<\/span><span>夜明け前。二人は灯台の頂上へ続く扉の前に立っている。<br>潮の匂いと、古い油の匂い。階段は螺旋に、どこまでも上へ続いていた。<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>篠宮 凪<\/span><span>CC&lt;=65 【目星】<br>(1D100&lt;=65) ＞ 41 ＞ レギュラー成功<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>篠宮 凪<\/span><span>「扉の隙間に、新しい泥の足跡が三つ……いや、四つ。誰かが上にいる。」<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>篠宮 凪<\/span><span>CC&lt;=60 【聞き耳】<br>(1D100&lt;=60) ＞ 27 ＞ レギュラー成功<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>篠宮 凪<\/span><span>「上で、誰かが歌ってる。……あの鐘の音と同じリズムだ。」<\/span><\/p>\n<p style=\"color:#f0a6c8;\"><span>[main]<\/span><span>白石 澪<\/span><span>CC&lt;=70 【心理学】<br>(1D100&lt;=70) ＞ 64 ＞ レギュラー成功<\/span><\/p>\n<p style=\"color:#f0a6c8;\"><span>[main]<\/span><span>白石 澪<\/span><span>「この歌、子守唄みたい。誰かを眠らせようとしてる。」<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>ナギ<\/span><span>「上の光、誰かが手動で回してる。……佐伯さんか？」<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>篠宮 凪<\/span><span>CC&lt;=50 【登攀】<br>(1D100&lt;=50) ＞ 23 ＞ レギュラー成功<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>篠宮 凪<\/span><span>「螺旋階段の崩れたところ、越えられた。澪、手を。」<\/span><\/p>\n<p style=\"color:#f0a6c8;\"><span>[main]<\/span><span>白石 澪<\/span><span>CC&lt;=55 【応急手当】<br>(1D100&lt;=55) ＞ 34 ＞ レギュラー成功<\/span><\/p>\n<p style=\"color:#f0a6c8;\"><span>[main]<\/span><span>白石 澪<\/span><span>「ほら、手当てしたから。今度は転ばないでよね。」<\/span><\/p>\n<p style=\"color:#f0a6c8;\"><span>[main]<\/span><span>白石 澪<\/span><span>CC&lt;=60 【医学】<br>(1D100&lt;=60) ＞ 12 ＞ ハード成功<\/span><\/p>\n<p style=\"color:#f0a6c8;\"><span>[main]<\/span><span>白石 澪<\/span><span>「これ、睡眠薬の空き瓶。部屋中に転がってる……誰かに飲ませてたんだ。」<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>篠宮 凪<\/span><span>CC&lt;=65 【図書館】<br>(1D100&lt;=65) ＞ 52 ＞ レギュラー成功<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>篠宮 凪<\/span><span>「灯台の運用日誌、最後のページに『灯を消してはならない』とだけ書いてある。」<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>篠宮 凪<\/span><span>CC&lt;=50 【言いくるめ】<br>(1D100&lt;=50) ＞ 35 ＞ レギュラー成功<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>篠宮 凪<\/span><span>「上にいるのは佐伯さんだろ。話を聞かせてくれ。俺たちは取材で来ただけだ。」<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>篠宮 凪<\/span><span>CC&lt;=60 【回避】<br>(1D100&lt;=60) ＞ 76 ＞ 失敗<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>篠宮 凪<\/span><span>「灯台のレンズが、勝手に回り始めた——！」<\/span><\/p>\n<p style=\"color:#f0a6c8;\"><span>[main]<\/span><span>白石 澪<\/span><span>CC&lt;=70 【説得】<br>(1D100&lt;=70) ＞ 66 ＞ レギュラー成功<\/span><\/p>\n<p style=\"color:#f0a6c8;\"><span>[main]<\/span><span>白石 澪<\/span><span>「佐伯さん、もう夜は明ける。灯りを止めてもいいんだよ。」<\/span><\/p>\n<p style=\"color:#f0a6c8;\"><span>[main]<\/span><span>白石 澪<\/span><span>1D100&lt;=63 【SANチェック】<br>(1D100&lt;=63) ＞ 71 ＞ 失敗<br>(1D6) ＞ 5<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>篠宮 凪<\/span><span>1D100&lt;=60 【SANチェック】<br>(1D100&lt;=60) ＞ 33 ＞ 成功<br>(1D3) ＞ 2<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>篠宮 凪<\/span><span>CC&lt;=65 【目星】<br>(1D100&lt;=65) ＞ 100 ＞ 致命的失敗 (ファンブル)<\/span><\/p>\n<p style=\"color:#c3cfa8;\"><span>[other]<\/span><span>佐伯（灯台守）<\/span><span>「……よく来た。もう、灯りを消す者は誰もいないと思っていた。」<\/span><\/p>\n<p style=\"color:#7fb3f5;\"><span>[main]<\/span><span>篠宮 凪<\/span><span>「佐伯さん。……この島の記録は、俺たちが持ち帰る。」<\/span><\/p>\n<p style=\"color:#f0a6c8;\"><span>[main]<\/span><span>白石 澪<\/span><span>「夜が明けるよ。凪、帰ろう。」<\/span><\/p>\n<p style=\"color:#9fd3c7;\"><span>[info]<\/span><span>KP<\/span><span>朝焼けの中、灯台の光がゆっくりと止まった。海は静かで、鐘の音はもう聞こえない。<\/span><\/p>\n<p style=\"color:#9fd3c7;\"><span>[info]<\/span><span>KP<\/span><span>【記録】<br>篠宮 凪：SAN 58/65　HP 9/12<br>白石 澪：SAN 58/70　HP 11/11<\/span><\/p>\n<\/body>\n<\/html>\n"}]};
+</script>
+<script>
+/* =====================================================================
+   キャンペーン思い出帳 — app.js (UI)
+   ===================================================================== */
+(function () {
+  'use strict';
+  var O = window.Omoide;
+  var IS_FULL = O.EDITION === 'full';
+  var LIMIT_CHAR = 1, LIMIT_SES = 3, LIMIT_CP = 1;
+  var UPGRADE_URL = 'https://booth.pm/ja/items/9490084'; // ← BOOTH 完全版ページURLを発売時に設定
+  var STORAGE_KEY = 'omoide_v1_' + O.EDITION;
+
+  var state = null;
+  var ui = {
+    tab: 'timeline',
+    growthFilter: 'all', growthChar: null, statsChar: null,
+    cardType: 'profile', cardChar: null,
+    modal: null, sessionFilter: 'all', logOnlyDice: false,
+    toastTimer: null
+  };
+
+  /* ------------------------------------------------------------- icons */
+  function ic(name, size) {
+    var s = size || 18;
+    var paths = {
+      book: '<path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v17H7.5A2.5 2.5 0 0 0 5 21.5V4.5z"/><path d="M5 19a2.5 2.5 0 0 1 2.5-2.5H20"/>',
+      lock: '<rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/>',
+      pin: '<path d="M12 21.5s6.5-5.6 6.5-10.4a6.5 6.5 0 1 0-13 0C5.5 15.9 12 21.5 12 21.5z"/><circle cx="12" cy="10.8" r="2.4"/>',
+      download: '<path d="M12 3.5v11.5"/><path d="M7.5 11l4.5 4.5 4.5-4.5"/><path d="M4.5 20.5h15"/>',
+      upload: '<path d="M12 16V4.5"/><path d="M7.5 9 12 4.5 16.5 9"/><path d="M4.5 20.5h15"/>',
+      spark: '<path d="M12 2.8l2 5.6 5.6 2-5.6 2-2 5.6-2-5.6-5.6-2 5.6-2z"/>',
+      users: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.2 2.6-5.2 6-5.2s6 2 6 5.2"/><path d="M16 5.2a3 3 0 0 1 0 5.9"/><path d="M17 15c2.4.4 4.2 2.1 4.2 5"/>',
+      cards: '<rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M4 9h16"/><path d="M9.5 9v11.5"/>',
+      chart: '<path d="M4 4v16h16"/><path d="M7.5 15.5l3.3-4.2 3 2.7 4-5.8"/>',
+      clock: '<circle cx="12" cy="12" r="8.2"/><path d="M12 7.5V12l3 2"/>',
+      dice: '<rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r="1.1"/><circle cx="15" cy="15" r="1.1"/><circle cx="15" cy="9" r="1.1"/><circle cx="9" cy="15" r="1.1"/><circle cx="12" cy="12" r="1.1"/>',
+      edit: '<path d="M4 20h4l11-11-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/>',
+      trash: '<path d="M4.5 7h15"/><path d="M9 7V4.5h6V7"/><path d="M6.5 7l1 13h9l1-13"/>',
+      arrowUp: '<path d="M12 19V5"/><path d="M6.5 10.5 12 5l5.5 5.5"/>',
+      arrowDown: '<path d="M12 5v14"/><path d="M6.5 13.5 12 19l5.5-5.5"/>',
+      x: '<path d="M6 6l12 12"/><path d="M18 6 6 18"/>',
+      check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+      palette: '<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.3 0 2-.8 2-1.8 0-1.4-1-1.8-1-2.9 0-.9.7-1.6 1.7-1.6h1.8a4 4 0 0 0 4-4c0-3.7-3.8-6.7-8.5-6.7z"/><circle cx="7.8" cy="11" r="1"/><circle cx="10.3" cy="7.6" r="1"/><circle cx="14.5" cy="7.4" r="1"/>',
+      chevron: '<path d="M6 9l6 6 6-6"/>'
+    };
+    return '<svg class="ic" width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (paths[name] || '') + '</svg>';
+  }
+
+  /* ------------------------------------------------------------ helpers */
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function blankCampaign(title) {
+    return { id: O.uid('cp'), title: title || '', system: 'CoC 7版', keeper: '', memo: '', characters: [], sessions: [], pins: [] };
+  }
+  function blankState() {
+    var c = blankCampaign('はじめてのキャンペーン');
+    return { v: 1, theme: 'light', activeCampaignId: c.id, campaigns: [c] };
+  }
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        var s = JSON.parse(raw);
+        if (s && Array.isArray(s.campaigns) && s.campaigns.length) {
+          if (!s.campaigns.some(function (c) { return c.id === s.activeCampaignId; })) s.activeCampaignId = s.campaigns[0].id;
+          if (!O.THEMES[s.theme]) s.theme = 'light';
+          return s;
+        }
+      }
+    } catch (e) { /* ignore */ }
+    return blankState();
+  }
+  var saveTimer = null;
+  function saveState() {
+    if (saveTimer) clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* quota */ }
+    }, 120);
+  }
+  function saveNow() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
+  }
+  function camp() {
+    return state.campaigns.find(function (c) { return c.id === state.activeCampaignId; }) || state.campaigns[0];
+  }
+  function themeKey() { return IS_FULL ? state.theme : 'light'; }
+  function toast(msg) {
+    var el = $('#toast-root');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    if (ui.toastTimer) clearTimeout(ui.toastTimer);
+    ui.toastTimer = setTimeout(function () { el.classList.remove('show'); }, 3200);
+  }
+  function downloadText(name, text, mime) {
+    var blob = new Blob([text], { type: mime || 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+  }
+  function sessionDisplayTitle(s, idx) {
+    var no = idx + 1;
+    var t = s.title || '';
+    if (/^第\s*\d+\s*話/.test(t)) return t;
+    return '第' + no + '話 ' + (t || 'セッション');
+  }
+  function renumber(c) { c.sessions.forEach(function (s, i) { s.no = i + 1; }); }
+  function shortDate() { return O.todayStr(); }
+
+  var NOT_CHARACTER = /^(kp|gm|pl|ダイス|dice|system|システム|ナレーション|語り|地の文|memo|メモ)$/i;
+
+  /* =====================================================================
+     インポート / キャラクター / ピン / 成長チェック
+     ===================================================================== */
+  function newCharacter(name) {
+    return { id: O.uid('ch'), name: name, aliases: [], occupation: '', player: '', memo: '', hpMax: null, sanMax: null, growthChecks: {} };
+  }
+
+  function registerCharacters(c, parsed, autoAdd) {
+    var added = [], skipped = [];
+    c.lockedSpeakers = c.lockedSpeakers || [];
+    (parsed.speakers || []).forEach(function (sp) {
+      if (NOT_CHARACTER.test(sp.trim())) return;
+      var exists = c.characters.some(function (ch) { return O.matchesCharacter(ch, sp); });
+      if (exists) return;
+      if (autoAdd && (IS_FULL || c.characters.length < LIMIT_CHAR)) {
+        var ch = newCharacter(sp);
+        c.characters.push(ch);
+        added.push(sp);
+      } else {
+        skipped.push(sp);
+        // 無料版の人数上限で登録できなかった発言者（別名統合の対象にはしない）
+        if (!IS_FULL && !c.lockedSpeakers.some(function (n) { return O.normName(n) === O.normName(sp); })) c.lockedSpeakers.push(sp);
+      }
+    });
+    return { added: added, skipped: skipped };
+  }
+  function isLockedSpeaker(c, name) {
+    return (c.lockedSpeakers || []).some(function (n) { return O.normName(n) === O.normName(name); });
+  }
+
+  function addSessionToCampaign(c, ses, parsed, autoAdd) {
+    // キャラクター登録
+    var reg = registerCharacters(c, parsed, autoAdd);
+    // ステータス記録の自動反映
+    if (!ses.hpSan) ses.hpSan = {};
+    O.applyStatusHints(c, ses, parsed.statusHints || []);
+    // 記録がないキャラクターは前回値を引き継ぐ
+    c.characters.forEach(function (ch) {
+      var cur = ses.hpSan[ch.id];
+      if (!cur || (cur.hp == null && cur.san == null)) {
+        for (var i = c.sessions.length - 1; i >= 0; i--) {
+          var prev = c.sessions[i];
+          var v = prev.hpSan && prev.hpSan[ch.id];
+          if (v && (v.hp != null || v.san != null)) { ses.hpSan[ch.id] = { hp: v.hp, san: v.san }; break; }
+        }
+      }
+    });
+    c.sessions.push(ses);
+    renumber(c);
+    return reg;
+  }
+
+  function importLogText(text, filename, opts) {
+    opts = opts || {};
+    var c = camp();
+    var parsed = O.parseLog(text);
+    if (!parsed.ok) return { ok: false, error: parsed.error, filename: filename };
+    if (!IS_FULL && c.sessions.length >= LIMIT_SES) {
+      return { ok: false, limited: 'sessions', error: 'セッション上限', filename: filename };
+    }
+    var stem = String(filename || '').replace(/\.(html?|txt)$/i, '').replace(/_/g, ' ').trim();
+    var ses = {
+      id: O.uid('ses'), no: c.sessions.length + 1,
+      title: opts.title || stem || ('セッション ' + (c.sessions.length + 1)),
+      date: opts.date || O.todayStr(),
+      scenario: opts.scenario || c.title || '',
+      memo: '', sourceName: filename || '',
+      importedAt: new Date().toISOString(),
+      messages: parsed.messages, rolls: parsed.rolls, plainDice: parsed.plainDice,
+      statusHints: parsed.statusHints, hpSan: {}
+    };
+    var reg = addSessionToCampaign(c, ses, parsed, true);
+    return {
+      ok: true, sessionId: ses.id, filename: filename, rolls: parsed.rolls.length,
+      messages: parsed.messages.length, charsAdded: reg.added, charsSkipped: reg.skipped,
+      stats: parsed.stats
+    };
+  }
+
+  function handleLogFiles(files) {
+    var arr = Array.prototype.slice.call(files || []);
+    if (!arr.length) return;
+    arr.sort(function (a, b) { return a.name.localeCompare(b.name, 'ja', { numeric: true }); });
+    var results = [];
+    var chain = Promise.resolve();
+    arr.forEach(function (f) {
+      chain = chain.then(function () {
+        return f.text().then(function (txt) {
+          var r = importLogText(txt, f.name);
+          results.push(r);
+        });
+      });
+    });
+    chain.then(function () {
+      saveNow();
+      ui.tab = 'timeline';
+      render();
+      var ok = results.filter(function (r) { return r.ok; });
+      var lim = results.filter(function (r) { return r.limited; });
+      var msg = ok.length ? ok.length + '件のログを取り込みました（判定 ' + ok.reduce(function (a, r) { return a + r.rolls; }, 0) + '件）' : '';
+      if (lim.length) msg += (msg ? ' / ' : '') + (IS_FULL ? '' : '無料体験版は3セッションまで。' + lim.length + '件は完全版で取り込めます');
+      if (results.some(function (r) { return !r.ok && !r.limited; })) msg += ' / 解析できないファイルがありました';
+      toast(msg || '取り込み完了');
+    });
+  }
+
+  function togglePin(sid, midx) {
+    var c = camp();
+    var ses = c.sessions.find(function (s) { return s.id === sid; });
+    if (!ses) return;
+    var i = c.pins.findIndex(function (p) { return p.sessionId === sid && p.msgIndex === midx; });
+    if (i >= 0) { c.pins.splice(i, 1); }
+    else {
+      var m = ses.messages[midx];
+      if (!m) return;
+      c.pins.push({ id: O.uid('pin'), sessionId: sid, msgIndex: midx, speaker: m.name || 'KP', text: String(m.body).replace(/\s+/g, ' ').slice(0, 140), createdAt: new Date().toISOString() });
+    }
+    saveState();
+  }
+  function isPinned(c, sid, midx) {
+    return c.pins.some(function (p) { return p.sessionId === sid && p.msgIndex === midx; });
+  }
+
+  function openUpgrade(reason) {
+    ui.modal = { type: 'upgrade', reason: reason || '' };
+    render();
+  }
+
+  /* =====================================================================
+     サンプルキャンペーン
+     ===================================================================== */
+  function loadSample() {
+    var S = window.OMOIDE_SAMPLE;
+    if (!S) { toast('サンプルが見つかりません'); return; }
+    var existing = camp();
+    if (existing && existing.sessions.length && !window.confirm('現在のキャンペーンに加えてサンプルを読み込みますか？（無料版ではキャンペーンは1つまでのため置き換わります）')) return;
+    var c = blankCampaign(S.title);
+    c.system = S.system; c.keeper = S.keeper || ''; c.memo = S.memo || '';
+    if (IS_FULL) {
+      if (!existing || !existing.sessions.length) state.campaigns = [c];
+      else state.campaigns.push(c);
+    } else {
+      state.campaigns = [c];
+    }
+    state.activeCampaignId = c.id;
+    (S.characters || []).forEach(function (ch, i) {
+      if (!IS_FULL && i >= LIMIT_CHAR) {
+        c.lockedSpeakers = c.lockedSpeakers || [];
+        c.lockedSpeakers.push(ch.name);
+        return;
+      }
+      var nc = newCharacter(ch.name);
+      nc.aliases = (ch.aliases || []).slice();
+      nc.occupation = ch.occupation || '';
+      nc.player = ch.player || '';
+      c.characters.push(nc);
+    });
+    var notice = [];
+    (S.sessions || []).forEach(function (s, i) {
+      var parsed = O.parseLog(s.log);
+      if (!parsed.ok) { notice.push('第' + (i + 1) + '話の解析に失敗'); return; }
+      var ses = {
+        id: O.uid('ses'), no: i + 1, title: s.title, date: s.date, scenario: s.scenario || S.title,
+        memo: '', sourceName: 'sample_coc_log_' + (i + 1) + '.html', importedAt: new Date().toISOString(),
+        messages: parsed.messages, rolls: parsed.rolls, plainDice: parsed.plainDice,
+        statusHints: parsed.statusHints, hpSan: {}
+      };
+      var reg = addSessionToCampaign(c, ses, parsed, false);
+      if (reg.skipped.length) notice.push(reg.skipped.join('・') + ' は無料体験版では未登録（完全版で自動登録）');
+    });
+    ui.tab = 'timeline'; ui.modal = null; ui.growthFilter = 'all'; ui.growthChar = null; ui.statsChar = null; ui.cardChar = null; ui.sessionFilter = 'all';
+    saveNow();
+    render();
+    toast(notice.length ? 'サンプルを読み込みました。' + notice[0] : 'サンプルキャンペーン「' + S.title + '」を読み込みました');
+  }
+
+  /* =====================================================================
+     レンダリング: トップバー / サイドバー
+     ===================================================================== */
+  function topbarHtml() {
+    var lockIc = IS_FULL ? '' : ic('lock', 15);
+    return '' +
+      '<header class="topbar">' +
+        '<div class="brand">' +
+          '<div class="brand-mark">' + ic('book', 26) + '</div>' +
+          '<div class="brand-text"><h1>キャンペーン思い出帳</h1><p>ココフォリアログから生まれる、キャンペーンの記録</p></div>' +
+          '<span class="edition-badge ' + (IS_FULL ? 'full' : 'free') + '">' + (IS_FULL ? '完全版' : '無料体験版') + '</span>' +
+        '</div>' +
+        '<div class="top-actions">' +
+          '<button class="btn ghost" data-action="sample">' + ic('spark', 16) + '<span>サンプルを読み込む</span></button>' +
+          '<button class="btn primary" data-action="pick-log">＋ ログを追加</button>' +
+          '<button class="btn ghost btn-lockable" data-action="backup">' + lockIc + '<span>バックアップ</span></button>' +
+          (IS_FULL ? '<button class="btn ghost" data-action="import-json">' + ic('upload', 15) + '<span>JSON復元</span></button>' : '') +
+          '<button class="btn ghost btn-lockable" data-action="theme">' + lockIc + '<span>' + ic('palette', 16) + ' テーマ</span></button>' +
+        '</div>' +
+      '</header>';
+  }
+
+  function sidebarHtml(c) {
+    var html = '<aside class="sidebar">';
+    // キャンペーン
+    html += '<section class="side-card">' +
+      '<div class="side-head"><span class="side-kicker">キャンペーン</span>' +
+      (IS_FULL ? '<button class="mini-btn" data-action="campaign-add">＋ 新規</button>' : '') + '</div>';
+    if (IS_FULL && state.campaigns.length > 1) {
+      html += '<select class="field" data-change="campaign-select">' + state.campaigns.map(function (cp) {
+        return '<option value="' + cp.id + '"' + (cp.id === c.id ? ' selected' : '') + '>' + O.esc(cp.title || '名称未設定') + '</option>';
+      }).join('') + '</select>';
+    }
+    html += '<label class="fld"><span>キャンペーン名</span><input class="field" data-field="cp.title" value="' + O.esc(c.title) + '" placeholder="例：霧の灯台キャンペーン"></label>' +
+      '<div class="fld-row">' +
+        '<label class="fld"><span>システム</span><select class="field" data-field="cp.system">' +
+          ['CoC 7版', 'CoC 6版', '新クトゥルフ(7版)', 'その他TRPG'].map(function (s) { return '<option' + (c.system === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') +
+        '</select></label>' +
+        '<label class="fld"><span>KP / GM</span><input class="field" data-field="cp.keeper" value="' + O.esc(c.keeper) + '" placeholder="KP名"></label>' +
+      '</div>' +
+      '<label class="fld"><span>メモ</span><textarea class="field" rows="4" data-field="cp.memo" placeholder="卓の思い出、ルールなど">' + O.esc(c.memo) + '</textarea></label>' +
+      '<div class="side-counts">' +
+        '<span class="count-pill">' + ic('clock', 14) + ' セッション ' + c.sessions.length + (IS_FULL ? '' : ' / ' + LIMIT_SES) + '</span>' +
+        '<span class="count-pill">' + ic('users', 14) + ' 探索者 ' + c.characters.length + (IS_FULL ? '' : ' / ' + LIMIT_CHAR) + '</span>' +
+      '</div>' +
+      (IS_FULL ? '' : '<button class="btn subtle full-w" data-action="upgrade">完全版で無制限にする</button>') +
+    '</section>';
+
+    // 探索者
+    html += '<section class="side-card">' +
+      '<div class="side-head"><span class="side-kicker">探索者</span>' +
+      '<button class="mini-btn' + (IS_FULL ? '' : ' is-locked') + '" data-action="char-add">＋ 追加' + (IS_FULL ? '' : ' ' + ic('lock', 12)) + '</button></div>';
+    if (!c.characters.length) {
+      html += '<p class="side-empty">ログを取り込むと、発言者から探索者が自動で登録されます。</p>';
+    } else {
+      html += '<div class="char-list">';
+      c.characters.forEach(function (ch) {
+        var st = O.computeStats(O.collectCharacterRolls(c, ch));
+        var lastSes = null;
+        for (var i = c.sessions.length - 1; i >= 0; i--) { if (c.sessions[i].hpSan && c.sessions[i].hpSan[ch.id]) { lastSes = c.sessions[i]; break; } }
+        var v = lastSes && lastSes.hpSan ? lastSes.hpSan[ch.id] : null;
+        html += '<div class="char-card">' +
+          '<div class="char-top"><span class="char-avatar">' + O.esc((ch.name || '؟').slice(0, 1)) + '</span>' +
+            '<div class="char-names"><strong>' + O.esc(ch.name) + '</strong><small>' + O.esc([ch.occupation, ch.player ? 'PL: ' + ch.player : ''].filter(Boolean).join(' / ') || '探索者') + '</small></div>' +
+            '<button class="icon-btn" title="編集" data-action="char-edit" data-cid="' + ch.id + '">' + ic('edit', 15) + '</button></div>' +
+          '<div class="char-stats"><span>判定 ' + st.judgments + '</span><span>成功 ' + st.successRate + '%</span>' +
+            (v && v.san != null ? '<span class="c-san">SAN ' + v.san + (ch.sanMax ? '/' + ch.sanMax : '') + '</span>' : '') +
+            (v && v.hp != null ? '<span class="c-hp">HP ' + v.hp + (ch.hpMax ? '/' + ch.hpMax : '') + '</span>' : '') +
+          '</div>' +
+          ((ch.aliases && ch.aliases.length) ? '<div class="char-alias">別名: ' + ch.aliases.map(O.esc).join(' / ') + '</div>' : '') +
+        '</div>';
+      });
+      html += '</div>';
+    }
+    html += '</section>';
+
+    if (!IS_FULL) {
+      html += '<section class="side-card upgrade-card">' +
+        '<div class="upgrade-kicker">' + ic('spark', 16) + ' 完全版</div>' +
+        '<p class="upgrade-lead">キャンペーンを、ずっと残す。</p>' +
+        '<ul class="upgrade-list">' +
+          '<li>キャンペーン・探索者・セッション無制限</li>' +
+          '<li>テーマ4種（ライト／ダーク／羊皮紙／クラシック）</li>' +
+          '<li>キャンペーン年表カード PNG</li>' +
+          '<li>HP / SAN 推移グラフ</li>' +
+          '<li>成長チェック全候補・保存・CSV</li>' +
+          '<li>JSON バックアップ / 復元</li>' +
+        '</ul>' +
+        '<button class="btn dark full-w" data-action="upgrade">完全版について見る</button>' +
+      '</section>';
+    }
+    html += '</aside>';
+    return html;
+  }
+
+  /* =====================================================================
+     タブ
+     ===================================================================== */
+  function tabsHtml(c) {
+    var tabs = [
+      { id: 'timeline', label: '年表', icon: 'clock' },
+      { id: 'stats', label: '統計', icon: 'chart' },
+      { id: 'growth', label: '成長チェック', icon: 'spark' },
+      { id: 'cards', label: 'カード', icon: 'cards' }
+    ];
+    return '<nav class="tabs" role="tablist">' + tabs.map(function (t) {
+      return '<button class="tab' + (ui.tab === t.id ? ' active' : '') + '" data-action="tab" data-tab="' + t.id + '" role="tab">' + ic(t.icon, 17) + '<span>' + t.label + '</span></button>';
+    }).join('') + '</nav>';
+  }
+
+  /* ---------------------------------------------------------- 年表タブ */
+  function unregisteredSpeakers(c) {
+    var map = {};
+    c.sessions.forEach(function (s) {
+      s.messages.forEach(function (m) {
+        if (m.tag !== 'main' || !m.name) return;
+        if (NOT_CHARACTER.test(m.name.trim())) return;
+        var matched = c.characters.some(function (ch) { return O.matchesCharacter(ch, m.name); });
+        if (!matched) map[m.name] = (map[m.name] || 0) + 1;
+      });
+    });
+    return Object.keys(map).map(function (n) { return { name: n, count: map[n] }; });
+  }
+
+  function pinnedListHtml(c) {
+    if (!c.pins.length) return '';
+    var html = '<section class="pin-section"><div class="sec-head"><h2>' + ic('pin', 18) + ' 思い出のピン留め <span class="count">' + c.pins.length + '</span></h2>' +
+      '<span class="sec-sub">ログの名言をクリックして、ここに残せます</span></div><div class="pin-grid">';
+    c.pins.slice().reverse().forEach(function (p) {
+      var si = c.sessions.findIndex(function (s) { return s.id === p.sessionId; });
+      html += '<blockquote class="pin-card">' +
+        '<p>' + O.esc(p.text) + '</p>' +
+        '<footer><span>— ' + O.esc(p.speaker) + '</span><span>第' + (si + 1) + '話</span></footer>' +
+      '</blockquote>';
+    });
+    html += '</div></section>';
+    return html;
+  }
+
+  function sessionCardHtml(c, s, idx) {
+    var st = O.computeStats(s.rolls || []);
+    var hpChips = c.characters.map(function (ch) {
+      var v = s.hpSan && s.hpSan[ch.id];
+      if (!v) return '';
+      var bits = [];
+      if (v.hp != null) bits.push('HP ' + v.hp + (ch.hpMax ? '/' + ch.hpMax : ''));
+      if (v.san != null) bits.push('SAN ' + v.san + (ch.sanMax ? '/' + ch.sanMax : ''));
+      if (!bits.length) return '';
+      return '<span class="chip hp-chip">' + O.esc(ch.name) + ' ' + bits.join(' · ') + '</span>';
+    }).join('');
+    var pinCount = c.pins.filter(function (p) { return p.sessionId === s.id; }).length;
+    return '<article class="session-card" data-sid="' + s.id + '">' +
+      '<div class="session-no"><span>第</span><b>' + (idx + 1) + '</b><span>話</span></div>' +
+      '<div class="session-main">' +
+        '<h3>' + O.esc(sessionDisplayTitle(s, idx).replace(/^第\s*\d+\s*話\s*/, '')) + '</h3>' +
+        '<div class="session-meta"><span>' + ic('clock', 13) + ' ' + O.esc(s.date || '日付未設定') + '</span><span>『' + O.esc(s.scenario || c.title || '') + '』</span>' +
+          (s.sourceName ? '<span class="src">' + O.esc(s.sourceName) + '</span>' : '') + '</div>' +
+        '<div class="chips">' +
+          '<span class="chip">判定 ' + st.judgments + '</span>' +
+          '<span class="chip ok">成功 ' + st.success + '</span>' +
+          (st.crit ? '<span class="chip crit">決定的成功 ' + st.crit + '</span>' : '') +
+          (st.special || st.hard ? '<span class="chip spec">ハード＋特殊 ' + (st.special + st.hard) + '</span>' : '') +
+          (st.fumble ? '<span class="chip bad">ファンブル ' + st.fumble + '</span>' : '') +
+          (pinCount ? '<span class="chip pin-chip">' + ic('pin', 12) + ' ピン ' + pinCount + '</span>' : '') +
+          hpChips +
+        '</div>' +
+      '</div>' +
+      '<div class="session-actions">' +
+        '<button class="btn primary sm" data-action="session-open" data-sid="' + s.id + '">ログを見る</button>' +
+        '<div class="row-btns">' +
+          '<button class="icon-btn" title="上へ" data-action="session-up" data-sid="' + s.id + '">' + ic('arrowUp', 15) + '</button>' +
+          '<button class="icon-btn" title="下へ" data-action="session-down" data-sid="' + s.id + '">' + ic('arrowDown', 15) + '</button>' +
+          '<button class="icon-btn" title="編集" data-action="session-edit" data-sid="' + s.id + '">' + ic('edit', 15) + '</button>' +
+          '<button class="icon-btn danger" title="削除" data-action="session-del" data-sid="' + s.id + '">' + ic('trash', 15) + '</button>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function timelineTabHtml(c) {
+    if (!c.sessions.length) {
+      return '<section class="empty-hero">' +
+        '<div class="empty-art">' + ic('book', 44) + '</div>' +
+        '<h2>ココフォリアのログを入れるだけ。</h2>' +
+        '<p>キャンペーンのセッションログ（HTML / テキスト）を取り込むと、<br>探索者の年表・ダイス統計・成長チェック候補・カードが自動でまとまります。</p>' +
+        '<div class="empty-actions">' +
+          '<button class="btn primary lg" data-action="pick-log">' + ic('upload', 18) + ' ログを追加する</button>' +
+          '<button class="btn ghost lg" data-action="sample">' + ic('spark', 18) + ' サンプルキャンペーンを読み込む</button>' +
+        '</div>' +
+        '<div class="empty-hints">' +
+          '<span>' + ic('lock', 14) + ' データはこの端末の中だけ。外部送信はありません</span>' +
+          '<span>CoC 7版 / 6版の CC・CCB・CBR・1D100・RES に対応</span>' +
+        '</div>' +
+      '</section>';
+    }
+    var html = '';
+    var allRolls = O.collectCampaignRolls(c);
+    var allSt = O.computeStats(allRolls);
+    html += '<div class="overview-row">' +
+      '<div class="ov-item"><span>全セッション</span><b>' + c.sessions.length + '</b></div>' +
+      '<div class="ov-item"><span>探索者</span><b>' + c.characters.length + '</b></div>' +
+      '<div class="ov-item"><span>判定数</span><b>' + allSt.judgments + '</b></div>' +
+      '<div class="ov-item"><span>成功率</span><b>' + allSt.successRate + '%</b></div>' +
+      '<div class="ov-item"><span>ピン留め</span><b>' + c.pins.length + '</b></div>' +
+    '</div>';
+    html += pinnedListHtml(c);
+    html += '<div class="sec-head"><h2>セッション年表</h2><span class="sec-sub">ログを開いて、名言をピン留めできます</span></div>';
+    html += '<div class="session-list">' + c.sessions.map(function (s, i) { return sessionCardHtml(c, s, i); }).join('') + '</div>';
+    var unreg = unregisteredSpeakers(c);
+    if (unreg.length) {
+      html += '<section class="unreg-box"><div class="sec-head"><h3>未登録の発言者</h3><span class="sec-sub">別名として探索者に統合できます</span></div>';
+      unreg.forEach(function (u) {
+        html += '<div class="unreg-row"><span class="unreg-name">' + O.esc(u.name) + ' <em>' + u.count + '発言</em></span><span class="unreg-actions">';
+        if (isLockedSpeaker(c, u.name) || (!IS_FULL && c.characters.length >= LIMIT_CHAR)) {
+          html += '<span class="lock-note">' + ic('lock', 13) + ' 無料体験版では探索者は' + LIMIT_CHAR + '名まで。完全版では「' + O.esc(u.name) + '」も探索者として登録できます</span>';
+        } else {
+          c.characters.forEach(function (ch) {
+            html += '<button class="mini-btn" data-action="alias-add" data-name="' + O.esc(u.name) + '" data-cid="' + ch.id + '">＋ ' + O.esc(ch.name) + ' の別名に統合</button>';
+          });
+          if (IS_FULL) html += '<button class="mini-btn accent" data-action="char-add-name" data-name="' + O.esc(u.name) + '">新しい探索者として登録</button>';
+          else html += '<span class="lock-note">' + ic('lock', 13) + ' 新しい探索者の追加は完全版で</span>';
+        }
+        html += '</span></div>';
+      });
+      html += '</section>';
+    }
+    return html;
+  }
+
+  /* ---------------------------------------------------------- 統計タブ */
+  function computeStatsFor(c, charId) {
+    var ch = c.characters.find(function (x) { return x.id === charId; });
+    if (ch) return { stats: O.computeStats(O.collectCharacterRolls(c, ch)), rolls: O.collectCharacterRolls(c, ch), char: ch };
+    return { stats: O.computeStats(O.collectCampaignRolls(c)), rolls: O.collectCampaignRolls(c), char: null };
+  }
+
+  function svgChart(seriesPair, color, unit, maxHint) {
+    var W = 520, H = 190, L = 44, R = 16, T = 22, B = 34;
+    var vals = seriesPair.map(function (p) { return p.v; });
+    var nums = vals.filter(function (v) { return v != null; });
+    if (!nums.length) return '';
+    var min = Math.min.apply(null, nums), max = Math.max.apply(null, nums);
+    if (maxHint && maxHint > max) max = maxHint;
+    if (max === min) max = min + 1;
+    var pad = (max - min) * 0.12;
+    var lo = Math.max(0, Math.floor(min - pad));
+    var hi = Math.ceil(max + pad);
+    var n = seriesPair.length;
+    function X(i) { return L + (n <= 1 ? (W - L - R) / 2 : (i / (n - 1)) * (W - L - R)); }
+    function Y(v) { return T + (1 - (v - lo) / (hi - lo)) * (H - T - B); }
+    var out = '<svg class="line-chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="推移グラフ">';
+    // grid
+    var steps = 4;
+    for (var g = 0; g <= steps; g++) {
+      var gy = T + (g / steps) * (H - T - B);
+      var gv = Math.round(hi - (g / steps) * (hi - lo));
+      out += '<line x1="' + L + '" y1="' + gy + '" x2="' + (W - R) + '" y2="' + gy + '" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4"/>';
+      out += '<text x="' + (L - 8) + '" y="' + (gy + 4) + '" text-anchor="end" class="chart-tick">' + gv + '</text>';
+    }
+    // x labels
+    seriesPair.forEach(function (p, i) {
+      out += '<text x="' + X(i) + '" y="' + (H - 10) + '" text-anchor="middle" class="chart-tick">第' + p.no + '話</text>';
+    });
+    // line segments (null は途切れ)
+    var seg = [];
+    function flush() {
+      if (seg.length > 1) {
+        var d = seg.map(function (p, k) { return (k ? 'L' : 'M') + X(p.i).toFixed(1) + ' ' + Y(p.v).toFixed(1); }).join(' ');
+        out += '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+      }
+      seg.forEach(function (p) {
+        out += '<circle cx="' + X(p.i).toFixed(1) + '" cy="' + Y(p.v).toFixed(1) + '" r="5" fill="' + color + '" stroke="var(--panel)" stroke-width="2"/>';
+        out += '<text x="' + X(p.i).toFixed(1) + '" y="' + (Y(p.v) - 10).toFixed(1) + '" text-anchor="middle" class="chart-val">' + p.v + '</text>';
+      });
+      seg = [];
+    }
+    seriesPair.forEach(function (p, i) {
+      if (p.v == null) flush(); else seg.push({ i: i, v: p.v });
+    });
+    flush();
+    out += '</svg>';
+    return out;
+  }
+
+  function statsTabHtml(c) {
+    if (!c.sessions.length) return '<div class="placeholder-box">セッションを追加すると、ダイス統計がここに表示されます。</div>';
+    var charId = ui.statsChar;
+    if (charId !== 'all' && !c.characters.some(function (ch) { return ch.id === charId; })) charId = c.characters.length ? c.characters[0].id : 'all';
+    var res = computeStatsFor(c, charId);
+    var st = res.stats;
+    var diceExtra = 0;
+    c.sessions.forEach(function (s) {
+      (s.plainDice || []).forEach(function (d) {
+        if (charId === 'all') { diceExtra++; return; }
+        var ch = res.char;
+        if (ch && O.matchesCharacter(ch, d.speaker)) diceExtra++;
+      });
+    });
+
+    var html = '<div class="tab-head">' +
+      '<div><h2 tabindex="0">ダイス統計</h2><p class="tab-desc">ココフォリアのログから、判定・成功度・技能別の成績を自動集計します。</p></div>' +
+      '<label class="inline-fld"><span>表示</span><select class="field" data-change="stats-char">' +
+        (c.characters.length > 1 ? '<option value="all"' + (charId === 'all' ? ' selected' : '') + '>キャンペーン全体</option>' : '') +
+        c.characters.map(function (ch) { return '<option value="' + ch.id + '"' + (charId === ch.id ? ' selected' : '') + '>' + O.esc(ch.name) + '</option>'; }).join('') +
+      '</select></label>' +
+    '</div>';
+
+    html += '<div class="kpi-grid">' +
+      kpi('判定数', st.judgments, '回', '') +
+      kpi('成功率', st.successRate, '%', st.success + ' / ' + st.judgments + ' 判定') +
+      kpi('決定的成功', st.crit, '回', 'クリティカル / 1%・5%', 'crit') +
+      kpi('ハード＋特殊', st.hard + st.special, '回', 'ハード・イクストリーム・スペシャル', 'spec') +
+      kpi('失敗', st.fail + st.fumble, '回', 'うちファンブル ' + st.fumble, 'bad') +
+      kpi('単独ダイス', diceExtra, '回', '1D6・1D100 など（判定以外）', '') +
+    '</div>';
+
+    // HP/SAN 推移
+    var chartChar = res.char || c.characters[0];
+    html += '<div class="two-col">';
+    html += '<section class="panel stats-panel">' +
+      '<div class="panel-head"><h3>技能別の成績</h3><span class="panel-sub">' + (res.char ? O.esc(res.char.name) : 'キャンペーン全体') + '</span></div>';
+    if (!st.bySkill.length) {
+      html += '<p class="muted">技能判定の記録がまだありません。</p>';
+    } else {
+      html += '<div class="table-wrap"><table class="skill-table"><thead><tr><th>技能</th><th class="num">判定</th><th class="num">成功</th><th class="num">成功率</th><th>内訳</th></tr></thead><tbody>';
+      st.bySkill.forEach(function (s) {
+        var extra = [];
+        if (s.crit) extra.push('<span class="badge crit">決定的 ' + s.crit + '</span>');
+        if (s.special) extra.push('<span class="badge spec">特殊 ' + s.special + '</span>');
+        if (s.hard) extra.push('<span class="badge spec">ハード ' + s.hard + '</span>');
+        if (s.fumble) extra.push('<span class="badge bad">ファンブル ' + s.fumble + '</span>');
+        html += '<tr><td class="skill-name">' + O.esc(s.skill) + '</td><td class="num">' + s.total + '</td><td class="num">' + s.success + '</td>' +
+          '<td class="num"><span class="rate-cell"><span class="rate-bar"><i style="width:' + Math.round(s.successRate) + '%"></i></span>' + s.successRate + '%</span></td>' +
+          '<td>' + (extra.join(' ') || '<span class="muted">—</span>') + '</td></tr>';
+      });
+      html += '</tbody></table></div>';
+    }
+    html += '</section>';
+
+    // チャート
+    html += '<section class="panel chart-panel">' +
+      '<div class="panel-head"><h3>HP / SAN 推移</h3><span class="panel-sub">' + (chartChar ? O.esc(chartChar.name) : '') + '</span></div>';
+    if (!IS_FULL) {
+      html += '<div class="lock-box chart-lock">' +
+        '<div class="lock-blur">' +
+          '<div class="fake-chart"><svg viewBox="0 0 520 160"><path d="M44 120 C 120 90, 180 100, 250 70 S 400 40, 480 55" fill="none" stroke="#9fb4cc" stroke-width="4" stroke-linecap="round"/><circle cx="44" cy="120" r="7" fill="#9fb4cc"/><circle cx="250" cy="70" r="7" fill="#9fb4cc"/><circle cx="480" cy="55" r="7" fill="#9fb4cc"/></svg></div>' +
+          '<div class="fake-chart"><svg viewBox="0 0 520 160"><path d="M44 90 C 120 110, 190 75, 260 95 S 410 115, 480 100" fill="none" stroke="#c9a6a0" stroke-width="4" stroke-linecap="round"/><circle cx="44" cy="90" r="7" fill="#c9a6a0"/><circle cx="260" cy="95" r="7" fill="#c9a6a0"/><circle cx="480" cy="100" r="7" fill="#c9a6a0"/></svg></div>' +
+        '</div>' +
+        '<div class="lock-overlay">' + ic('lock', 22) + '<strong>HP / SAN 推移グラフは完全版</strong><span>セッションごとの減少がひと目でわかる' + '<br>純粋な SVG チャート（外部ライブラリなし）</span></div>' +
+      '</div>';
+    } else if (!chartChar) {
+      html += '<p class="muted">探索者が登録されると推移が表示されます。</p>';
+    } else {
+      var series = c.sessions.map(function (s, i) {
+        var v = s.hpSan && s.hpSan[chartChar.id] ? s.hpSan[chartChar.id] : {};
+        return { no: i + 1, hp: v.hp == null ? null : v.hp, san: v.san == null ? null : v.san };
+      });
+      html += '<div class="chart-block"><div class="chart-label"><span class="dot san"></span>SAN</div>' +
+        (svgChart(series.map(function (p) { return { no: p.no, v: p.san }; }), '#0e7c7b', '', chartChar.sanMax) || '<p class="muted">SAN の記録がありません。セッションの「編集」から入力できます。</p>') +
+        '</div><div class="chart-block"><div class="chart-label"><span class="dot hp"></span>HP</div>' +
+        (svgChart(series.map(function (p) { return { no: p.no, v: p.hp }; }), '#b3453c', '', chartChar.hpMax) || '<p class="muted">HP の記録がありません。</p>') +
+        '</div>';
+    }
+    html += '</section>';
+    html += '</div>';
+
+    // 判定履歴
+    html += '<section class="panel history-panel"><div class="panel-head"><h3>判定の履歴</h3><span class="panel-sub">最近の判定（最大 30 件）</span></div>';
+    var rows = [];
+    c.sessions.forEach(function (s, si) {
+      (s.rolls || []).forEach(function (r) {
+        if (charId !== 'all' && res.char && !O.matchesCharacter(res.char, r.speaker)) return;
+        rows.push({ s: s, si: si, r: r });
+      });
+    });
+    rows = rows.slice(-30).reverse();
+    if (!rows.length) html += '<p class="muted">判定の記録がありません。</p>';
+    else {
+      html += '<div class="table-wrap"><table class="hist-table"><thead><tr><th>話</th><th>発言者</th><th>技能</th><th class="num">目標</th><th class="num">出目</th><th>結果</th></tr></thead><tbody>';
+      rows.forEach(function (x) {
+        var r = x.r;
+        html += '<tr><td>第' + (x.si + 1) + '話</td><td>' + O.esc(r.speaker) + '</td><td>' + O.esc(r.skill) + '</td><td class="num">' + O.esc(r.target == null ? '—' : r.target) + '</td><td class="num">' + O.esc(r.value == null ? '—' : r.value) + '</td>' +
+          '<td>' + outcomeBadge(r) + '</td></tr>';
+      });
+      html += '</tbody></table></div>';
+    }
+    html += '</section>';
+    return html;
+  }
+
+  function kpi(label, value, unit, sub, cls) {
+    return '<div class="kpi ' + (cls || '') + '"><span class="kpi-label">' + label + '</span><div class="kpi-value">' + value + '<small>' + unit + '</small></div><span class="kpi-sub">' + sub + '</span></div>';
+  }
+  function outcomeClass(o) {
+    return { crit: 'crit', special: 'spec', extreme: 'spec', hard: 'spec', success: 'ok', partial: 'ok', fail: 'fail', fumble: 'bad' }[o] || 'fail';
+  }
+  function outcomeBadge(r) {
+    return '<span class="badge ' + outcomeClass(r.outcome) + '">' + O.esc(r.label || '失敗') + '</span>';
+  }
+
+  /* ------------------------------------------------------ 成長チェックタブ */
+  function growthTabHtml(c) {
+    if (!c.characters.length) return '<div class="placeholder-box">探索者が登録され、成功判定のあるログを取り込むと、成長チェック候補がここに並びます。</div>';
+    var charId = ui.growthChar;
+    if (!c.characters.some(function (ch) { return ch.id === charId; })) charId = c.characters[0].id;
+    var ch = c.characters.find(function (x) { return x.id === charId; });
+    var filter = ui.growthFilter;
+    if (filter !== 'all' && !c.sessions.some(function (s) { return s.id === filter; })) filter = 'all';
+    var cands = O.growthCandidates(c, ch, filter);
+    var checkKey = filter === 'all' ? '__all' : filter;
+    var checks = (ch.growthChecks && ch.growthChecks[checkKey]) || {};
+    var visible = IS_FULL ? cands : cands.slice(0, 3);
+    var checkedCount = Object.keys(checks).filter(function (k) { return checks[k]; }).length;
+
+    var html = '<div class="tab-head"><div><h2 tabindex="0">成長チェック候補</h2>' +
+      '<p class="tab-desc">セッション中に成功した技能を自動抽出。CoC の成長チェック対象を、セッション別に確認・チェック・CSV書き出しできます。</p></div>' +
+      '<div class="head-controls">' +
+        '<label class="inline-fld"><span>探索者</span><select class="field" data-change="growth-char">' +
+          c.characters.map(function (x) { return '<option value="' + x.id + '"' + (x.id === charId ? ' selected' : '') + '>' + O.esc(x.name) + '</option>'; }).join('') +
+        '</select></label>' +
+        '<label class="inline-fld' + (IS_FULL ? '' : ' is-locked') + '"><span>セッション' + (IS_FULL ? '' : ' ' + ic('lock', 12)) + '</span>' +
+          '<select class="field" data-change="growth-filter"' + (IS_FULL ? '' : ' disabled') + '>' +
+            '<option value="all"' + (filter === 'all' ? ' selected' : '') + '>キャンペーン全体</option>' +
+            c.sessions.map(function (s, i) { return '<option value="' + s.id + '"' + (filter === s.id ? ' selected' : '') + '>第' + (i + 1) + '話 ' + O.esc(sessionDisplayTitle(s, i).replace(/^第\s*\d+\s*話\s*/, '')) + '</option>'; }).join('') +
+          '</select></label>' +
+        (IS_FULL
+          ? '<button class="btn ghost sm" data-action="growth-csv">' + ic('download', 15) + ' CSV書き出し</button>'
+          : '<button class="btn ghost sm btn-lockable" data-action="growth-csv">' + ic('lock', 14) + ' CSV書き出し</button>') +
+      '</div></div>';
+
+    if (!IS_FULL) {
+      html += '<div class="notice-bar">' + ic('lock', 15) + '<span>無料体験版では上位3技能までのプレビューです。完全版で全候補のチェック保存・セッション別フィルター・CSV書き出しが使えます。</span><button class="mini-btn accent" data-action="upgrade">完全版について</button></div>';
+    }
+
+    html += '<div class="growth-summary"><span class="gs-char">' + O.esc(ch.name) + '</span>' +
+      '<span>候補 <b>' + cands.length + '</b> 技能</span><span>チェック済み <b>' + checkedCount + '</b></span>' +
+      '<span class="gs-filter">' + (filter === 'all' ? 'キャンペーン全体' : '第' + (c.sessions.findIndex(function (s) { return s.id === filter; }) + 1) + '話のみ') + '</span></div>';
+
+    if (!visible.length) {
+      html += '<div class="placeholder-box">この条件で成功した技能はありません。<br>（SAN チェック・アイデア・幸運・クトゥルフ神話は成長対象外として除外しています）</div>';
+    } else {
+      html += '<div class="growth-list">';
+      visible.forEach(function (g) {
+        var on = !!checks[g.key];
+        var disabled = !IS_FULL;
+        html += '<label class="growth-row' + (on ? ' checked' : '') + (disabled ? ' locked' : '') + '">' +
+          '<input type="checkbox" data-change="growth-check" data-cid="' + ch.id + '" data-key="' + O.esc(g.key) + '" data-checkkey="' + checkKey + '"' + (on ? ' checked' : '') + (disabled ? ' disabled' : '') + '>' +
+          '<span class="g-check">' + ic('check', 14) + '</span>' +
+          '<span class="g-skill">' + O.esc(g.skill) + '</span>' +
+          '<span class="g-sessions">' + g.sessions.map(function (no) { return '<span class="ses-tag">第' + no + '話</span>'; }).join('') + '</span>' +
+          '<span class="g-count">成功 <b>' + g.count + '</b> 回</span>' +
+          '<span class="g-best">' + '<span class="badge ' + outcomeClass(g.best) + '">' + O.bestLabel(g.best) + '</span>' + '</span>' +
+          (disabled ? '<span class="g-lock">' + ic('lock', 14) + '</span>' : '') +
+        '</label>';
+      });
+      html += '</div>';
+      if (!IS_FULL && cands.length > 3) {
+        html += '<div class="more-locked">ほか <b>' + (cands.length - 3) + '</b> 技能の候補が完全版で表示されます <button class="mini-btn accent" data-action="upgrade">完全版について</button></div>';
+      }
+    }
+    html += '<p class="footnote">※ 成長チェックの対象は、技能判定（CC / CCB コマンド）で成功・ハード・イクストリーム・スペシャル・決定的成功になった技能です。CBR の組み合わせ判定・SAN チェック・抵抗表は候補から除外しています。</p>';
+    return html;
+  }
+
+  /* ---------------------------------------------------------- カードタブ */
+  function cardCharId(c) {
+    if (ui.cardChar && c.characters.some(function (x) { return x.id === ui.cardChar; })) return ui.cardChar;
+    return c.characters.length ? c.characters[0].id : null;
+  }
+
+  function buildCardModel(type, charId) {
+    var c = camp();
+    var ch = c.characters.find(function (x) { return x.id === charId; }) || c.characters[0];
+    var sessions = c.sessions.map(function (s, i) {
+      var st = O.computeStats(s.rolls || []);
+      return { no: i + 1, date: s.date || '', title: sessionDisplayTitle(s, i), scenario: s.scenario || c.title, stats: st, hpSan: s.hpSan || {} };
+    });
+    var pinsAll = c.pins.map(function (p) {
+      var si = c.sessions.findIndex(function (s) { return s.id === p.sessionId; });
+      return { text: p.text, speaker: p.speaker, sessionNo: si + 1, sessionId: p.sessionId };
+    });
+    var dates = sessions.map(function (s) { return s.date; }).filter(Boolean).sort();
+    var period = dates.length ? (dates[0] + (dates.length > 1 && dates[dates.length - 1] !== dates[0] ? ' 〜 ' + dates[dates.length - 1] : '')) : '';
+    if (type === 'timeline') {
+      return {
+        edition: O.EDITION, theme: themeKey(),
+        campaign: { title: c.title || '名称未設定のキャンペーン', system: c.system, keeper: c.keeper },
+        period: period, generatedOn: shortDate(),
+        sessions: sessions.map(function (s) {
+          var spp = pinsAll.find(function (p) { return p.sessionId === c.sessions[s.no - 1].id; });
+          return { no: s.no, date: s.date, title: s.title, scenario: s.scenario, stats: s.stats, pin: spp || null };
+        }),
+        pinCount: pinsAll.length
+      };
+    }
+    var rolls = ch ? O.collectCharacterRolls(c, ch) : O.collectCampaignRolls(c);
+    var st = O.computeStats(rolls);
+    var charPins = ch ? pinsAll.filter(function (p) { return O.matchesCharacter(ch, p.speaker); }) : pinsAll;
+    var series = sessions.map(function (s) {
+      var v = ch && s.hpSan[ch.id] ? s.hpSan[ch.id] : {};
+      return { no: s.no, hp: v.hp == null ? null : v.hp, san: v.san == null ? null : v.san };
+    });
+    var growth = ch ? O.growthCandidates(c, ch, 'all') : [];
+    return {
+      edition: O.EDITION, theme: themeKey(),
+      campaign: { title: c.title || '名称未設定のキャンペーン', system: c.system, keeper: c.keeper },
+      character: ch ? { name: ch.name, occupation: ch.occupation, player: ch.player, hpMax: ch.hpMax, sanMax: ch.sanMax } : { name: '探索者未登録' },
+      stats: st, growth: growth, growthTotal: growth.length, series: series,
+      pins: (charPins.length ? charPins : pinsAll), pinCount: (charPins.length ? charPins : pinsAll).length,
+      sessionCount: c.sessions.length, period: period, generatedOn: shortDate()
+    };
+  }
+
+  function drawCardPreview() {
+    var canvas = $('#card-preview');
+    if (!canvas) return;
+    var c = camp();
+    if (!c.sessions.length && !c.characters.length) return;
+    var type = IS_FULL ? ui.cardType : 'profile';
+    var model = buildCardModel(type, cardCharId(c));
+    if (type === 'timeline') O.renderTimelineCard(canvas, model);
+    else O.renderProfileCard(canvas, model);
+  }
+
+  function cardsTabHtml(c) {
+    var chars = c.characters;
+    var cid = cardCharId(c);
+    var type = IS_FULL ? ui.cardType : 'profile';
+    var hasData = c.sessions.length > 0;
+    var themes = IS_FULL ? O.THEME_KEYS : ['light'];
+    var html = '<div class="tab-head"><div><h2 tabindex="0">カードを画像で残す</h2><p class="tab-desc">探索者の記録と、キャンペーンの歩みを 1080×1350 の PNG カードに。SNS や卓の記念に。</p></div></div>';
+    html += '<div class="cards-layout">';
+    // 設定
+    html += '<section class="panel card-options">';
+    html += '<div class="opt-block"><span class="opt-label">カードの種類</span><div class="seg">' +
+      '<button class="seg-btn' + (type === 'profile' ? ' active' : '') + '" data-action="card-type" data-type="profile">探索者カルテ</button>' +
+      '<button class="seg-btn' + (IS_FULL ? (type === 'timeline' ? ' active' : '') : ' is-locked') + '" data-action="card-type" data-type="timeline">' + (IS_FULL ? '' : ic('lock', 13) + ' ') + 'キャンペーン年表</button>' +
+      '</div></div>';
+    html += '<div class="opt-block"><span class="opt-label">探索者</span><select class="field" data-change="card-char">' +
+      (chars.length ? chars.map(function (ch) { return '<option value="' + ch.id + '"' + (ch.id === cid ? ' selected' : '') + '>' + O.esc(ch.name) + '</option>'; }).join('') : '<option>探索者未登録</option>') +
+      '</select></div>';
+    html += '<div class="opt-block"><span class="opt-label">テーマ' + (IS_FULL ? '' : ' ' + ic('lock', 13)) + '</span><div class="theme-grid">' +
+      O.THEME_KEYS.map(function (k) {
+        var t = O.THEMES[k].card;
+        var active = themeKey() === k;
+        var locked = !IS_FULL && k !== 'light';
+        return '<button class="theme-chip' + (active ? ' active' : '') + (locked ? ' is-locked' : '') + '" data-action="theme-set" data-theme-key="' + k + '" title="' + O.THEMES[k].name + '">' +
+          '<span class="swatch" style="background:' + t.bg + ';border-color:' + t.band + '"><i style="background:' + t.accent + '"></i><i style="background:' + t.accent2 + '"></i></span>' +
+          '<span>' + O.THEMES[k].name + '</span>' + (locked ? ic('lock', 12) : '') + '</button>';
+      }).join('') +
+    '</div></div>';
+    html += '<div class="opt-block">' +
+      '<button class="btn primary full-w lg" data-action="card-download"' + (hasData ? '' : ' disabled') + '>' + ic('download', 18) + ' PNGで保存する</button>' +
+      (IS_FULL
+        ? '<p class="opt-hint">ウォーターマークなし・1080×1350px。' + (type === 'timeline' ? 'キャンペーン年表は全話を1枚に。' : '探索者カルテは統計・成長候補・名言入り。') + '</p>'
+        : '<p class="opt-hint">' + ic('lock', 13) + ' 無料体験版は探索者カルテ（ライトテーマ・「体験版」表示あり）のみ。年表カード・テーマ変更・透かしなし出力は完全版で。</p>') +
+    '</div>';
+    html += '</section>';
+    // プレビュー
+    html += '<section class="panel card-preview-wrap">' +
+      '<div class="preview-top"><span class="preview-label">プレビュー</span><span class="preview-meta">1080 × 1350 px' + (O.EDITION === 'full' ? ' · 透かしなし' : ' · 体験版') + '</span></div>';
+    if (!hasData) {
+      html += '<div class="placeholder-box">ログを取り込むと、ここにカードのプレビューが表示されます。</div>';
+    } else {
+      html += '<div class="canvas-frame"><canvas id="card-preview" width="1080" height="1350"></canvas></div>';
+    }
+    html += '</section>';
+    html += '</div>';
+    return html;
+  }
+
+  /* =====================================================================
+     モーダル
+     ===================================================================== */
+  function modalShell(inner, opts) {
+    opts = opts || {};
+    return '<div class="modal-overlay" data-action="overlay">' +
+      '<div class="modal ' + (opts.cls || '') + '" role="dialog" aria-modal="true">' +
+        '<div class="modal-head"><h2>' + (opts.title || '') + '</h2><button class="icon-btn modal-x" data-action="modal-close" aria-label="閉じる">' + ic('x', 18) + '</button></div>' +
+        '<div class="modal-body">' + inner + '</div>' +
+      '</div></div>';
+  }
+
+  function modalHtml() {
+    if (!ui.modal) return '';
+    var c = camp();
+    var m = ui.modal;
+    if (m.type === 'upgrade') return upgradeModalHtml(m.reason);
+    if (m.type === 'session') return sessionModalHtml(c, m.sid);
+    if (m.type === 'sessionEdit') return sessionEditModalHtml(c, m.sid);
+    if (m.type === 'charEdit') return charEditModalHtml(c, m.cid);
+    if (m.type === 'theme') return themeModalHtml();
+    if (m.type === 'confirm') return confirmModalHtml(m);
+    return '';
+  }
+
+  function upgradeModalHtml(reason) {
+    return modalShell(
+      '<div class="upgrade-modal">' +
+        '<div class="um-badge">' + ic('spark', 16) + ' 完全版（¥980 予定）</div>' +
+        (reason ? '<p class="um-reason">「' + O.esc(reason) + '」は完全版の機能です。</p>' : '<p class="um-reason">無料体験版でできること：ログの自動解析・3セッション・探索者1名・ピン留め・基本統計・探索者カルテ（ライトテーマ／体験版表示）。</p>') +
+        '<ul class="um-list">' +
+          '<li>' + ic('check', 15) + '<span><b>キャンペーン・探索者・セッション無制限</b></span></li>' +
+          '<li>' + ic('check', 15) + '<span><b>テーマ4種</b>（ライト／ダーク／羊皮紙／クラシック）</span></li>' +
+          '<li>' + ic('check', 15) + '<span><b>キャンペーン年表カード PNG</b>（ウォーターマークなし）</span></li>' +
+          '<li>' + ic('check', 15) + '<span><b>HP / SAN 推移グラフ</b>（純粋な SVG チャート）</span></li>' +
+          '<li>' + ic('check', 15) + '<span><b>成長チェック候補の全表示・チェック保存・セッション別フィルター・CSV</b></span></li>' +
+          '<li>' + ic('check', 15) + '<span><b>JSON バックアップ／復元</b>・統計 CSV 書き出し</span></li>' +
+        '</ul>' +
+        '<div class="um-url"><span class="um-url-label">BOOTH 販売ページ</span><span id="upgrade-url-placeholder">' + (UPGRADE_URL ? '<a href="' + O.esc(UPGRADE_URL) + '" target="_blank" rel="noopener">完全版をBOOTHで見る</a>' : '完全版ページURL（発売時にここへ設定）') + '</span></div>' +
+        '<div class="um-actions"><button class="btn ghost" data-action="modal-close">無料体験版を続ける</button></div>' +
+      '</div>',
+      { title: '完全版でできること', cls: 'modal-sm' }
+    );
+  }
+
+  function themeModalHtml() {
+    var html = '<p class="modal-lead">画面とカードのテーマを選びます。印刷や貼り付けにも見やすい配色です。</p><div class="theme-pick-grid">';
+    O.THEME_KEYS.forEach(function (k) {
+      var t = O.THEMES[k].card;
+      html += '<button class="theme-pick' + (themeKey() === k ? ' active' : '') + '" data-action="theme-set" data-theme-key="' + k + '">' +
+        '<span class="theme-preview" style="background:' + t.bg + '"><span class="tp-band" style="background:' + t.band + '"></span><span class="tp-line" style="background:' + t.accent + '"></span><span class="tp-line short" style="background:' + t.sub + '"></span><span class="tp-card" style="background:' + t.panel + ';border-color:' + t.line + '"><i style="background:' + t.ink + '"></i><i style="background:' + t.sub + ';width:55%"></i><i style="background:' + t.accent + ';width:35%"></i></span></span>' +
+        '<span class="theme-pick-name">' + O.THEMES[k].name + '</span>' +
+      '</button>';
+    });
+    html += '</div>';
+    return modalShell(html, { title: 'テーマを選ぶ', cls: 'modal-sm' });
+  }
+
+  function confirmModalHtml(m) {
+    return modalShell('<p class="confirm-text">' + O.esc(m.text || '削除しますか？') + '</p><div class="confirm-actions"><button class="btn ghost" data-action="modal-close">キャンセル</button><button class="btn danger" data-action="confirm-ok">' + O.esc(m.okLabel || '削除する') + '</button></div>', { title: m.title || '確認', cls: 'modal-xs' });
+  }
+
+  function sessionModalHtml(c, sid) {
+    var si = c.sessions.findIndex(function (s) { return s.id === sid; });
+    var s = c.sessions[si];
+    if (!s) return '';
+    var st = O.computeStats(s.rolls || []);
+    var rollByMsg = {};
+    (s.rolls || []).forEach(function (r) { (rollByMsg[r.msgIndex] = rollByMsg[r.msgIndex] || []).push(r); });
+    var filter = ui.sessionFilter;
+    var msgs = s.messages.map(function (m, idx) { return { m: m, idx: idx }; }).filter(function (x) {
+      if (x.m.tag === 'system' && filter !== 'all') return false;
+      if (filter === 'main') return x.m.tag === 'main';
+      if (filter === 'dice') return !!(rollByMsg[x.idx] && rollByMsg[x.idx].length);
+      return true;
+    });
+    // 発言者と統合ボタン
+    var speakers = [];
+    var seen = {};
+    s.messages.forEach(function (m) {
+      if (m.tag === 'main' && m.name && !seen[O.normName(m.name)]) { seen[O.normName(m.name)] = 1; speakers.push(m.name); }
+    });
+    var speakerHtml = speakers.map(function (sp) {
+      var ch = c.characters.find(function (x) { return O.matchesCharacter(x, sp); });
+      if (ch) return '<span class="sp-chip ok">' + O.esc(sp) + '<em>→ ' + O.esc(ch.name) + '</em></span>';
+      if (isLockedSpeaker(c, sp) || (!IS_FULL && c.characters.length >= LIMIT_CHAR)) {
+        return '<span class="sp-chip un">' + O.esc(sp) + '<em>未登録</em><span class="lock-note">' + ic('lock', 12) + ' 完全版で探索者として登録・別名統合</span></span>';
+      }
+      var btns = c.characters.map(function (x) { return '<button class="mini-btn" data-action="alias-add" data-name="' + O.esc(sp) + '" data-cid="' + x.id + '" data-sid="' + sid + '">＋ ' + O.esc(x.name) + ' に統合</button>'; }).join('');
+      return '<span class="sp-chip un">' + O.esc(sp) + '<em>未登録</em>' + btns + '</span>';
+    }).join('');
+
+    var lines = msgs.map(function (x) {
+      var m = x.m; var idx = x.idx;
+      var pins = isPinned(c, sid, idx);
+      var rs = rollByMsg[idx] || [];
+      var tagLabel = { main: 'メイン', info: '情報', other: 'その他', system: 'システム' }[m.tag] || m.tag;
+      var bodyHtml = String(m.body).split('\n').map(function (line) {
+        var safe = O.esc(line);
+        if (/^\s*[（(]?\s*\d*\s*D\s*\d+/i.test(line.trim()) || /^[（(]?1D100/i.test(line.trim())) return '<span class="dice-line">' + safe + '</span>';
+        return safe;
+      }).join('<br>');
+      var badges = rs.map(function (r) { return outcomeBadge(r); }).join(' ');
+      var pinnable = m.tag === 'main' && m.body.trim().length >= 3;
+      var colorDot = m.color ? '<span class="dot-color" style="background:' + O.esc(m.color) + '"></span>' : '';
+      return '<div class="log-line tag-' + m.tag + (pins ? ' pinned' : '') + '" data-midx="' + idx + '">' +
+        '<div class="log-head">' +
+          '<span class="log-tag">' + tagLabel + '</span>' + colorDot +
+          '<span class="log-name">' + O.esc(m.name || 'KP') + '</span>' +
+          (badges ? '<span class="log-badges">' + badges + '</span>' : '') +
+          (pinnable ? '<button class="pin-btn' + (pins ? ' on' : '') + '" data-action="pin-toggle" data-sid="' + sid + '" data-midx="' + idx + '">' + ic('pin', 13) + (pins ? 'ピン留め済み' : 'ピン留め') + '</button>' : '') +
+        '</div>' +
+        '<div class="log-body' + (pinnable ? ' clickable' : '') + '"' + (pinnable ? ' data-action="pin-toggle" data-sid="' + sid + '" data-midx="' + idx + '"' : '') + '>' + bodyHtml + '</div>' +
+      '</div>';
+    }).join('');
+
+    var inner = '<div class="ses-modal-top">' +
+      '<div class="sm-meta"><span class="sm-no">第' + (si + 1) + '話</span><span>' + ic('clock', 13) + ' ' + O.esc(s.date || '日付未設定') + '</span><span>『' + O.esc(s.scenario || c.title) + '』</span>' + (s.sourceName ? '<span class="src">' + O.esc(s.sourceName) + '</span>' : '') + '</div>' +
+      '<div class="chips">' +
+        '<span class="chip">判定 ' + st.judgments + '</span><span class="chip ok">成功 ' + st.success + '</span>' +
+        (st.crit ? '<span class="chip crit">決定的成功 ' + st.crit + '</span>' : '') +
+        (st.fumble ? '<span class="chip bad">ファンブル ' + st.fumble + '</span>' : '') +
+        (s.messages.length ? '<span class="chip">発言 ' + s.messages.length + '</span>' : '') +
+        '<button class="mini-btn" data-action="session-edit" data-sid="' + sid + '">' + ic('edit', 13) + ' 日付・HP/SAN を編集</button>' +
+      '</div></div>';
+    inner += '<div class="speaker-row"><span class="sr-label">登場:</span>' + (speakerHtml || '<span class="muted">なし</span>') + '</div>';
+    inner += '<div class="log-toolbar">' +
+      '<div class="seg">' +
+        '<button class="seg-btn' + (filter === 'all' ? ' active' : '') + '" data-action="log-filter" data-filter="all">すべて</button>' +
+        '<button class="seg-btn' + (filter === 'main' ? ' active' : '') + '" data-action="log-filter" data-filter="main">発言</button>' +
+        '<button class="seg-btn' + (filter === 'dice' ? ' active' : '') + '" data-action="log-filter" data-filter="dice">ダイス</button>' +
+      '</div>' +
+      '<span class="lt-hint">' + ic('pin', 13) + ' 発言をクリックするとピン留めできます</span>' +
+      '<span class="lt-count">' + msgs.length + ' 行</span>' +
+    '</div>';
+    inner += '<div class="log-list">' + (lines || '<p class="muted">該当する行がありません。</p>') + '</div>';
+    return modalShell(inner, { title: O.esc(sessionDisplayTitle(s, si)), cls: 'modal-lg' });
+  }
+
+  function sessionEditModalHtml(c, sid) {
+    var si = c.sessions.findIndex(function (s) { return s.id === sid; });
+    var s = c.sessions[si];
+    if (!s) return '';
+    var html = '<div class="form-grid">' +
+      '<label class="fld"><span>タイトル</span><input class="field" data-field="ses.title" data-sid="' + sid + '" value="' + O.esc(s.title) + '"></label>' +
+      '<label class="fld"><span>日付</span><input class="field" type="date" data-field="ses.date" data-sid="' + sid + '" value="' + O.esc(s.date || '') + '"></label>' +
+      '<label class="fld"><span>シナリオ名</span><input class="field" data-field="ses.scenario" data-sid="' + sid + '" value="' + O.esc(s.scenario || '') + '"></label>' +
+      '<label class="fld full"><span>メモ（このセッションの感想・引継ぎ）</span><textarea class="field" rows="2" data-field="ses.memo" data-sid="' + sid + '">' + O.esc(s.memo || '') + '</textarea></label>' +
+    '</div>';
+    html += '<h3 class="form-sec">HP / SAN（セッション終了時）</h3>';
+    if (!c.characters.length) html += '<p class="muted">探索者が登録されていません。</p>';
+    c.characters.forEach(function (ch) {
+      var v = (s.hpSan && s.hpSan[ch.id]) || {};
+      var sug = O.sanSuggestionsForSession(s, ch);
+      html += '<div class="hs-row">' +
+        '<span class="hs-name">' + O.esc(ch.name) + '</span>' +
+        '<label class="fld inline"><span>HP</span><input class="field num" type="number" min="0" max="999" data-field="hpsan" data-sid="' + sid + '" data-cid="' + ch.id + '" data-key="hp" value="' + (v.hp == null ? '' : v.hp) + '" placeholder="' + (ch.hpMax || '—') + '"><em>/ ' + (ch.hpMax || '?') + '</em></label>' +
+        '<label class="fld inline"><span>SAN</span><input class="field num" type="number" min="0" max="999" data-field="hpsan" data-sid="' + sid + '" data-cid="' + ch.id + '" data-key="san" value="' + (v.san == null ? '' : v.san) + '" placeholder="' + (ch.sanMax || '—') + '"><em>/ ' + (ch.sanMax || '?') + '</em></label>' +
+      '</div>';
+      if (sug.length) {
+        html += '<div class="san-sug">';
+        sug.forEach(function (r) {
+          html += '<div class="san-sug-row"><span class="ss-badge ' + outcomeClass(r.outcome) + '">SANチェック ' + O.esc(r.label) + '</span>' +
+            '<span>' + O.esc(r.sanSuggestion.dice) + ' → <b>' + r.sanSuggestion.delta + '</b>（' + O.esc(r.sanSuggestion.basis) + '）</span>' +
+            '<button class="mini-btn accent" data-action="san-apply" data-sid="' + sid + '" data-rid="' + r.id + '" data-cid="' + ch.id + '"' + (r.sanApplied ? ' disabled' : '') + '>' + (r.sanApplied ? '反映済み' : '現在値に −' + Math.abs(r.sanSuggestion.delta) + ' を反映') + '</button></div>';
+        });
+        html += '<p class="san-note">※ ログの【記録】から自動入力された値には既に反映されている場合があります。必要に応じて調整してください。</p></div>';
+      }
+    });
+    html += '<p class="footnote">※ ログ内の「【記録】名前：SAN 61/65 HP 12/12」のような行からも自動で読み取ります。数値はいつでもこちらで手動修正できます。</p>';
+    html += '<div class="modal-actions"><button class="btn primary" data-action="modal-close">閉じる</button></div>';
+    return modalShell(html, { title: 'セッション情報を編集', cls: 'modal-md' });
+  }
+
+  function charEditModalHtml(c, cid) {
+    var ch = c.characters.find(function (x) { return x.id === cid; });
+    if (!ch) return '';
+    var html = '<div class="form-grid">' +
+      '<label class="fld"><span>探索者名</span><input class="field" data-field="char.name" data-cid="' + cid + '" value="' + O.esc(ch.name) + '"></label>' +
+      '<label class="fld"><span>職業</span><input class="field" data-field="char.occupation" data-cid="' + cid + '" value="' + O.esc(ch.occupation) + '" placeholder="例：新聞記者"></label>' +
+      '<label class="fld"><span>PL 名</span><input class="field" data-field="char.player" data-cid="' + cid + '" value="' + O.esc(ch.player) + '"></label>' +
+      '<label class="fld full"><span>別名（1行に1つ、またはカンマ区切り。表記ゆれ・PL名義を統合）</span><textarea class="field" rows="2" data-change="char-aliases" data-cid="' + cid + '" placeholder="例：ナギ、篠宮ナギ">' + O.esc((ch.aliases || []).join('\n')) + '</textarea></label>' +
+      '<label class="fld"><span>HP 最大</span><input class="field num" type="number" data-field="char.hpMax" data-cid="' + cid + '" value="' + (ch.hpMax == null ? '' : ch.hpMax) + '"></label>' +
+      '<label class="fld"><span>SAN 最大</span><input class="field num" type="number" data-field="char.sanMax" data-cid="' + cid + '" value="' + (ch.sanMax == null ? '' : ch.sanMax) + '"></label>' +
+      '<label class="fld full"><span>メモ</span><textarea class="field" rows="2" data-field="char.memo" data-cid="' + cid + '">' + O.esc(ch.memo || '') + '</textarea></label>' +
+    '</div>';
+    html += '<div class="modal-actions">' +
+      '<button class="btn ghost danger-text" data-action="char-del" data-cid="' + cid + '">この探索者を削除</button>' +
+      '<button class="btn primary" data-action="modal-close">閉じる</button></div>';
+    return modalShell(html, { title: '探索者の情報を編集', cls: 'modal-md' });
+  }
+
+  /* =====================================================================
+     レンダリング本体
+     ===================================================================== */
+  function render() {
+    var app = $('#app');
+    if (!app) return;
+    if (!state.campaigns.length) state = blankState();
+    if (!camp()) { state.activeCampaignId = state.campaigns[0].id; }
+    if (!IS_FULL) state.theme = 'light';
+    var c = camp();
+    app.setAttribute('data-theme', themeKey());
+    var body = '';
+    if (ui.tab === 'timeline') body = timelineTabHtml(c);
+    else if (ui.tab === 'stats') body = statsTabHtml(c);
+    else if (ui.tab === 'growth') body = growthTabHtml(c);
+    else if (ui.tab === 'cards') body = cardsTabHtml(c);
+    app.innerHTML = topbarHtml() +
+      '<div class="layout">' + sidebarHtml(c) +
+        '<main class="main">' + tabsHtml(c) + '<div class="tab-body" role="tabpanel">' + body + '</div></main>' +
+      '</div>' +
+      '<div id="modal-root">' + modalHtml() + '</div>' +
+      '<div id="toast-root"></div>';
+    // hidden file inputs (outside #app to avoid being replaced while picker open)
+    if (ui.tab === 'cards') drawCardPreview();
+    saveState();
+  }
+
+  /* =====================================================================
+     イベント処理
+     ===================================================================== */
+  function downloadCard() {
+    var type = IS_FULL ? ui.cardType : 'profile';
+    var canvas = $('#card-preview');
+    if (!canvas) { toast('先にログを取り込んでください'); return; }
+    var c = camp();
+    var name = 'campaign-omoide-' + (type === 'timeline' ? 'timeline' : 'profile') + '-' + shortDate() + '.png';
+    function saveBlob(blob) {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a'); a.href = url; a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+      toast('PNG カードを書き出しました（1080×1350）');
+    }
+    if (canvas.toBlob) canvas.toBlob(saveBlob, 'image/png');
+    else {
+      var data = canvas.toDataURL('image/png');
+      var a2 = document.createElement('a'); a2.href = data; a2.download = name; document.body.appendChild(a2); a2.click(); a2.remove();
+    }
+  }
+
+  function exportCardDataURL(type, charId, themeOverride) {
+    var c = camp();
+    var canvas = document.createElement('canvas');
+    var model = buildCardModel(type, charId || cardCharId(c));
+    if (themeOverride) model.theme = themeOverride;
+    model.edition = O.EDITION;
+    if (type === 'timeline') O.renderTimelineCard(canvas, model);
+    else O.renderProfileCard(canvas, model);
+    return canvas.toDataURL('image/png');
+  }
+
+  var confirmHandler = null;
+  function askConfirm(title, text, okLabel, fn) {
+    ui.modal = { type: 'confirm', title: title, text: text, okLabel: okLabel };
+    confirmHandler = fn;
+    render();
+  }
+
+  document.addEventListener('click', function (ev) {
+    var app = $('#app');
+    if (!app) return;
+    var el = ev.target.closest ? ev.target.closest('[data-action]') : null;
+    if (!el || !app.contains(el)) return;
+    var action = el.getAttribute('data-action');
+    var c = camp();
+    if (action === 'overlay' && ev.target !== el) return;
+    switch (action) {
+      case 'overlay': ui.modal = null; render(); break;
+      case 'modal-close': ui.modal = null; render(); break;
+      case 'tab':
+        ui.tab = el.getAttribute('data-tab'); ui.modal = null; render(); window.scrollTo(0, 0); break;
+      case 'sample': loadSample(); break;
+      case 'pick-log': {
+        var fi = $('#file-log');
+        if (fi) { fi.value = ''; fi.click(); }
+        break;
+      }
+      case 'backup':
+        if (!IS_FULL) { openUpgrade('JSON バックアップ・復元'); break; }
+        downloadText('campaign-omoide-backup-' + shortDate() + '.json', JSON.stringify({ app: 'campaign-omoide', v: 1, exportedAt: new Date().toISOString(), state: state }, null, 2), 'application/json');
+        toast('JSON バックアップを書き出しました');
+        break;
+      case 'import-json': {
+        var fj = $('#file-json');
+        if (fj) { fj.value = ''; fj.click(); }
+        break;
+      }
+      case 'theme':
+        if (!IS_FULL) { openUpgrade('テーマ変更（全4種）'); break; }
+        ui.modal = { type: 'theme' }; render(); break;
+      case 'theme-set': {
+        if (!IS_FULL) { openUpgrade('テーマ変更（全4種）'); break; }
+        state.theme = el.getAttribute('data-theme-key');
+        if (ui.modal && ui.modal.type === 'theme') ui.modal = null;
+        saveState(); render();
+        break;
+      }
+      case 'upgrade': openUpgrade(''); break;
+      case 'campaign-add':
+        if (!IS_FULL && state.campaigns.length >= LIMIT_CP) { openUpgrade('複数キャンペーンの管理'); break; }
+        var nc = blankCampaign('新しいキャンペーン ' + (state.campaigns.length + 1));
+        state.campaigns.push(nc); state.activeCampaignId = nc.id;
+        ui.tab = 'timeline'; saveState(); render();
+        toast('新しいキャンペーンを作成しました。名前を入れてください');
+        break;
+      case 'char-add':
+        if (!IS_FULL && c.characters.length >= LIMIT_CHAR) { openUpgrade('探索者の追加（無制限）'); break; }
+        var nch = newCharacter('探索者 ' + (c.characters.length + 1));
+        c.characters.push(nch); saveState(); render();
+        ui.modal = { type: 'charEdit', cid: nch.id }; render();
+        break;
+      case 'char-add-name': {
+        if (!IS_FULL) { openUpgrade('探索者の追加（無制限）'); break; }
+        var nm = el.getAttribute('data-name');
+        if (c.characters.some(function (x) { return O.matchesCharacter(x, nm); })) { toast('すでに登録されています'); break; }
+        c.characters.push(newCharacter(nm)); saveState(); render();
+        toast('「' + nm + '」を探索者として登録しました');
+        break;
+      }
+      case 'alias-add': {
+        var an = el.getAttribute('data-name'); var acid = el.getAttribute('data-cid');
+        var ach = c.characters.find(function (x) { return x.id === acid; });
+        if (ach && !O.matchesCharacter(ach, an)) {
+          ach.aliases = ach.aliases || [];
+          ach.aliases.push(an);
+          saveState(); render();
+          toast('「' + an + '」を ' + ach.name + ' の別名に統合しました');
+        }
+        break;
+      }
+      case 'char-edit': ui.modal = { type: 'charEdit', cid: el.getAttribute('data-cid') }; render(); break;
+      case 'char-del': {
+        var dcid = el.getAttribute('data-cid');
+        var dch = c.characters.find(function (x) { return x.id === dcid; });
+        askConfirm('探索者を削除', '「' + (dch ? dch.name : '') + '」をキャンペーンから削除します。ログは残ります。', '削除する', function () {
+          c.characters = c.characters.filter(function (x) { return x.id !== dcid; });
+          c.sessions.forEach(function (s) { if (s.hpSan) delete s.hpSan[dcid]; });
+          ui.modal = null; saveState(); render();
+        });
+        break;
+      }
+      case 'session-open': ui.modal = { type: 'session', sid: el.getAttribute('data-sid') }; ui.sessionFilter = 'all'; render(); break;
+      case 'session-edit': ui.modal = { type: 'sessionEdit', sid: el.getAttribute('data-sid') }; render(); break;
+      case 'session-del': {
+        var dsid = el.getAttribute('data-sid');
+        var dsi = c.sessions.findIndex(function (s) { return s.id === dsid; });
+        askConfirm('セッションを削除', '第' + (dsi + 1) + '話のログと集計を削除します。この操作は元に戻せません。', '削除する', function () {
+          c.sessions = c.sessions.filter(function (s) { return s.id !== dsid; });
+          c.pins = c.pins.filter(function (p) { return p.sessionId !== dsid; });
+          renumber(c); ui.modal = null; saveState(); render();
+        });
+        break;
+      }
+      case 'session-up': case 'session-down': {
+        var msid = el.getAttribute('data-sid');
+        var mi = c.sessions.findIndex(function (s) { return s.id === msid; });
+        var ni = action === 'session-up' ? mi - 1 : mi + 1;
+        if (ni >= 0 && ni < c.sessions.length) {
+          var tmp = c.sessions[mi]; c.sessions[mi] = c.sessions[ni]; c.sessions[ni] = tmp;
+          renumber(c); saveState(); render();
+        }
+        break;
+      }
+      case 'pin-toggle': {
+        ev.stopPropagation();
+        togglePin(el.getAttribute('data-sid'), Number(el.getAttribute('data-midx')));
+        render();
+        break;
+      }
+      case 'log-filter': ui.sessionFilter = el.getAttribute('data-filter'); render(); break;
+      case 'san-apply': {
+        var asid = el.getAttribute('data-sid'), arid = el.getAttribute('data-rid'), acid2 = el.getAttribute('data-cid');
+        var ases = c.sessions.find(function (s) { return s.id === asid; });
+        var ach2 = c.characters.find(function (x) { return x.id === acid2; });
+        var aroll = ases && (ases.rolls || []).find(function (r) { return r.id === arid; });
+        if (ases && aroll && aroll.sanSuggestion) {
+          if (!ases.hpSan) ases.hpSan = {};
+          var cur = ases.hpSan[acid2] || { hp: null, san: null };
+          var base = cur.san != null ? cur.san : (ach2.sanMax != null ? ach2.sanMax : (cur.san || 0));
+          cur.san = Math.max(0, base + aroll.sanSuggestion.delta);
+          ases.hpSan[acid2] = cur;
+          aroll.sanApplied = true;
+          saveState(); render();
+          toast('SAN を ' + cur.san + ' に更新しました');
+        }
+        break;
+      }
+      case 'growth-csv':
+        if (!IS_FULL) { openUpgrade('成長チェックの CSV 書き出し'); break; }
+        var gcid = ui.growthChar && c.characters.some(function (x) { return x.id === ui.growthChar; }) ? ui.growthChar : (c.characters[0] && c.characters[0].id);
+        var gch = c.characters.find(function (x) { return x.id === gcid; });
+        if (!gch) { toast('探索者がいません'); break; }
+        downloadText('growth-check-' + gch.name + '-' + shortDate() + '.csv', O.growthCsv(c, gch, ui.growthFilter), 'text/csv;charset=utf-8');
+        toast('成長チェック CSV を書き出しました');
+        break;
+      case 'stats-csv': {
+        if (!IS_FULL) { openUpgrade('統計 CSV 書き出し'); break; }
+        var scid = ui.statsChar && c.characters.some(function (x) { return x.id === ui.statsChar; }) ? ui.statsChar : (c.characters[0] && c.characters[0].id);
+        var sch = c.characters.find(function (x) { return x.id === scid; });
+        if (!sch) { toast('探索者がいません'); break; }
+        downloadText('dice-stats-' + sch.name + '-' + shortDate() + '.csv', O.statsCsv(c, sch), 'text/csv;charset=utf-8');
+        toast('統計 CSV を書き出しました');
+        break;
+      }
+      case 'card-type': {
+        var tp = el.getAttribute('data-type');
+        if (tp === 'timeline' && !IS_FULL) { openUpgrade('キャンペーン年表カード PNG'); break; }
+        ui.cardType = tp; render(); break;
+      }
+      case 'card-download':
+        if (!IS_FULL && ui.cardType === 'timeline') { openUpgrade('キャンペーン年表カード PNG'); break; }
+        downloadCard(); break;
+      case 'confirm-ok':
+        if (confirmHandler) { var fn = confirmHandler; confirmHandler = null; fn(); }
+        break;
+      default: break;
+    }
+  });
+
+  document.addEventListener('change', function (ev) {
+    var app = $('#app');
+    if (!app || !app.contains(ev.target)) return;
+    var el = ev.target;
+    var kind = el.getAttribute('data-change');
+    var c = camp();
+    if (kind === 'campaign-select') {
+      state.activeCampaignId = el.value; ui.modal = null; ui.growthChar = null; ui.statsChar = null; ui.cardChar = null; ui.growthFilter = 'all'; saveState(); render(); return;
+    }
+    if (kind === 'stats-char') { ui.statsChar = el.value; render(); return; }
+    if (kind === 'growth-char') { ui.growthChar = el.value; render(); return; }
+    if (kind === 'growth-filter') { ui.growthFilter = el.value; render(); return; }
+    if (kind === 'card-char') { ui.cardChar = el.value; render(); return; }
+    if (kind === 'growth-check') {
+      if (!IS_FULL) { openUpgrade('成長チェックの保存'); return; }
+      var cid = el.getAttribute('data-cid'); var key = el.getAttribute('data-key'); var ck = el.getAttribute('data-checkkey');
+      var ch = c.characters.find(function (x) { return x.id === cid; });
+      if (ch) {
+        ch.growthChecks = ch.growthChecks || {};
+        ch.growthChecks[ck] = ch.growthChecks[ck] || {};
+        if (el.checked) ch.growthChecks[ck][key] = true; else delete ch.growthChecks[ck][key];
+        saveState(); render();
+      }
+      return;
+    }
+    if (kind === 'char-aliases') {
+      var acid = el.getAttribute('data-cid');
+      var ach = c.characters.find(function (x) { return x.id === acid; });
+      if (ach) {
+        ach.aliases = el.value.split(/[\n,，、]/).map(function (s) { return s.trim(); }).filter(Boolean);
+        saveState();
+        toast('別名を更新しました');
+        render();
+      }
+      return;
+    }
+  });
+
+  document.addEventListener('input', function (ev) {
+    var app = $('#app');
+    if (!app || !app.contains(ev.target)) return;
+    var el = ev.target;
+    var field = el.getAttribute('data-field');
+    if (!field) return;
+    var c = camp();
+    if (field === 'cp.title') { c.title = el.value; saveState(); return; }
+    if (field === 'cp.system') { c.system = el.value; saveState(); return; }
+    if (field === 'cp.keeper') { c.keeper = el.value; saveState(); return; }
+    if (field === 'cp.memo') { c.memo = el.value; saveState(); return; }
+    if (field.indexOf('ses.') === 0) {
+      var sid = el.getAttribute('data-sid');
+      var s = c.sessions.find(function (x) { return x.id === sid; });
+      if (s) { s[field.slice(4)] = el.value; saveState(); }
+      return;
+    }
+    if (field === 'hpsan') {
+      var hsid = el.getAttribute('data-sid'), hcid = el.getAttribute('data-cid'), hkey = el.getAttribute('data-key');
+      var hs = c.sessions.find(function (x) { return x.id === hsid; });
+      var hch = c.characters.find(function (x) { return x.id === hcid; });
+      if (hs) {
+        if (!hs.hpSan) hs.hpSan = {};
+        if (!hs.hpSan[hcid]) hs.hpSan[hcid] = { hp: null, san: null };
+        var num = el.value === '' ? null : Number(el.value);
+        hs.hpSan[hcid][hkey] = num;
+        if (num != null && hch) {
+          if (hkey === 'hp' && (hch.hpMax == null || num > hch.hpMax)) hch.hpMax = num;
+          if (hkey === 'san' && (hch.sanMax == null || num > hch.sanMax)) hch.sanMax = num;
+        }
+        saveState();
+      }
+      return;
+    }
+    if (field.indexOf('char.') === 0) {
+      var ccid = el.getAttribute('data-cid');
+      var ch = c.characters.find(function (x) { return x.id === ccid; });
+      if (ch) {
+        var k = field.slice(5);
+        if (k === 'hpMax' || k === 'sanMax') ch[k] = el.value === '' ? null : Number(el.value);
+        else ch[k] = el.value;
+        saveState();
+      }
+      return;
+    }
+  });
+
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && ui.modal) { ui.modal = null; render(); }
+  });
+
+  function processJsonFile(file) {
+    file.text().then(function (txt) {
+      try {
+        var data = JSON.parse(txt);
+        var s = data && data.state ? data.state : data;
+        if (!s || !Array.isArray(s.campaigns)) throw new Error('形式が違います');
+        state = s;
+        if (!state.campaigns.length) state = blankState();
+        if (!state.campaigns.some(function (c) { return c.id === state.activeCampaignId; })) state.activeCampaignId = state.campaigns[0].id;
+        if (!O.THEMES[state.theme]) state.theme = 'light';
+        saveNow(); render();
+        toast('JSON バックアップを復元しました');
+      } catch (e) {
+        toast('復元できませんでした：' + (e && e.message ? e.message : e));
+      }
+    });
+  }
+
+  /* =====================================================================
+     初期化
+     ===================================================================== */
+  function init() {
+    // 隠し input は #app の外に置く（ファイル選択中に再描画しても消えないように）
+    var fi = document.createElement('input');
+    fi.type = 'file'; fi.id = 'file-log'; fi.accept = '.html,.htm,.txt'; fi.multiple = true; fi.style.display = 'none';
+    fi.addEventListener('change', function () { handleLogFiles(fi.files); });
+    document.body.appendChild(fi);
+    var fj = document.createElement('input');
+    fj.type = 'file'; fj.id = 'file-json'; fj.accept = '.json,application/json'; fj.style.display = 'none';
+    fj.addEventListener('change', function () { if (fj.files && fj.files[0]) processJsonFile(fj.files[0]); });
+    document.body.appendChild(fj);
+
+    state = loadState();
+    if (!IS_FULL) state.theme = 'light';
+    render();
+
+    window.__omoide = {
+      edition: O.EDITION,
+      getState: function () { return state; },
+      getUi: function () { return ui; },
+      setUi: function (patch) { Object.assign(ui, patch); render(); },
+      render: render,
+      saveNow: saveNow,
+      loadSample: loadSample,
+      importLogText: importLogText,
+      handleLogFiles: handleLogFiles,
+      togglePin: togglePin,
+      buildCardModel: buildCardModel,
+      exportCardDataURL: exportCardDataURL,
+      downloadCard: downloadCard,
+      openUpgrade: openUpgrade,
+      reset: function () { state = blankState(); saveNow(); render(); }
+    };
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+</body>
+</html>

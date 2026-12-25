@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZM87JR21ND"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZM87JR21ND');
+</script>
+<title>ユキオ｜TRPG・配信者向けツール 無料Web体験版</title>
+<meta name="description" content="ココフォリアのログを年表・成長カードにする「キャンペーン思い出帳」、シナリオ原稿から配布物一式をつくる「シナリオ配布セット」、週間スケジュール表PNGと告知文の「配信スケジュール→告知ワンストップ」。3つのツールを、インストール不要の無料Web体験版でブラウザですぐお試しください。">
+<meta name="robots" content="index, follow">
+<meta name="naver-site-verification" content="375f9519626988cdb8a08de8fa53bc2d565f07ec" />
+<meta name="theme-color" content="#0f172a">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://yukio34294-dot.github.io/booth-tools/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="ユキオ｜TRPG・配信者向けツール">
+<meta property="og:title" content="ユキオ｜TRPG・配信者向けツール 無料Web体験版">
+<meta property="og:description" content="ココフォリアのログ整理・シナリオ配布物づくり・配信スケジュール表と告知文。3つのツールをインストール不要の無料Web体験版でブラウザですぐお試し。">
+<meta property="og:url" content="https://yukio34294-dot.github.io/booth-tools/">
+<meta property="og:image" content="https://yukio34294-dot.github.io/booth-tools/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ユキオ｜TRPG・配信者向けツール 無料Web体験版">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ユキオ｜TRPG・配信者向けツール 無料Web体験版">
+<meta name="twitter:description" content="ココフォリアのログ整理・シナリオ配布物づくり・配信スケジュール表と告知文。まずは無料のWeb体験版をブラウザで。">
+<meta name="twitter:image" content="https://yukio34294-dot.github.io/booth-tools/assets/og-image.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "ユキオ｜TRPG・配信者向けツール 無料Web体験版",
+      "url": "https://yukio34294-dot.github.io/booth-tools/",
+      "inLanguage": "ja"
+    },
+    {
+      "@type": "ItemList",
+      "name": "無料Web体験版ツール",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "WebApplication",
+            "name": "キャンペーン思い出帳 無料体験版",
+            "url": "https://yukio34294-dot.github.io/booth-tools/omoide/",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Web browser",
+            "inLanguage": "ja",
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "WebApplication",
+            "name": "シナリオ配布セット 無料体験版",
+            "url": "https://yukio34294-dot.github.io/booth-tools/haifu/",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Web browser",
+            "inLanguage": "ja",
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "WebApplication",
+            "name": "配信スケジュール→告知ワンストップ 無料体験版",
+            "url": "https://yukio34294-dot.github.io/booth-tools/stream-schedule/",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Web browser",
+            "inLanguage": "ja",
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" }
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+:root {
+  --navy-950: #080f1c;
+  --navy-900: #0f172a;
+  --navy-800: #1e293b;
+  --navy-700: #334155;
+  --slate-600: #475569;
+  --slate-500: #64748b;
+  --slate-400: #94a3b8;
+  --slate-300: #cbd5e1;
+  --line: #e2e8f0;
+  --line-strong: #cbd5e1;
+  --bg: #f3f6fa;
+  --panel: #ffffff;
+  --cyan-600: #0284c7;
+  --cyan-500: #0ea5e9;
+  --cyan-400: #22d3ee;
+  --cyan-100: #e0f2fe;
+  --coral-600: #d94b30;
+  --coral-500: #ef5f41;
+  --coral-400: #fb8a72;
+  --coral-100: #fee9e3;
+  --radius: 22px;
+  --shadow: 0 12px 34px rgba(15, 23, 42, 0.08), 0 2px 8px rgba(15, 23, 42, 0.05);
+  --shadow-lg: 0 28px 70px rgba(2, 6, 23, 0.4);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic UI", "Yu Gothic", "Meiryo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--navy-900);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img { max-width: 100%; height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--cyan-400); outline-offset: 3px; border-radius: 6px; }
+.container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+section[id], article[id], aside[id] { scroll-margin-top: 76px; }
+
+/* ------------------------------------------------------------------ header */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(15, 23, 42, 0.94);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  -webkit-backdrop-filter: saturate(140%) blur(10px);
+  backdrop-filter: saturate(140%) blur(10px);
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; }
+.brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; color: #f8fafc; min-width: 0; }
+.brand-mark {
+  width: 34px; height: 34px; flex: none; border-radius: 10px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, var(--cyan-400), var(--cyan-500));
+  color: #04131f; font-weight: 900; font-size: 16px; letter-spacing: -0.04em;
+  box-shadow: 0 6px 16px rgba(34, 211, 238, 0.3);
+}
+.brand-text { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+.brand-text strong { font-size: 15px; font-weight: 800; letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-text small { font-size: 10.5px; color: var(--slate-400); letter-spacing: 0.12em; font-weight: 600; white-space: nowrap; }
+.site-nav { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; }
+.site-nav a {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 7px 12px; border-radius: 9px;
+  color: #e2e8f0; text-decoration: none; font-size: 13.5px; font-weight: 700; white-space: nowrap;
+}
+.site-nav a:hover { background: rgba(148, 163, 184, 0.16); color: #ffffff; }
+.site-nav a.nav-cta { background: linear-gradient(135deg, var(--cyan-500), var(--cyan-400)); color: #04131f; font-weight: 800; }
+.site-nav a.nav-cta:hover { filter: brightness(1.05); background: linear-gradient(135deg, var(--cyan-500), var(--cyan-400)); }
+@media (max-width: 640px) {
+  .site-nav a:not(.nav-cta) { display: none; }
+  .brand-text small { display: none; }
+}
+
+/* -------------------------------------------------------------------- hero */
+.hero {
+  position: relative; overflow: hidden;
+  background:
+    radial-gradient(760px 420px at 88% -10%, rgba(34, 211, 238, 0.24), rgba(34, 211, 238, 0) 62%),
+    radial-gradient(620px 420px at 0% 110%, rgba(14, 165, 233, 0.16), rgba(14, 165, 233, 0) 60%),
+    linear-gradient(150deg, var(--navy-950) 0%, var(--navy-900) 46%, #16263e 100%);
+  color: #f1f5f9;
+  padding: 64px 0 68px;
+}
+.hero::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.5;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+  background-size: 26px 26px;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.55), transparent 70%);
+  mask-image: linear-gradient(180deg, rgba(0,0,0,0.55), transparent 70%);
+}
+.hero-inner { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 48px; align-items: center; }
+.eyebrow-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin: 0 0 18px; padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(14, 165, 233, 0.14);
+  border: 1px solid rgba(34, 211, 238, 0.45);
+  color: #a5f3fc; font-size: 12.5px; font-weight: 800; letter-spacing: 0.06em;
+}
+.eyebrow-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan-400); box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.2); }
+.hero h1 {
+  margin: 0 0 18px;
+  font-size: clamp(23px, 3.2vw, 39px);
+  line-height: 1.38; font-weight: 900; letter-spacing: 0.005em;
+  color: #ffffff;
+  word-break: keep-all;
+}
+.hero h1 .accent {
+  background: linear-gradient(100deg, #67e8f9, #22d3ee 55%, #38bdf8);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero-lead { margin: 0 0 26px; max-width: 33em; font-size: 16.5px; color: #cbd5e1; }
+.hero-lead strong { color: #e0f2fe; font-weight: 800; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  padding: 12px 20px; border-radius: 12px; border: 1px solid transparent;
+  font-size: 14.5px; font-weight: 800; line-height: 1.35; text-decoration: none; text-align: center;
+  cursor: pointer; transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+  font-family: inherit;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn-lg { padding: 15px 24px; font-size: 15.5px; border-radius: 14px; }
+.btn-primary {
+  background: linear-gradient(135deg, var(--cyan-500), var(--cyan-400));
+  color: #04131f; box-shadow: 0 12px 26px rgba(14, 165, 233, 0.32);
+}
+.btn-primary:hover { box-shadow: 0 16px 32px rgba(14, 165, 233, 0.42); }
+.btn-coral {
+  background: linear-gradient(135deg, var(--coral-500), var(--coral-400));
+  color: #2a0d06; box-shadow: 0 10px 24px rgba(239, 95, 65, 0.26);
+}
+.btn-coral:hover { box-shadow: 0 14px 30px rgba(239, 95, 65, 0.36); }
+.btn-ghost-dark {
+  background: rgba(255, 255, 255, 0.06); color: #f1f5f9; border-color: rgba(148, 163, 184, 0.5);
+}
+.btn-ghost-dark:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(203, 213, 225, 0.8); }
+.btn-ghost {
+  background: #ffffff; color: var(--navy-800); border-color: var(--line-strong);
+}
+.btn-ghost:hover { border-color: var(--cyan-500); color: var(--cyan-600); background: #f8fbff; }
+.btn .arrow { font-size: 0.9em; opacity: 0.8; }
+
+.trust-note {
+  display: flex; align-items: flex-start; gap: 9px;
+  margin: 0; padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.5);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  font-size: 12.8px; color: #cbd5e1; line-height: 1.6;
+}
+.trust-note .lock { flex: none; margin-top: 1px; color: var(--cyan-400); }
+.trust-note .note-text { word-break: keep-all; }
+.hero-points { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+.hero-points li {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 11px; border-radius: 999px;
+  background: rgba(148, 163, 184, 0.12);
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  font-size: 12px; font-weight: 700; color: #dbe7f3; white-space: nowrap;
+}
+.hero-points li b { color: var(--cyan-400); }
+
+.hero-art { position: relative; aspect-ratio: 1 / 0.98; width: 100%; max-width: 540px; margin-left: auto; }
+.hero-art .shot {
+  position: absolute; margin: 0; border-radius: 18px; overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.34);
+  background: var(--navy-900);
+  box-shadow: var(--shadow-lg);
+}
+.hero-art .shot img { display: block; width: 100%; height: auto; }
+.hero-art .shot-main { width: 66%; top: 0; left: 17%; z-index: 2; }
+.hero-art .shot-left { width: 46%; bottom: 0; left: 0; z-index: 3; transform: rotate(-4deg); }
+.hero-art .shot-right { width: 46%; bottom: 2%; right: 0; z-index: 4; transform: rotate(4deg); }
+
+@media (max-width: 900px) {
+  .hero { padding: 44px 0 52px; }
+  .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+  .hero-art { max-width: 380px; margin: 0 auto; }
+  .hero h1 { word-break: normal; }
+  .trust-note .note-text { word-break: normal; }
+}
+@media (max-width: 520px) {
+  .hero-actions .btn { padding: 13px 16px; font-size: 14px; }
+}
+
+/* ------------------------------------------------------------------- tools */
+.tools { padding: 72px 0 56px; }
+.section-head { max-width: 760px; margin: 0 auto 42px; text-align: center; }
+.kicker {
+  margin: 0 0 8px; color: var(--cyan-600); font-size: 12.5px; font-weight: 800;
+  letter-spacing: 0.14em; text-transform: uppercase;
+}
+.section-head h2 { margin: 0 0 12px; font-size: clamp(19px, 3.1vw, 34px); line-height: 1.4; font-weight: 900; letter-spacing: 0.005em; word-break: keep-all; }
+.section-head p { margin: 0; color: var(--slate-600); font-size: 15px; }
+
+.tool-card {
+  display: grid; grid-template-columns: minmax(240px, 350px) minmax(0, 1fr);
+  gap: 34px; align-items: center;
+  margin: 0 0 26px; padding: 28px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.tool-media { position: relative; align-self: start; }
+.tool-media img { display: block; width: 100%; border-radius: 16px; border: 1px solid var(--line); background: var(--navy-900); }
+.tool-no {
+  position: absolute; top: -12px; left: -12px;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 46px; height: 46px; border-radius: 14px;
+  background: linear-gradient(135deg, var(--navy-800), var(--navy-900));
+  color: var(--cyan-400); font-size: 17px; font-weight: 900; letter-spacing: 0.02em;
+  border: 1px solid rgba(34, 211, 238, 0.4);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+}
+.tool-body .cat { margin: 0 0 6px; color: var(--cyan-600); font-size: 12px; font-weight: 800; letter-spacing: 0.1em; }
+.tool-body h3 { margin: 0 0 6px; font-size: clamp(21px, 2.3vw, 27px); line-height: 1.4; font-weight: 900; }
+.badge {
+  display: inline-block; vertical-align: middle; margin-left: 6px;
+  padding: 2px 9px; border-radius: 999px;
+  background: var(--cyan-100); color: #075985;
+  font-size: 11.5px; font-weight: 800; letter-spacing: 0.02em; white-space: nowrap;
+}
+.tool-body .catch { margin: 0 0 8px; color: var(--navy-700); font-size: 16px; font-weight: 800; line-height: 1.55; }
+.tool-body .desc { margin: 0 0 14px; color: var(--slate-600); font-size: 14px; line-height: 1.75; }
+.feature-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 18px; margin: 0 0 14px; padding: 0; list-style: none; }
+.feature-list li { position: relative; padding-left: 21px; font-size: 13.3px; color: var(--navy-800); line-height: 1.6; }
+.feature-list li::before {
+  content: "✓"; position: absolute; left: 0; top: 0;
+  color: var(--cyan-600); font-weight: 900; font-size: 13px;
+}
+.limit-note {
+  display: inline-flex; align-items: flex-start; gap: 7px;
+  margin: 0 0 16px; padding: 8px 12px; border-radius: 10px;
+  background: #f1f5f9; border: 1px solid var(--line);
+  color: var(--slate-600); font-size: 12.3px; line-height: 1.6;
+}
+.limit-note b { color: var(--navy-800); }
+.limit-note .limit-ico { flex: none; margin-top: 2px; color: var(--cyan-600); }
+.cta-row { display: flex; flex-wrap: wrap; gap: 9px; align-items: stretch; }
+.cta-row .btn { font-size: 13.5px; padding: 11px 16px; }
+.set-link {
+  margin: 13px 0 0; padding-top: 12px; border-top: 1px dashed var(--line);
+  font-size: 13px; color: var(--slate-600);
+}
+.set-link a { color: var(--coral-600); font-weight: 800; text-decoration: none; border-bottom: 1px solid rgba(239, 95, 65, 0.35); }
+.set-link a:hover { color: var(--coral-500); border-bottom-color: var(--coral-500); }
+
+/* ------------------------------------------------------------ bundle banner */
+.bundle-banner {
+  display: grid; grid-template-columns: 116px minmax(0, 1fr) auto; gap: 22px; align-items: center;
+  margin: 4px 0 26px; padding: 22px 26px;
+  border-radius: var(--radius);
+  color: #f1f5f9;
+  background:
+    radial-gradient(480px 200px at 100% 0%, rgba(239, 95, 65, 0.28), rgba(239, 95, 65, 0) 70%),
+    linear-gradient(140deg, var(--navy-900), #1b3050);
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  box-shadow: 0 18px 44px rgba(15, 23, 42, 0.22);
+}
+.bundle-banner img { display: block; width: 116px; height: 116px; border-radius: 14px; border: 1px solid rgba(148, 163, 184, 0.35); }
+.bundle-banner .b-kicker { margin: 0 0 4px; color: var(--coral-400); font-size: 11.5px; font-weight: 800; letter-spacing: 0.12em; }
+.bundle-banner h3 { margin: 0 0 4px; font-size: 19px; line-height: 1.45; font-weight: 900; }
+.bundle-banner p { margin: 0; color: #cbd5e1; font-size: 13px; }
+.bundle-banner p b { color: #ffffff; }
+.bundle-price { margin-top: 3px; font-size: 13px; color: #cbd5e1; }
+.bundle-price .was { text-decoration: line-through; opacity: 0.75; margin-right: 6px; }
+.bundle-price .now { color: #ffffff; font-size: 21px; font-weight: 900; letter-spacing: 0.01em; }
+.bundle-price .off { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: rgba(239, 95, 65, 0.24); border: 1px solid rgba(251, 138, 114, 0.55); color: #ffc4b6; font-weight: 800; font-size: 12px; }
+.bundle-banner .btn { white-space: nowrap; }
+@media (max-width: 860px) {
+  .tool-card { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 22px; }
+  .tool-media { max-width: 420px; margin: 0 auto; width: 100%; }
+  .bundle-banner { grid-template-columns: 84px minmax(0, 1fr); }
+  .bundle-banner img { width: 84px; height: 84px; }
+  .bundle-banner .btn { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .feature-list { grid-template-columns: minmax(0, 1fr); }
+  .cta-row .btn { width: 100%; font-size: 12.8px; padding: 11px 10px; }
+  .tool-card { padding: 18px; }
+  .bundle-banner { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 20px 18px; }
+  .bundle-banner img { width: 76px; height: 76px; }
+  .bundle-banner h3 { font-size: 17px; }
+  .bundle-banner .btn { width: 100%; }
+  .privacy-text h2 { font-size: 18px; }
+}
+
+/* ----------------------------------------------------------------- compare */
+.compare { padding: 56px 0 20px; }
+.table-scroll { overflow-x: auto; border-radius: 18px; border: 1px solid var(--line); background: var(--panel); box-shadow: var(--shadow); }
+.scroll-hint { display: none; margin: 0 0 8px; text-align: center; font-size: 12px; color: var(--slate-500); }
+@media (max-width: 860px) { .scroll-hint { display: block; } }
+.compare-table { width: 100%; min-width: 780px; border-collapse: collapse; font-size: 13.4px; }
+.compare-table caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.compare-table th, .compare-table td { padding: 14px 18px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); line-height: 1.65; }
+.compare-table thead th { background: var(--navy-900); color: #f8fafc; font-size: 13px; font-weight: 800; letter-spacing: 0.03em; border-bottom: none; }
+.compare-table thead th:first-child { border-radius: 0; }
+.compare-table tbody th { width: 210px; color: var(--navy-900); font-weight: 800; }
+.compare-table tbody th small { display: block; color: var(--slate-500); font-weight: 600; font-size: 11.5px; margin-top: 2px; }
+.compare-table td.free { width: 33%; color: var(--slate-600); }
+.compare-table td.full { width: 33%; color: var(--navy-800); }
+.compare-table td.full b { color: var(--coral-600); }
+.compare-table tr:last-child th, .compare-table tr:last-child td { border-bottom: none; }
+.table-foot { margin: 12px 2px 0; color: var(--slate-500); font-size: 12.3px; }
+
+/* ----------------------------------------------------------------- privacy */
+.privacy { padding: 44px 0 20px; }
+.privacy-card {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px;
+  padding: 26px 30px; border-radius: var(--radius);
+  background: linear-gradient(140deg, #eff8ff, #f8fbff 55%, #f1f5f9);
+  border: 1px solid #cfe4f7;
+  box-shadow: 0 10px 30px rgba(14, 165, 233, 0.08);
+}
+.privacy-icon {
+  flex: none; width: 56px; height: 56px; border-radius: 16px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, var(--cyan-500), var(--cyan-400)); color: #04131f;
+  box-shadow: 0 10px 24px rgba(14, 165, 233, 0.28);
+}
+.privacy-text { flex: 1 1 340px; min-width: 0; }
+.privacy-text h2 { margin: 0 0 4px; font-size: 20px; font-weight: 900; word-break: keep-all; }
+.privacy-text .statement { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: #0b4a6f; }
+.privacy-text ul { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; padding: 0; list-style: none; }
+.privacy-text li { position: relative; padding-left: 16px; font-size: 12.5px; color: var(--slate-600); }
+.privacy-text li::before { content: "✓"; position: absolute; left: 0; color: var(--cyan-600); font-weight: 900; }
+
+/* ------------------------------------------------------------------ booth */
+.booth { padding: 56px 0 72px; }
+.booth-panel {
+  padding: 38px 34px; border-radius: 26px; color: #f1f5f9;
+  background:
+    radial-gradient(620px 300px at 100% 0%, rgba(34, 211, 238, 0.2), rgba(34, 211, 238, 0) 70%),
+    radial-gradient(520px 300px at 0% 100%, rgba(239, 95, 65, 0.18), rgba(239, 95, 65, 0) 70%),
+    linear-gradient(150deg, var(--navy-950), var(--navy-900) 55%, #16263e);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  box-shadow: 0 24px 60px rgba(2, 6, 23, 0.3);
+}
+.booth-panel .kicker { color: var(--cyan-400); }
+.booth-panel h2 { margin: 0 0 10px; font-size: clamp(22px, 2.8vw, 30px); font-weight: 900; line-height: 1.4; }
+.booth-panel > p { margin: 0 0 20px; max-width: 44em; color: #cbd5e1; font-size: 14.5px; }
+.booth-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 22px 0 24px; }
+.booth-link-card {
+  display: flex; flex-direction: column; gap: 3px;
+  padding: 14px 16px; border-radius: 14px;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  text-decoration: none; color: #f1f5f9;
+  transition: border-color 0.14s ease, background-color 0.14s ease, transform 0.14s ease;
+}
+.booth-link-card:hover { border-color: var(--cyan-400); background: rgba(15, 23, 42, 0.85); transform: translateY(-1px); }
+.booth-link-card .lc-cat { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: var(--cyan-400); }
+.booth-link-card .lc-name { font-size: 14.5px; font-weight: 800; line-height: 1.45; }
+.booth-link-card .lc-links { display: flex; flex-wrap: wrap; gap: 5px 10px; margin-top: 6px; font-size: 12px; color: #cbd5e1; }
+.booth-link-card .lc-links a { color: #e0f2fe; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.booth-link-card .lc-links a:hover { color: var(--cyan-400); }
+.booth-link-card .lc-links a.coral { color: #ffc4b6; }
+.booth-link-card .lc-links a.coral:hover { color: var(--coral-400); }
+.booth-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 860px) {
+  .booth-links { grid-template-columns: minmax(0, 1fr); }
+  .booth-panel { padding: 28px 22px; }
+}
+
+/* ----------------------------------------------------------------- footer */
+.site-footer { background: var(--navy-950); color: var(--slate-400); padding: 26px 0 34px; font-size: 12.5px; }
+.footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; align-items: center; }
+.site-footer a { color: #e2e8f0; text-decoration: none; }
+.site-footer a:hover { color: var(--cyan-400); }
+.site-footer .disclaimer { margin: 14px 0 0; color: #64748b; font-size: 11.5px; line-height: 1.7; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, .booth-link-card { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/booth-tools/">
+      <span class="brand-mark" aria-hidden="true">ユ</span>
+      <span class="brand-text">
+        <strong>ユキオ｜TRPG・配信者向けツール</strong>
+        <small>FREE WEB TRIAL</small>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="サイト内メニュー">
+      <a href="#tools">無料体験版</a>
+      <a href="#booth">完全版・BOOTH</a>
+      <a class="nav-cta" href="https://yukio-tools.booth.pm/" target="_blank" rel="noopener">BOOTHショップ ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow-pill"><span class="dot" aria-hidden="true"></span>無料 Web 体験版｜インストール不要</p>
+      <h1 id="hero-title">ブラウザですぐ試せる、<br><span class="accent">TRPG・配信者向けツール</span>。</h1>
+      <p class="hero-lead">ココフォリアのログ整理から、シナリオの配布物づくり、配信スケジュール表と告知文まで。<strong>無料Web体験版</strong>を開くだけ。インストールも登録もいりません。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" id="hero-cta" href="#tools">ブラウザで今すぐ試す（インストール不要）</a>
+        <a class="btn btn-ghost-dark btn-lg" href="https://yukio-tools.booth.pm/" target="_blank" rel="noopener">BOOTHショップを見る ↗</a>
+      </div>
+      <p class="trust-note">
+        <span class="lock" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+        <span class="note-text">アップロードしたログや画像はブラウザ内だけで処理され、サーバーへ送信されません</span>
+      </p>
+      <ul class="hero-points" aria-label="特徴">
+        <li><b>3</b> つのツール</li>
+        <li><b>¥0</b> から試せる</li>
+        <li>単一HTML・オフライン動作</li>
+        <li>Mac / Windows / iPad 対応</li>
+      </ul>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <figure class="shot shot-main"><img src="assets/thumb_omoide.webp" width="720" height="720" alt=""></figure>
+      <figure class="shot shot-left"><img src="assets/thumb_haifu.webp" width="720" height="720" alt=""></figure>
+      <figure class="shot shot-right"><img src="assets/thumb_stream.webp" width="720" height="720" alt=""></figure>
+    </div>
+  </div>
+</section>
+
+<section class="tools" id="tools" aria-labelledby="tools-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="kicker">Free Web Demo</p>
+      <h2 id="tools-title">3つのツールを、ブラウザでお試し</h2>
+      <p>「ブラウザで今すぐ試す」を押すと、無料体験版がそのまま開きます。データは端末の中だけで処理されます。</p>
+    </div>
+
+    <!-- 01 キャンペーン思い出帳 -->
+    <article class="tool-card" id="omoide" aria-labelledby="omoide-title">
+      <div class="tool-media">
+        <span class="tool-no" aria-hidden="true">01</span>
+        <img src="assets/thumb_omoide.webp" width="720" height="720" alt="キャンペーン思い出帳 無料体験版のスクリーンショット" loading="lazy">
+      </div>
+      <div class="tool-body">
+        <p class="cat">ツール 1｜TRPG・ココフォリア</p>
+        <h3 id="omoide-title">キャンペーン思い出帳<span class="badge">無料体験版 ¥0</span></h3>
+        <p class="catch">ココフォリアのログを入れるだけ。キャンペーンの思い出が 1 冊に。</p>
+        <p class="desc">CCFOLIA の HTML ログ（テキストログも可）を読み込むと、継続キャンペーンの年表・ダイス統計・CoC 成長チェック候補・探索者カルテ PNG が自動でまとまります。</p>
+        <ul class="feature-list">
+          <li>ココフォリア HTML／テキストログを自動解析</li>
+          <li>年表・思い出のピン留め・別名統合</li>
+          <li>ダイス統計（成功率・技能別成績）</li>
+          <li>CoC 成長チェック候補のプレビュー</li>
+          <li>探索者カルテ PNG（1080×1350）</li>
+          <li>サンプルキャンペーン全 3 話つき</li>
+        </ul>
+        <p class="limit-note"><span class="limit-ico" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg></span><span><b>無料体験版の範囲：</b>1 キャンペーン・探索者 1 名・3 セッションまで（ライトテーマ）</span></p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/booth-tools/omoide/">ブラウザで今すぐ試す（インストール不要）</a>
+          <a class="btn btn-coral" href="https://booth.pm/ja/items/9490084" target="_blank" rel="noopener">完全版 ¥980をBOOTHで見る ↗</a>
+          <a class="btn btn-ghost" href="https://booth.pm/ja/items/9490136" target="_blank" rel="noopener">無料版をダウンロード（BOOTH）↗</a>
+        </div>
+        <p class="set-link">ツール 1・2 をセットでお得に → <a href="https://booth.pm/ja/items/9501064" target="_blank" rel="noopener">セット割 ¥400お得（TRPGツール 2点セット ¥1,780）</a></p>
+      </div>
+    </article>
+
+    <!-- 02 シナリオ配布セット -->
+    <article class="tool-card" id="haifu" aria-labelledby="haifu-title">
+      <div class="tool-media">
+        <span class="tool-no" aria-hidden="true">02</span>
+        <img src="assets/thumb_haifu.webp" width="720" height="720" alt="シナリオ配布セット 無料体験版のスクリーンショット" loading="lazy">
+      </div>
+      <div class="tool-body">
+        <p class="cat">ツール 2｜TRPG・KP向け</p>
+        <h3 id="haifu-title">シナリオ配布セット<span class="badge">無料体験版 ¥0</span></h3>
+        <p class="catch">シナリオ原稿を貼るだけ。ココフォリア配布物づくりを時短。</p>
+        <p class="desc">TRPG のシナリオ原稿（マークダウン／プレーンテキスト）を読み込むと、シーン・ハンドアウト（HO）・NPC・判定タグ・KP 情報を自動で見分け、配布物づくりを手伝います。</p>
+        <ul class="feature-list">
+          <li>原稿からシーン・HO・NPC・判定タグを自動抽出</li>
+          <li>KP 情報（ネタバレ）を配布文から自動で分離</li>
+          <li>配布文 4 テンプレート（コピー／.txt 保存）</li>
+          <li>チャットパレット候補（CoC 7版／6版）</li>
+          <li>ハンドアウトカード PNG（1080×1350）</li>
+          <li>サンプルシナリオ「雨音の写真館」つき</li>
+        </ul>
+        <p class="limit-note"><span class="limit-ico" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg></span><span><b>無料体験版の範囲：</b>原稿解析・配布文・チャパレ候補は制限なし／HO カード PNG は 1 枚まで</span></p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/booth-tools/haifu/">ブラウザで今すぐ試す（インストール不要）</a>
+          <a class="btn btn-coral" href="https://booth.pm/ja/items/9491771" target="_blank" rel="noopener">完全版 ¥1,200をBOOTHで見る ↗</a>
+          <a class="btn btn-ghost" href="https://booth.pm/ja/items/9491870" target="_blank" rel="noopener">無料版をダウンロード（BOOTH）↗</a>
+        </div>
+        <p class="set-link">ツール 1・2 をセットでお得に → <a href="https://booth.pm/ja/items/9501064" target="_blank" rel="noopener">セット割 ¥400お得（TRPGツール 2点セット ¥1,780）</a></p>
+      </div>
+    </article>
+
+    <!-- bundle -->
+    <aside class="bundle-banner" id="bundle" aria-label="お得なセット">
+      <img src="assets/thumb_bundle.webp" width="720" height="720" alt="TRPGツール 2点セットのサムネイル" loading="lazy">
+      <div>
+        <p class="b-kicker">SET DISCOUNT｜¥400お得</p>
+        <h3>TRPGツール 2点セット ― キャンペーン思い出帳 完全版 ＋ シナリオ配布セット 完全版</h3>
+        <p>「セッション前」の配布物づくりと「セッション後」の記録づくりを、この 1 セットで。単品合計 ¥2,180 → セット価格 <b>¥1,780</b>。</p>
+        <p class="bundle-price"><span class="was">¥2,180</span><span class="now">¥1,780</span><span class="off">¥400お得</span></p>
+      </div>
+      <a class="btn btn-coral" href="https://booth.pm/ja/items/9501064" target="_blank" rel="noopener">セットをBOOTHで見る ↗</a>
+    </aside>
+
+    <!-- 03 配信スケジュール→告知ワンストップ -->
+    <article class="tool-card" id="stream" aria-labelledby="stream-title">
+      <div class="tool-media">
+        <span class="tool-no" aria-hidden="true">03</span>
+        <img src="assets/thumb_stream.webp" width="720" height="720" alt="配信スケジュール→告知ワンストップ 無料体験版のスクリーンショット" loading="lazy">
+      </div>
+      <div class="tool-body">
+        <p class="cat">ツール 3｜配信者・VTuber向け</p>
+        <h3 id="stream-title">配信スケジュール→告知ワンストップ<span class="badge">無料体験版 ¥0</span></h3>
+        <p class="catch">配信予定を入れるだけ。週間スケジュール表 PNG と告知文を ¥0 でお試し。</p>
+        <p class="desc">曜日と時間、配信タイトルを入力すると、週間スケジュール表の PNG（16:9／4:5）と、X・YouTube コミュニティ用の告知テキストを一度に生成します。外部フォント・CDN 通信ゼロ。</p>
+        <ul class="feature-list">
+          <li>週間スケジュール表 PNG（1920×1080／1080×1350）</li>
+          <li>X・YouTube コミュニティ用 週間予告ポスト</li>
+          <li>個別配信の直前／開始告知・概要欄タイムテーブル</li>
+          <li>140 字（全角換算）の安全チェック</li>
+          <li>テーマ切り替え・週の移動・JST／KST 表記</li>
+          <li>サンプル「星見ユノ」（3 件）つき</li>
+        </ul>
+        <p class="limit-note"><span class="limit-ico" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg></span><span><b>無料体験版の範囲：</b>スロット 3 件まで／テーマは Midnight Cyan のみ／PNG に「体験版」表示あり</span></p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/booth-tools/stream-schedule/">ブラウザで今すぐ試す（インストール不要）</a>
+          <a class="btn btn-coral" href="https://booth.pm/ja/items/9501646" target="_blank" rel="noopener">完全版 ¥980をBOOTHで見る ↗</a>
+          <a class="btn btn-ghost" href="https://booth.pm/ja/items/9501696" target="_blank" rel="noopener">無料版をダウンロード（BOOTH）↗</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="compare" id="compare" aria-labelledby="compare-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="kicker">Free vs Full</p>
+      <h2 id="compare-title">無料体験版と完全版の違い</h2>
+      <p>無料体験版は ¥0 のままブラウザで試せます。もっと使いたい機能は、BOOTH の完全版（買い切り）で。</p>
+    </div>
+    <p class="scroll-hint" aria-hidden="true">← 表は横にスクロールできます →</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="無料体験版と完全版の比較表">
+      <table class="compare-table">
+        <caption>無料体験版と完全版の機能比較</caption>
+        <thead>
+          <tr>
+            <th scope="col">ツール</th>
+            <th scope="col">無料体験版（¥0）</th>
+            <th scope="col">完全版（BOOTH・買い切り）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">キャンペーン思い出帳<small>TRPG・ココフォリア</small></th>
+            <td class="free">1 キャンペーン・探索者 1 名・3 セッションまで／ライトテーマのみ／探索者カルテ PNG（「体験版」表示あり）</td>
+            <td class="full"><b>完全版 ¥980</b>：キャンペーン・探索者・セッション無制限／テーマ 4 種／年表カード PNG／HP・SAN 推移グラフ／成長チェック全候補・CSV／JSON バックアップ</td>
+          </tr>
+          <tr>
+            <th scope="row">シナリオ配布セット<small>TRPG・KP向け</small></th>
+            <td class="free">原稿解析・配布文 4 種・チャットパレット候補は無制限／ハンドアウトカード PNG は 1 枚まで（ライト・透かしあり）</td>
+            <td class="full"><b>完全版 ¥1,200</b>：全 HO・NPC カード PNG／カードテーマ 3 種／ココフォリア コマ JSON／配布セット ZIP 書き出し／JSON バックアップ</td>
+          </tr>
+          <tr>
+            <th scope="row">配信スケジュール→告知ワンストップ<small>配信者・VTuber向け</small></th>
+            <td class="free">スロット 3 件まで／テーマは Midnight Cyan のみ／PNG に「体験版」表示／告知テキスト 3 種・140 字チェックは利用可</td>
+            <td class="full"><b>完全版 ¥980</b>：スロット無制限／テーマ 4 種／透かしなし PNG／カスタムロゴ・背景画像／レイアウト切替／プリセット無制限／JSON バックアップ</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-foot">※ 無料体験版・完全版はどちらも単一 HTML のオフラインツールです。データは端末内で処理され、外部へ送信されません。</p>
+  </div>
+</section>
+
+<section class="privacy" id="privacy" aria-labelledby="privacy-title">
+  <div class="container">
+    <div class="privacy-card">
+      <span class="privacy-icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      </span>
+      <div class="privacy-text">
+        <h2 id="privacy-title">データはブラウザの中だけで完結</h2>
+        <p class="statement">アップロードしたログや画像はブラウザ内だけで処理され、サーバーへ送信されません</p>
+        <ul>
+          <li>アカウント登録・インストール不要</li>
+          <li>単一 HTML・完全オフライン動作</li>
+          <li>Mac / Windows / iPad の Chrome・Edge・Safari に対応</li>
+          <li>外部フォント・CDN 通信なし</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="booth" id="booth" aria-labelledby="booth-title">
+  <div class="container">
+    <div class="booth-panel">
+      <p class="kicker">Booth Shop</p>
+      <h2 id="booth-title">完全版は BOOTH で。無料版のダウンロードもこちら</h2>
+      <p>完全版は買い切りの単一 HTML。<strong>キャンペーン思い出帳・シナリオ配布セットの 2 点セットは ¥400お得の ¥1,780</strong> です。すでに片方をお持ちの場合は、単品の完全版をご購入ください。</p>
+
+      <div class="booth-links">
+        <div class="booth-link-card">
+          <span class="lc-cat">ツール 1｜TRPG</span>
+          <span class="lc-name">キャンペーン思い出帳</span>
+          <span class="lc-links">
+            <a class="coral" href="https://booth.pm/ja/items/9490084" target="_blank" rel="noopener">完全版 ¥980 ↗</a>
+            <a href="https://booth.pm/ja/items/9490136" target="_blank" rel="noopener">無料版 ¥0 ↗</a>
+          </span>
+        </div>
+        <div class="booth-link-card">
+          <span class="lc-cat">ツール 2｜TRPG・KP向け</span>
+          <span class="lc-name">シナリオ配布セット</span>
+          <span class="lc-links">
+            <a class="coral" href="https://booth.pm/ja/items/9491771" target="_blank" rel="noopener">完全版 ¥1,200 ↗</a>
+            <a href="https://booth.pm/ja/items/9491870" target="_blank" rel="noopener">無料版 ¥0 ↗</a>
+          </span>
+        </div>
+        <div class="booth-link-card">
+          <span class="lc-cat">ツール 3｜配信者・VTuber向け</span>
+          <span class="lc-name">配信スケジュール→告知ワンストップ</span>
+          <span class="lc-links">
+            <a class="coral" href="https://booth.pm/ja/items/9501646" target="_blank" rel="noopener">完全版 ¥980 ↗</a>
+            <a href="https://booth.pm/ja/items/9501696" target="_blank" rel="noopener">無料版 ¥0 ↗</a>
+          </span>
+        </div>
+      </div>
+
+      <div class="booth-actions">
+        <a class="btn btn-primary btn-lg" href="https://yukio-tools.booth.pm/" target="_blank" rel="noopener">BOOTHショップを開く ↗</a>
+        <a class="btn btn-coral btn-lg" href="https://booth.pm/ja/items/9501064" target="_blank" rel="noopener">1・2セット割 ¥400お得（¥1,780）↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <span>© 2026 ユキオ｜TRPG・配信者向けツール</span>
+      <span><a href="/booth-tools/">無料Web体験版 一覧</a> ・ <a href="https://yukio-tools.booth.pm/" target="_blank" rel="noopener">BOOTHショップ ↗</a></span>
+    </div>
+    <p class="disclaimer">「ココフォリア」「BOOTH」「X（旧Twitter）」「YouTube」は各社の商標であり、本ツールは各社とは関係ありません。掲載の価格・内容は各 BOOTH 商品ページの記載をご確認ください。</p>
+  </div>
+</footer>
+
+</body>
+</html>

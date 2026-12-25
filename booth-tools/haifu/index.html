@@ -1,0 +1,3206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZM87JR21ND"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZM87JR21ND');
+</script>
+
+<title>シナリオ配布セット 無料体験版｜原稿を入れるだけでココフォリア配布物一式</title>
+<meta name="description" content="TRPGシナリオ原稿を貼り付けるだけで、シーン・ハンドアウト・NPC・判定タグ・KP情報を自動抽出。配布文・チャットパレット候補・ハンドアウトカードPNGが作れるブラウザツールの無料体験版。">
+<meta name="author" content="ユキオ｜TRPG・暮らしの便利ツール">
+<style>
+/* =====================================================================
+   シナリオ配布セット — styles.css
+   Ink navy / slate / ivory のモダン・ツール配色（テーマ3種）
+   ===================================================================== */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", "Meiryo", "Noto Sans JP", "Noto Sans CJK JP", "Noto Sans CJK KR", "IPAGothic", sans-serif;
+  background: #e7ebf1;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  color: #16233b;
+}
+button, input, select, textarea { font-family: inherit; }
+button { cursor: pointer; }
+
+#app {
+  --bg: #eef1f6; --bg-soft: #e3e8ef; --panel: #ffffff; --panel2: #f4f6fa;
+  --ink: #16233b; --sub: #56677f; --line: #d5dce6;
+  --accent: #2a5c96; --accent-strong: #1f4a7c; --accent-soft: #e4edf8; --accent-ink: #ffffff;
+  --accent2: #0e7c7b; --accent2-soft: #dff1f0;
+  --good: #1f7a54; --good-soft: #e1f1e8;
+  --bad: #b3453c; --bad-soft: #f8e6e3;
+  --header: #12223a; --header2: #1f3d64; --header-ink: #f3f6fa; --header-sub: #aebfd4;
+  --shadow: 0 10px 30px rgba(23, 38, 58, 0.07), 0 2px 6px rgba(23, 38, 58, 0.05);
+  --radius: 18px;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  transition: background .25s, color .25s;
+}
+#app[data-theme="dark"] {
+  --bg: #0b1422; --bg-soft: #101b2c; --panel: #152234; --panel2: #1b2b42;
+  --ink: #eaf0f8; --sub: #9fb2ca; --line: #2a3c56;
+  --accent: #79aef3; --accent-strong: #9cc5fb; --accent-soft: #1c3250; --accent-ink: #0a1524;
+  --accent2: #52c7bd; --accent2-soft: #153535;
+  --good: #6fd09c; --good-soft: #163526;
+  --bad: #f08c82; --bad-soft: #3a2020;
+  --header: #070e19; --header2: #11233c; --header-ink: #f2f6fb; --header-sub: #8fa6c2;
+  --shadow: 0 12px 34px rgba(0, 0, 0, 0.38);
+}
+#app[data-theme="classic"] {
+  --bg: #e9e6de; --bg-soft: #dfdbd2; --panel: #fbf9f4; --panel2: #f1ede5;
+  --ink: #24211d; --sub: #5f594f; --line: #d3ccc0;
+  --accent: #7a2e3a; --accent-strong: #62212c; --accent-soft: #f0e2e4; --accent-ink: #fbf9f4;
+  --accent2: #3c5a52; --accent2-soft: #e0e9e5;
+  --good: #3c6a52; --good-soft: #e1ece4;
+  --bad: #a8442f; --bad-soft: #f5e3dc;
+  --header: #1d2420; --header2: #33403a; --header-ink: #f6f2e9; --header-sub: #c2c8bd;
+  --shadow: 0 10px 30px rgba(36, 33, 29, 0.09), 0 2px 6px rgba(36, 33, 29, 0.06);
+}
+
+/* ------------------------------------------------------------- topbar */
+.topbar {
+  position: sticky; top: 0; z-index: 60;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 13px 28px;
+  background: linear-gradient(100deg, var(--header), var(--header2));
+  color: var(--header-ink);
+  box-shadow: 0 6px 24px rgba(8, 18, 32, 0.22);
+  flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.brand-mark {
+  width: 42px; height: 42px; border-radius: 12px; flex: none;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 20px; color: var(--header-ink);
+}
+.brand-text h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: 0.04em; line-height: 1.2; white-space: nowrap; }
+.brand-text h1 small { font-size: 11px; font-weight: 600; opacity: .55; margin-left: 4px; letter-spacing: .02em; }
+.brand-text p { margin: 2px 0 0; font-size: 11.5px; color: var(--header-sub); letter-spacing: 0.03em; }
+.edition-badge {
+  font-size: 11.5px; font-weight: 700; padding: 4px 11px; border-radius: 999px; white-space: nowrap; letter-spacing: 0.04em;
+}
+.edition-badge.free { background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.4); color: var(--header-ink); }
+.edition-badge.full { background: #eef3fa; color: #16263c; }
+.top-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+
+.theme-switch { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: rgba(255, 255, 255, 0.10); border: 1px solid rgba(255, 255, 255, 0.18); }
+.theme-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1px solid transparent; background: transparent; color: var(--header-sub);
+  font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 8px; white-space: nowrap;
+}
+.theme-btn:hover { color: var(--header-ink); background: rgba(255, 255, 255, 0.08); }
+.theme-btn.active { background: rgba(255, 255, 255, 0.94); color: #16233b; }
+.theme-btn.locked { opacity: .72; }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.18); }
+.sw-light { background: #f7f5ef; }
+.sw-dark { background: #15253e; }
+.sw-classic { background: #7a2e3a; }
+.lock-mark { font-size: 10px; }
+
+/* -------------------------------------------------------------- buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border-radius: 10px; padding: 9px 15px; font-size: 13.5px; font-weight: 700;
+  border: 1px solid transparent; transition: transform .05s, background .15s, border-color .15s, color .15s;
+  white-space: nowrap; text-decoration: none; line-height: 1.25;
+}
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.primary:hover { background: var(--accent-strong); }
+.btn.ghost { background: var(--panel); color: var(--ink); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--accent); color: var(--accent); }
+.topbar .btn.ghost { background: transparent; color: var(--header-ink); border-color: rgba(255, 255, 255, 0.32); }
+.topbar .btn.ghost:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+.btn.subtle { background: var(--accent-soft); color: var(--accent); }
+.btn.sm { padding: 6px 11px; font-size: 12.5px; border-radius: 8px; }
+.btn.lg { padding: 12px 19px; font-size: 14.5px; border-radius: 12px; }
+.btn.xl { padding: 15px 24px; font-size: 16px; border-radius: 14px; }
+.btn.full-w { width: 100%; }
+.btn.center { margin: 0 auto; }
+.btn.locked { opacity: .86; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn-row.center { justify-content: center; }
+.file-btn { cursor: pointer; }
+
+/* --------------------------------------------------------------- layout */
+.layout { max-width: 1400px; margin: 0 auto; padding: 22px 28px 60px; }
+.tabs {
+  display: flex; gap: 6px; flex-wrap: wrap;
+  padding: 6px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line);
+  box-shadow: var(--shadow); width: fit-content; max-width: 100%;
+}
+.tab {
+  display: inline-flex; align-items: center; gap: 7px;
+  border: none; background: transparent; color: var(--sub);
+  font-size: 14px; font-weight: 700; padding: 9px 16px; border-radius: 10px;
+}
+.tab:hover { color: var(--ink); background: var(--panel2); }
+.tab.active { background: var(--accent); color: var(--accent-ink); box-shadow: 0 4px 12px rgba(42, 92, 150, .25); }
+.tab-ic { font-size: 13px; opacity: .85; }
+.tab-body { margin-top: 18px; display: flex; flex-direction: column; gap: 16px; }
+.sec-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.sec-head h2 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: .02em; }
+.hint { font-size: 12.5px; color: var(--sub); }
+
+.panel {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 18px; box-shadow: var(--shadow); min-width: 0;
+}
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+.panel-head h3 { margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: .02em; }
+.muted { color: var(--sub); }
+.small { font-size: 12px; }
+.pad { padding: 14px; }
+.note { margin: 10px 0 0; font-size: 12px; color: var(--sub); line-height: 1.65; }
+.note.subtle { opacity: .85; }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.grid-editor { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 16px; align-items: start; }
+
+/* ---------------------------------------------------------------- input */
+.hero-card {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+  background:
+    radial-gradient(520px 260px at 100% 0%, rgba(48, 104, 170, .28), rgba(48, 104, 170, 0) 65%),
+    linear-gradient(115deg, var(--header), var(--header2));
+  color: var(--header-ink); border-radius: var(--radius); padding: 22px 24px; box-shadow: var(--shadow);
+}
+.hero-text h2 { margin: 0 0 6px; font-size: 21px; font-weight: 800; letter-spacing: .01em; }
+.hero-text p { margin: 0; font-size: 13px; color: var(--header-sub); line-height: 1.7; max-width: 640px; }
+.hero-text p b { color: var(--header-ink); }
+.hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.hero-card .btn.primary { background: #eef3fa; color: #14243b; }
+.hero-card .btn.primary:hover { background: #ffffff; }
+.hero-card .btn.ghost { background: rgba(255, 255, 255, .1); color: var(--header-ink); border-color: rgba(255, 255, 255, .32); }
+.hero-card .btn.ghost:hover { background: rgba(255, 255, 255, .18); color: #fff; }
+
+.editor-panel { display: flex; flex-direction: column; }
+.raw-input {
+  width: 100%; min-height: 520px; resize: vertical;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--panel2);
+  color: var(--ink); font-size: 13px; line-height: 1.72; padding: 14px 15px;
+  font-family: "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", "Noto Sans CJK KR", monospace;
+  letter-spacing: .01em;
+}
+.raw-input:focus, .code-area:focus, .mini-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; background: var(--panel); }
+.editor-foot { display: flex; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+
+.summary-panel { max-height: 700px; overflow: auto; }
+.empty-summary { text-align: center; padding: 26px 14px; }
+.empty-ic {
+  width: 52px; height: 52px; margin: 0 auto 10px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--accent-soft); color: var(--accent); font-size: 22px;
+}
+.empty-summary h3 { margin: 0 0 6px; font-size: 16px; }
+.empty-summary p { margin: 0 auto 12px; max-width: 420px; font-size: 12.5px; color: var(--sub); line-height: 1.7; }
+.empty-list { margin: 0 auto; padding: 0; list-style: none; display: inline-flex; flex-direction: column; gap: 6px; text-align: left; }
+.empty-list li { font-size: 12.5px; color: var(--sub); padding-left: 16px; position: relative; }
+.empty-list li::before { content: "✓"; position: absolute; left: 0; color: var(--accent2); font-weight: 800; }
+
+.stat-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.stat-tile {
+  background: var(--panel2); border: 1px solid var(--line); border-radius: 12px;
+  padding: 10px 6px; display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+.stat-num { font-size: 22px; font-weight: 800; color: var(--accent); line-height: 1.1; }
+.stat-label { font-size: 10.5px; font-weight: 700; color: var(--sub); letter-spacing: .03em; white-space: nowrap; }
+.sum-title { margin: 14px 0 6px; font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent2); display: inline-block; flex: none; }
+.sum-section { margin-top: 12px; }
+.sum-section h4 { margin: 0 0 7px; font-size: 12px; font-weight: 800; color: var(--sub); letter-spacing: .08em; }
+.sum-row { display: flex; gap: 9px; padding: 7px 0; border-top: 1px dashed var(--line); align-items: flex-start; }
+.sum-row:first-of-type { border-top: none; }
+.sum-no { flex: none; font-size: 11px; font-weight: 800; color: var(--accent); background: var(--accent-soft); border-radius: 7px; padding: 3px 7px; margin-top: 1px; }
+.sum-tag { flex: none; font-size: 11px; font-weight: 800; color: var(--accent-ink); background: var(--accent); border-radius: 7px; padding: 3px 7px; margin-top: 1px; }
+.sum-tag.alt { background: var(--accent2); }
+.sum-body { min-width: 0; }
+.sum-body strong { font-size: 13.5px; font-weight: 700; display: block; line-height: 1.4; }
+
+.chip-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+  background: var(--panel2); border: 1px solid var(--line); color: var(--ink);
+}
+.chip b { color: var(--accent); font-weight: 800; }
+.chip.tiny { font-size: 10.5px; padding: 2px 7px; }
+.chip.kp { background: var(--bad-soft); border-color: transparent; color: var(--bad); }
+.chip.ok { background: var(--good-soft); border-color: transparent; color: var(--good); }
+.chip.lock { background: var(--panel2); color: var(--sub); }
+
+.help-panel summary { cursor: pointer; font-size: 13.5px; font-weight: 800; color: var(--ink); }
+.help-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 20px; margin-top: 12px; }
+.help-grid h4 { margin: 0 0 4px; font-size: 12px; letter-spacing: .05em; color: var(--accent); }
+.help-grid p { margin: 0; font-size: 12px; color: var(--sub); line-height: 1.8; }
+.help-grid code, .note code {
+  font-family: "SFMono-Regular", Consolas, "Noto Sans Mono", monospace;
+  font-size: 11px; background: var(--panel2); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; color: var(--ink);
+}
+
+/* ----------------------------------------------------------------- dist */
+.dist-layout { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 16px; align-items: start; }
+.fld { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.fld-label { font-size: 11.5px; font-weight: 800; color: var(--sub); letter-spacing: .05em; }
+.seg-col { display: flex; flex-direction: column; gap: 6px; }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 11px; background: var(--panel2); border: 1px solid var(--line); }
+.seg-btn {
+  border: 1px solid transparent; background: transparent; color: var(--sub);
+  font-size: 12.5px; font-weight: 700; padding: 7px 11px; border-radius: 8px; text-align: left;
+  display: flex; flex-direction: column; gap: 1px; line-height: 1.25;
+}
+.seg-btn small { font-size: 10.5px; font-weight: 600; color: var(--sub); opacity: .85; }
+.seg-btn:hover { color: var(--ink); background: var(--panel); }
+.seg-btn.active { background: var(--accent); color: var(--accent-ink); }
+.seg-btn.active small { color: var(--accent-ink); opacity: .8; }
+.seg-btn.locked { opacity: .8; }
+.switch-row { display: flex; align-items: center; gap: 8px; font-size: 13px; padding: 9px 11px; background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 10px; cursor: pointer; }
+.switch-row input { width: 16px; height: 16px; accent-color: var(--accent); }
+.kp-meter { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--sub); margin-bottom: 12px; }
+.kp-meter b { color: var(--bad); font-size: 14px; }
+.kp-meter em { font-style: normal; background: var(--good-soft); color: var(--good); border-radius: 999px; padding: 2px 8px; font-weight: 700; font-size: 11px; }
+.kp-meter em.warn { background: var(--bad-soft); color: var(--bad); }
+.dist-output pre, .kp-pre {
+  margin: 0; white-space: pre-wrap; word-break: break-word;
+  font-family: "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", "Noto Sans CJK KR", monospace;
+  font-size: 13px; line-height: 1.85; color: var(--ink);
+  background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px;
+  max-height: 620px; overflow: auto;
+}
+.kp-pre { font-size: 12px; color: var(--sub); max-height: 240px; }
+
+/* ---------------------------------------------------------------- cards */
+.theme-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 12px 18px; }
+.theme-pick { display: flex; gap: 6px; flex-wrap: wrap; }
+.theme-pick .theme-btn { color: var(--sub); border-color: var(--line); background: var(--panel2); }
+.theme-pick .theme-btn:hover { color: var(--ink); border-color: var(--accent); }
+.theme-pick .theme-btn.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.lock-note { font-size: 12px; color: var(--sub); }
+.banner { border-radius: 12px; padding: 11px 15px; font-size: 12.5px; line-height: 1.65; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.free-banner { background: var(--accent-soft); border: 1px solid var(--line); color: var(--ink); }
+.free-banner b { color: var(--accent); }
+.free-banner.compact { display: block; margin-bottom: 12px; font-size: 12px; }
+.cards-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.card-block { display: flex; flex-direction: column; gap: 10px; }
+.pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill-btn {
+  border: 1px solid var(--line); background: var(--panel2); color: var(--ink);
+  font-size: 12.5px; font-weight: 800; padding: 6px 11px; border-radius: 999px;
+}
+.pill-btn small { font-weight: 600; color: var(--sub); margin-left: 3px; font-size: 11px; }
+.pill-btn:hover { border-color: var(--accent); }
+.pill-btn.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.pill-btn.active small { color: var(--accent-ink); opacity: .82; }
+.card-preview { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--panel2); box-shadow: 0 12px 30px rgba(15, 30, 50, .12); }
+.card-preview canvas { display: block; width: 100%; height: auto; }
+.card-preview.portrait { max-width: 520px; margin: 0 auto; width: 100%; }
+.card-preview.landscape { width: 100%; }
+.card-meta { text-align: center; }
+.lock-veil {
+  position: absolute; inset: 0; background: rgba(10, 20, 35, 0.42); backdrop-filter: blur(1.5px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  color: #fff; font-size: 14px; font-weight: 800; text-shadow: 0 2px 10px rgba(0, 0, 0, .5);
+}
+
+/* ----------------------------------------------------------- cocofolia */
+.inline-controls { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; font-size: 12.5px; }
+.fld.inline { flex-direction: row; align-items: center; gap: 6px; margin: 0; }
+select {
+  border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  border-radius: 8px; padding: 6px 9px; font-size: 12.5px; font-weight: 600;
+}
+.check-inline { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; color: var(--ink); }
+.check-inline input { width: 15px; height: 15px; accent-color: var(--accent); }
+.code-area {
+  width: 100%; min-height: 250px; resize: vertical;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--panel2); color: var(--ink);
+  font-family: "SFMono-Regular", Consolas, "Noto Sans Mono", "Hiragino Sans", monospace;
+  font-size: 12.5px; line-height: 1.75; padding: 13px 14px;
+}
+.koma-list { display: flex; flex-direction: column; gap: 10px; max-height: 640px; overflow: auto; padding-right: 2px; }
+.koma-row { background: var(--panel2); border: 1px solid var(--line); border-radius: 13px; padding: 11px 13px; }
+.koma-row.locked { opacity: .92; }
+.koma-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.koma-kind { font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 7px; color: #fff; background: var(--accent); letter-spacing: .04em; flex: none; }
+.koma-kind.k-explorer { background: var(--accent2); }
+.koma-kind.k-enemy { background: var(--bad); }
+.koma-name { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex: 1; min-width: 0; }
+.koma-name-text { font-size: 14px; font-weight: 800; }
+.mini-input {
+  border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink);
+  font-size: 13px; font-weight: 700; padding: 5px 8px; min-width: 0;
+}
+.mini-input.name { width: 190px; max-width: 100%; }
+.mini-input.num { width: 56px; text-align: right; padding: 4px 6px; }
+.mini-stats { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.mini-stat { font-size: 10.5px; font-weight: 800; color: var(--sub); display: inline-flex; align-items: center; gap: 4px; }
+.koma-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 7px; }
+.st-chip { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 800; border: 1px solid var(--line); background: var(--panel); border-radius: 7px; padding: 2px 7px; }
+.st-chip i { font-style: normal; font-weight: 700; color: var(--sub); }
+.koma-actions { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 9px; }
+.koma-preview { margin-top: 8px; font-size: 11.5px; color: var(--sub); }
+.koma-preview summary { cursor: pointer; font-weight: 700; }
+.koma-preview code {
+  display: block; margin-top: 6px; word-break: break-all; white-space: pre-wrap;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px;
+  font-family: "SFMono-Regular", Consolas, monospace; font-size: 11px; line-height: 1.6; color: var(--ink);
+}
+
+/* --------------------------------------------------------------- export */
+.export-hero { background: linear-gradient(150deg, var(--panel), var(--panel2)); }
+.export-head { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.kicker { font-size: 11px; font-weight: 800; letter-spacing: .16em; color: var(--accent); }
+.export-head h2 { margin: 4px 0 6px; font-size: 22px; font-weight: 800; }
+.export-head p { margin: 0; font-size: 13px; color: var(--sub); line-height: 1.7; max-width: 640px; }
+.export-stats { display: flex; gap: 16px; flex-wrap: wrap; margin: 16px 0 12px; font-size: 12.5px; color: var(--sub); }
+.export-stats b { color: var(--ink); }
+.export-tree { background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.tree-title { font-size: 11.5px; font-weight: 800; color: var(--sub); letter-spacing: .06em; margin-bottom: 8px; }
+.file-tree { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 18px; }
+.file-tree li { font-size: 12px; color: var(--ink); display: flex; gap: 6px; align-items: baseline; word-break: break-all; line-height: 1.6; }
+.ft-ic { color: var(--accent); font-size: 11px; flex: none; }
+.backup-panel .btn-row { margin-top: 4px; }
+.empty-panel { text-align: center; padding: 38px 18px; }
+.empty-panel h2 { margin: 8px 0 6px; font-size: 18px; }
+.empty-panel p { margin: 0 auto 14px; max-width: 460px; font-size: 13px; color: var(--sub); line-height: 1.7; }
+
+.footer {
+  max-width: 1400px; margin: 0 auto; padding: 18px 28px 30px;
+  display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  font-size: 11.5px; color: var(--sub);
+}
+
+/* --------------------------------------------------------------- modals */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 200; background: rgba(8, 16, 30, 0.58);
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+}
+.modal {
+  position: relative; width: min(560px, 100%); max-height: 90vh; overflow: auto;
+  background: var(--panel); color: var(--ink); border-radius: 20px; padding: 28px 28px 24px;
+  border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0, 0, 0, .4);
+}
+.modal-x { position: absolute; top: 12px; right: 14px; border: none; background: transparent; font-size: 24px; color: var(--sub); line-height: 1; padding: 4px 8px; border-radius: 8px; }
+.modal-x:hover { background: var(--panel2); color: var(--ink); }
+.up-kicker { font-size: 11px; font-weight: 800; letter-spacing: .14em; color: var(--accent); }
+.upgrade-modal h2 { margin: 6px 0 4px; font-size: 23px; font-weight: 800; }
+.upgrade-modal h2 small { font-size: 12px; font-weight: 700; color: var(--sub); margin-left: 4px; }
+.up-price { color: var(--accent); }
+.up-lead { margin: 6px 0 14px; font-size: 13.5px; font-weight: 700; line-height: 1.6; }
+.up-list { margin: 0 0 18px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.up-list li { position: relative; padding-left: 20px; font-size: 12.5px; line-height: 1.65; color: var(--sub); }
+.up-list li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--accent2); font-weight: 800; }
+.up-list strong { color: var(--ink); }
+.up-note { margin: 12px 0 0; font-size: 11.5px; color: var(--sub); line-height: 1.7; }
+
+/* --------------------------------------------------------------- toasts */
+#toast-root { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); z-index: 300; display: flex; flex-direction: column; gap: 8px; align-items: center; pointer-events: none; }
+.toast {
+  background: #14243b; color: #f3f6fa; font-size: 13px; font-weight: 700;
+  padding: 11px 18px; border-radius: 12px; box-shadow: 0 14px 34px rgba(8, 16, 30, .35);
+  opacity: 0; transform: translateY(8px); transition: opacity .2s, transform .2s; max-width: 90vw;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+.toast.bad { background: #8f2f28; }
+
+/* ----------------------------------------------------------- responsive */
+@media (max-width: 1080px) {
+  .grid-editor, .dist-layout, .cards-layout { grid-template-columns: minmax(0, 1fr); }
+  .help-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .summary-panel { max-height: none; }
+  .stat-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .topbar { padding: 11px 14px; gap: 10px; }
+  .brand-text h1 { font-size: 17px; }
+  .brand-text p { display: none; }
+  .layout { padding: 14px 12px 46px; }
+  .tabs { width: 100%; overflow-x: auto; flex-wrap: nowrap; }
+  .tab { padding: 8px 12px; font-size: 13px; white-space: nowrap; }
+  .hero-card { padding: 16px; }
+  .hero-text h2 { font-size: 18px; }
+  .stat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .help-grid { grid-template-columns: 1fr; }
+  .file-tree { grid-template-columns: 1fr; }
+  .raw-input { min-height: 360px; }
+  .theme-switch { width: 100%; justify-content: space-between; }
+  .footer { padding: 14px 14px 24px; }
+  .grid-2 { grid-template-columns: minmax(0, 1fr); }
+  .modal { padding: 22px 18px 18px; }
+}
+
+</style>
+
+<!-- SEO / OGP (added for the GitHub Pages demo) -->
+<meta name="robots" content="index, follow">
+<meta name="naver-site-verification" content="375f9519626988cdb8a08de8fa53bc2d565f07ec" />
+<meta name="theme-color" content="#0f172a">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://yukio34294-dot.github.io/booth-tools/haifu/">
+<link rel="icon" href="/booth-tools/assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="ユキオ｜TRPG・配信者向けツール">
+<meta property="og:title" content="シナリオ配布セット 無料体験版｜原稿を入れるだけでココフォリア配布物一式">
+<meta property="og:description" content="TRPGシナリオ原稿を貼り付けるだけで、シーン・ハンドアウト・NPC・判定タグ・KP情報を自動抽出。配布文・チャットパレット候補・ハンドアウトカードPNGが作れるブラウザツールの無料体験版。">
+<meta property="og:url" content="https://yukio34294-dot.github.io/booth-tools/haifu/">
+<meta property="og:image" content="https://yukio34294-dot.github.io/booth-tools/assets/og-haifu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="シナリオ配布セット 無料体験版｜原稿を入れるだけでココフォリア配布物一式">
+<meta name="twitter:description" content="TRPGシナリオ原稿を貼り付けるだけで、シーン・ハンドアウト・NPC・判定タグ・KP情報を自動抽出。配布文・チャットパレット候補・ハンドアウトカードPNGが作れるブラウザツールの無料体験版。">
+<meta name="twitter:image" content="https://yukio34294-dot.github.io/booth-tools/assets/og-haifu.png">
+<style id="btg-bar-style">
+/* ==== BOOTH tools demo bar (injected for the standalone web demo page) ==== */
+.btg-bar {
+  position: relative; z-index: 9999;
+  display: flex; align-items: center; gap: 6px 10px; flex-wrap: nowrap;
+  padding: 6px 14px; margin: 0; width: 100%;
+  background: #0b1322;
+  border-bottom: 1px solid rgba(34, 211, 238, 0.3);
+  color: #e2e8f0;
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 12.5px; line-height: 1.4; letter-spacing: 0.01em;
+  box-sizing: border-box; text-align: left;
+  -webkit-font-smoothing: antialiased;
+}
+.btg-bar *, .btg-bar *::before, .btg-bar *::after { box-sizing: border-box; }
+.btg-bar a { text-decoration: none; font-family: inherit; }
+.btg-bar .btg-back {
+  display: inline-flex; align-items: center; gap: 3px; flex: none;
+  padding: 3px 8px 3px 5px; border-radius: 7px;
+  color: #f1f5f9; font-weight: 800; white-space: nowrap;
+}
+.btg-bar .btg-back:hover { background: rgba(148, 163, 184, 0.18); color: #22d3ee; }
+.btg-bar .btg-badge {
+  display: inline-flex; align-items: center; flex: none;
+  padding: 2px 9px; border-radius: 999px;
+  background: rgba(34, 211, 238, 0.13); border: 1px solid rgba(34, 211, 238, 0.42);
+  color: #a5f3fc; font-size: 11.5px; font-weight: 700; white-space: nowrap;
+}
+.btg-bar .btg-spacer { flex: 1 1 auto; min-width: 0; }
+.btg-bar .btg-bundle {
+  display: inline-flex; align-items: center; flex: none; white-space: nowrap;
+  padding: 4px 10px; border-radius: 8px;
+  background: rgba(239, 95, 65, 0.16); border: 1px solid rgba(251, 138, 114, 0.58);
+  color: #ffc4b6; font-weight: 800; font-size: 12px;
+}
+.btg-bar .btg-bundle:hover { background: rgba(239, 95, 65, 0.3); color: #ffe1da; }
+.btg-bar .btg-bundle .btg-lg-only { margin-right: 3px; }
+.btg-bar .btg-full {
+  display: inline-flex; align-items: center; flex: none; white-space: nowrap;
+  padding: 5px 12px; border-radius: 8px;
+  background: linear-gradient(135deg, #0ea5e9, #22d3ee);
+  color: #04131f; font-weight: 800; font-size: 12px;
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+}
+.btg-bar .btg-full:hover { filter: brightness(1.07); }
+@media (max-width: 620px) {
+  .btg-bar { padding: 5px 10px; gap: 5px 6px; font-size: 11.5px; }
+  .btg-bar .btg-lg-only { display: none; }
+  .btg-bar .btg-back { padding: 2px 5px 2px 2px; }
+  .btg-bar .btg-badge { font-size: 10.5px; padding: 2px 7px; }
+  .btg-bar .btg-bundle { font-size: 11px; padding: 3px 7px; margin-left: auto; }
+  .btg-bar .btg-full { font-size: 11px; padding: 4px 9px; }
+  .btg-bar .btg-spacer { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="btg-bar" role="navigation" aria-label="無料体験版ナビゲーション">
+  <a class="btg-back" href="/booth-tools/">← 一覧へ</a>
+  <span class="btg-badge">体験版<span class="btg-lg-only">（機能制限あり）</span></span>
+  <span class="btg-spacer"></span>
+  <a class="btg-bundle" href="https://booth.pm/ja/items/9501064" target="_blank" rel="noopener"><span class="btg-lg-only">セット割 </span>¥400お得</a>
+  <a class="btg-full" href="https://booth.pm/ja/items/9491771" target="_blank" rel="noopener">完全版を<span class="btg-lg-only">BOOTHで</span>見る</a>
+</div>
+
+<div id="app"></div>
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+<script>window.SCENHAIFU_EDITION = "free";</script>
+<script>
+/* =====================================================================
+   シナリオ配布セット — core.js
+   シナリオ原稿パーサー / 配布文生成 / チャットパレット / ココフォリア コマJSON /
+   ZIP生成（外部ライブラリなし） / カードPNG描画（Canvas）
+   ===================================================================== */
+(function (global) {
+  'use strict';
+
+  var SCENHAIFU = {};
+
+  /* ---------------------------------------------------------------- utils */
+  function trimStr(s) { return String(s == null ? '' : s).replace(/^[\s\u3000]+|[\s\u3000]+$/g, ''); }
+
+  function collapseBlank(s) {
+    return String(s || '')
+      .replace(/\r\n?/g, '\n')
+      .replace(/[ \t\u3000]+\n/g, '\n')
+      .replace(/\n{3,}/g, '\n\n')
+      .replace(/^\n+|\n+$/g, '');
+  }
+
+  function unique(arr) {
+    var out = [], seen = {};
+    for (var i = 0; i < arr.length; i++) {
+      var k = arr[i];
+      if (k == null) continue;
+      var key = typeof k === 'string' ? k : JSON.stringify(k);
+      if (seen[key]) continue;
+      seen[key] = true; out.push(k);
+    }
+    return out;
+  }
+
+  function sanitizeFilename(name, fallback) {
+    var s = trimStr(name).replace(/[\\\/:*?"<>|]+/g, '_').replace(/[\r\n\t]+/g, ' ').replace(/\s+/g, '_').replace(/^_+|_+$/g, '');
+    if (s.length > 48) s = s.slice(0, 48);
+    return s || (fallback || 'file');
+  }
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  /* --------------------------------------------------------------- parser */
+  var SECTION_MAP = {
+    '概要': 'overview', 'あらすじ': 'overview', 'ストーリー': 'overview', '背景': 'overview',
+    '公開描写': 'scene-public', '描写': 'scene-public', 'KPナレーション': 'scene-public',
+    'ナレーション': 'scene-public', 'シーン描写': 'scene-public', '読み上げ': 'scene-public', '導入': 'scene-public',
+    '情報': 'scene-info', '情報公開': 'scene-info', '公開情報': 'scene-info', '手がかり': 'scene-info',
+    '調査': 'scene-info', '調査情報': 'scene-info',
+    '判定': 'scene-judge', '判定情報': 'scene-judge', 'ダイス': 'scene-judge',
+    'KP情報': 'kp', 'KPメモ': 'kp', 'KP専用': 'kp', 'KP': 'kp', '真相': 'kp', 'メモ': 'kp', '裏設定': 'kp', '補足': 'kp',
+    '注意事項': 'precautions', '注意': 'precautions', '警告': 'precautions',
+    '推奨人数': 'meta', 'プレイ人数': 'meta', '想定時間': 'meta', '時間': 'meta', '推奨技能': 'meta',
+    '舞台': 'meta', 'システム': 'meta', '形式': 'meta', 'レギュレーション': 'meta', 'タイトル': 'meta',
+    'タグ': 'meta', '作者': 'meta',
+    '登場人物': 'chars', 'キャラクター': 'chars', 'NPC一覧': 'chars', '探索者一覧': 'chars',
+    '結末': 'scene-other', 'エンド分岐': 'scene-other', 'エンド': 'scene-other', '報酬': 'scene-other',
+    '後日談': 'scene-other', '失敗時': 'scene-other', '成功時': 'scene-other', '選択肢': 'scene-other', '備考': 'scene-other'
+  };
+
+  var RE_HEADING2 = /^#{2,3}\s+(.+)$/;
+  var RE_HEADING1 = /^#\s+(.+)$/;
+  var RE_SQUARE_SCENE = /^【\s*(シーン[^】]*)】\s*(.*)$/;
+  var RE_BLOCK_SCENE = /^(?:■|◆)\s*(.+)$/;
+  var RE_HO_START = /^(?:>\s*)?(?:[\[［]\s*HO\s*(\d+)\s*(?:[：:]\s*([^\]］]+))?\s*[\]］]|【\s*HO\s*(\d+)\s*(?:[：:]\s*([^】]+))?\s*】)\s*(.*)$/i;
+  var RE_NPC_START = /^【\s*(NPC|敵|エネミー|探索者|PC)\s*】\s*(.*)$/i;
+  var RE_SQUARE = /^【\s*([^】]+?)\s*】\s*(.*)$/;
+  var RE_KP_LINE = /^(?:※|＊)\s*(.*)$/;
+  var RE_KP_TAG = /^[\[［]\s*KP(?:情報|メモ|専用)?\s*[\]］]\s*(.*)$/i;
+  var RE_META_PLAIN = /^(推奨人数|プレイ人数|想定時間|時間|推奨技能|舞台|システム|形式|レギュレーション|注意事項|注意)\s*[：:]\s*(.*)$/;
+  var RE_SKILL_BRACKET = /《([^》\n]{1,24})》/g;
+  var RE_SKILL_SQUARE = /【([^】\n]{1,14})】/g;
+
+  function isStructuralSquare(content) {
+    if (SECTION_MAP[content] !== undefined) return true;
+    if (/^HO\s*\d+/i.test(content)) return true;
+    if (/^(?:NPC|敵|エネミー|探索者|PC)(?:$|[\s：:])/i.test(content)) return true;
+    if (/^シーン/.test(content)) return true;
+    return false;
+  }
+
+  function isSkillLike(s) {
+    if (!s) return false;
+    if (SECTION_MAP[s] !== undefined) return false;
+    if (/^(?:シーン|HO\s*\d|NPC|敵|エネミー|探索者|PC)/i.test(s)) return false;
+    if (/^KP/.test(s)) return false;
+    if (/[、。！？!?\/]/.test(s)) return false;
+    if (s.length > 10) return false;
+    return true;
+  }
+
+  function extractSkills(text) {
+    var out = [], seen = {};
+    var m;
+    RE_SKILL_BRACKET.lastIndex = 0;
+    while ((m = RE_SKILL_BRACKET.exec(String(text || '')))) {
+      var s1 = trimStr(m[1]).replace(/\u3000/g, ' ');
+      if (s1 && !seen[s1]) { seen[s1] = true; out.push(s1); }
+    }
+    RE_SKILL_SQUARE.lastIndex = 0;
+    while ((m = RE_SKILL_SQUARE.exec(String(text || '')))) {
+      var s2 = trimStr(m[1]);
+      if (isSkillLike(s2) && !seen[s2]) { seen[s2] = true; out.push(s2); }
+    }
+    return out;
+  }
+
+  function parseSkillList(text) {
+    // "目星、図書館、《聞き耳》" or "目星55、聞き耳50" or "《目星》《心理学》" -> [{name, value|null}]
+    var src = String(text || '');
+    var out = [];
+    if (/《[^》]+》/.test(src) && !/\d/.test(src.replace(/《[^》]*》/g, ''))) {
+      var reBr = /《([^》]+)》/g, mb;
+      while ((mb = reBr.exec(src))) {
+        var bn = trimStr(mb[1]);
+        if (bn) out.push({ name: bn, value: null });
+      }
+      return out;
+    }
+    var parts = src.split(/[、,，\/／・]+/);
+    out = [];
+    for (var i = 0; i < parts.length; i++) {
+      var p = trimStr(parts[i]).replace(/教養/g, '');
+      if (!p) continue;
+      var mm = p.match(/^《?([^《》0-9０-９]+?)》?\s*[（(]?\s*(\d{1,3})\s*[）)]?\s*%?$/);
+      var name, value = null;
+      if (mm) {
+        name = trimStr(mm[1]).replace(/^[：:\s]+|[：:\s]+$/g, '');
+        value = parseInt(mm[2], 10);
+      } else {
+        name = trimStr(p).replace(/^《|》$/g, '');
+      }
+      if (name && !/^推奨技能$/.test(name)) out.push({ name: name, value: value });
+    }
+    return out;
+  }
+
+  function parseNpcBlock(tag, firstRest, contLines) {
+    var isEnemy = /^(?:敵|エネミー)$/i.test(tag);
+    var isPC = /^(?:探索者|PC)$/i.test(tag);
+    var rawFirst = trimStr(firstRest);
+    var segs = [];
+    function splitSegs(s) { return String(s || '').split(/\s*[\/／｜|]\s*/); }
+    var firstSegs = splitSegs(rawFirst);
+    var name = trimStr(firstSegs[0] || '');
+    name = name.replace(/^名前\s*[：:]\s*/, '');
+    var restSegs = firstSegs.slice(1);
+    var kpLines = [];
+    var descLines = [];
+    var fields = {};
+
+    function applySeg(seg) {
+      var s = trimStr(seg);
+      if (!s) return;
+      if (RE_KP_LINE.test(s)) { kpLines.push(trimStr(s.replace(RE_KP_LINE, '$1'))); return; }
+      if (RE_KP_TAG.test(s)) { kpLines.push(trimStr(s.replace(RE_KP_TAG, '$1'))); return; }
+      var m = s.match(/^([^：:]{1,10})\s*[：:]\s*(.*)$/);
+      if (m) {
+        var k = trimStr(m[1]), v = trimStr(m[2]);
+        fields[k] = fields[k] ? fields[k] + ' / ' + v : v;
+        return;
+      }
+      // HP 9 のようなコロンなし
+      var m2 = s.match(/^(HP|MP|SAN|DEX|STR|CON|POW|APP|SIZ|INT|EDU)\s+(\d+)$/i);
+      if (m2) { fields[m2[1].toUpperCase()] = m2[2]; return; }
+      descLines.push(s);
+    }
+    restSegs.forEach(applySeg);
+    for (var i = 0; i < contLines.length; i++) {
+      var line = trimStr(contLines[i]);
+      if (!line) continue;
+      if (RE_KP_LINE.test(line)) { kpLines.push(trimStr(line.replace(RE_KP_LINE, '$1'))); continue; }
+      if (RE_KP_TAG.test(line)) { kpLines.push(trimStr(line.replace(RE_KP_TAG, '$1'))); continue; }
+      splitSegs(line).forEach(applySeg);
+    }
+
+    function num(key) {
+      if (fields[key] == null) return null;
+      var mm = String(fields[key]).match(/-?\d+/);
+      return mm ? parseInt(mm[0], 10) : null;
+    }
+    var appearance = fields['外見'] || fields['外観'] || fields['特徴'] || fields['容姿'] || descLines.join(' ');
+    var role = fields['役割'] || fields['ロール'] || fields['立場'] || '';
+    var skillRaw = fields['技能'] || fields['主要機能'] || fields['できること'] || fields['技能値'] || '';
+    var skills = parseSkillList(skillRaw);
+    // 《》形式が含まれる技能欄
+    if (skillRaw) {
+      var br = extractSkills(skillRaw);
+      br.forEach(function (nm) {
+        var exists = skills.some(function (x) { return x.name === nm; });
+        if (!exists) skills.push({ name: nm, value: null });
+      });
+    }
+    if (!skills.length) {
+      var anyBr = extractSkills(appearance + ' ' + descLines.join(' '));
+      anyBr.forEach(function (nm) { skills.push({ name: nm, value: null }); });
+    }
+
+    return {
+      id: 'npc',
+      type: isPC ? '探索者' : (isEnemy ? '敵' : 'NPC'),
+      isEnemy: isEnemy,
+      isPC: isPC,
+      name: name || '名無し',
+      role: role,
+      appearance: trimStr(appearance),
+      hp: num('HP'), mp: num('MP'), san: num('SAN'),
+      skills: skills,
+      kpMemo: kpLines.join('\n'),
+      raw: [rawFirst].concat(contLines).join('\n')
+    };
+  }
+
+  function parseScenario(rawInput) {
+    var src = String(rawInput == null ? '' : rawInput).replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+    var lines = src.split('\n');
+    var doc = {
+      ok: true,
+      title: '',
+      meta: {},
+      metaOrder: [],
+      overviewParts: [],
+      precautionsParts: [],
+      scenes: [],
+      handouts: [],
+      npcs: [],
+      globalKpNotes: [],
+      closingParts: [],
+      checks: [],
+      stats: {}
+    };
+
+    var scene = null;
+    var section = 'global';       // 'global' | 'overview' | 'precautions' | 'meta:<key>' | 'chars' | scene-* | 'kp'
+    var metaKey = null;
+    var curHo = null, hoQuote = false;
+    var hoCount = 0, npcCount = 0, sceneCount = 0;
+
+    function addSceneLine(type, line) {
+      if (!scene) {
+        if (type === 'kp') doc.globalKpNotes.push(trimStr(line));
+        return;
+      }
+      var last = scene._blocks.length ? scene._blocks[scene._blocks.length - 1] : null;
+      if (last && last.type === type) last.lines.push(line);
+      else scene._blocks.push({ type: type, lines: [line] });
+    }
+    function addSceneKp(text) { if (scene) scene.kpNotes.push(trimStr(text)); else doc.globalKpNotes.push(trimStr(text)); }
+
+    function finishScene() {
+      if (!scene) return;
+      var blocks = [];
+      scene._blocks.forEach(function (b) {
+        var txt = collapseBlank(b.lines.join('\n'));
+        if (txt) blocks.push({ type: b.type, text: txt });
+      });
+      scene.blocks = blocks;
+      var pub = [];
+      blocks.forEach(function (b) {
+        if (b.type === 'public' || b.type === 'body' || b.type === 'other') pub.push(b.text);
+        else if (b.type === 'info') pub.push('【情報】\n' + b.text);
+        else if (b.type === 'judge') pub.push('【判定】\n' + b.text);
+      });
+      scene.publicText = pub.join('\n\n');
+      scene.kpNotes = scene.kpNotes.filter(function (x) { return !!x; });
+      scene.skills = extractSkills(scene.publicText);
+      delete scene._blocks;
+      scene = null;
+    }
+
+    function startScene(title) {
+      finishScene();
+      sceneCount++;
+      var t = trimStr(title).replace(/^[：:]\s*/, '');
+      var noMatch = t.match(/^(?:シーン|Scene)\s*(\d+)/i);
+      scene = {
+        no: noMatch ? parseInt(noMatch[1], 10) : sceneCount,
+        title: t || ('シーン' + sceneCount),
+        blocks: [],
+        _blocks: [],
+        kpNotes: [],
+        skills: []
+      };
+      doc.scenes.push(scene);
+      section = 'scene-body';
+    }
+
+    function finishHo() {
+      if (!curHo) return;
+      var bodyLines = curHo._body;
+      var publicLines = [], secretLines = curHo._kp.slice();
+      bodyLines.forEach(function (ln) {
+        var s = trimStr(ln);
+        if (/^推奨技能\s*[：:]/.test(s)) {
+          var sk = parseSkillList(s.replace(/^推奨技能\s*[：:]\s*/, ''));
+          curHo.recommendedSkills = (curHo.recommendedSkills || []).concat(sk.map(function (x) { return x.name; }));
+          return;
+        }
+        if (/^(?:※|＊)/.test(s) || /^[\[［]\s*KP/i.test(s)) {
+          secretLines.push(trimStr(s.replace(RE_KP_LINE, '$1').replace(RE_KP_TAG, '$1')));
+          return;
+        }
+        var idx = s.indexOf('[KP情報]');
+        if (idx >= 0) {
+          var before = trimStr(s.slice(0, idx));
+          var after = trimStr(s.slice(idx + 6));
+          if (before) publicLines.push(before);
+          if (after) secretLines.push(after);
+          return;
+        }
+        publicLines.push(ln);
+      });
+      curHo.body = collapseBlank(publicLines.join('\n'));
+      curHo.overview = curHo.body;
+      curHo.kpNotes = secretLines.map(trimStr).filter(Boolean);
+      curHo.recommendedSkills = unique(curHo.recommendedSkills || []);
+      curHo.skills = curHo.recommendedSkills.slice();
+      curHo.hasSecret = curHo.kpNotes.length > 0;
+      delete curHo._body;
+      delete curHo._kp;
+      curHo = null;
+      hoQuote = false;
+    }
+
+    function finishNpc() {
+      if (!curNpc) return;
+      doc.npcs.push(curNpc._parsed);
+      curNpc = null;
+    }
+
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i];
+      var t = trimStr(line);
+
+      /* --- HO block mode --- */
+      if (curHo) {
+        if (hoQuote) {
+          if (/^\s*>/.test(line)) {
+            curHo._body.push(line.replace(/^\s*>\s?/, ''));
+            continue;
+          }
+          finishHo();
+          // fallthrough
+        } else {
+          var isStruct = !t || RE_HEADING1.test(t) || RE_HEADING2.test(t) || RE_BLOCK_SCENE.test(t) ||
+            RE_HO_START.test(t) || RE_NPC_START.test(t) ||
+            (function () { var m = t.match(RE_SQUARE); return m && isStructuralSquare(trimStr(m[1])); })();
+          if (isStruct) {
+            finishHo();
+            // fallthrough
+          } else {
+            curHo._body.push(line);
+            continue;
+          }
+        }
+      }
+
+      /* --- NPC block mode: consumes lines until blank / new structural header --- */
+      /* NPC started inline below, so nothing persists here. */
+
+      if (!t) {
+        // blank line: keep inside meta/overview buffers? skip
+        if (section === 'overview') doc.overviewParts.push('');
+        else if (section === 'precautions') doc.precautionsParts.push('');
+        else if (section === 'scene-body' && scene) scene._blocks.length && scene._blocks[scene._blocks.length - 1].lines.push('');
+        continue;
+      }
+
+      /* --- headings --- */
+      var m;
+      if ((m = t.match(RE_HEADING1)) || (m = t.match(RE_HEADING2))) {
+        var htxt = trimStr(m[1]);
+        var isCharHeading = /^(?:登場人物|キャラクター|NPC一覧|探索者一覧)$/.test(htxt);
+        if (!doc.title && !doc.scenes.length && !doc.handouts.length && !doc.npcs.length && doc.overviewParts.length === 0 && section === 'global' && RE_HEADING1.test(t)) {
+          doc.title = htxt;
+        } else if (isCharHeading) {
+          finishScene(); section = 'chars';
+        } else {
+          startScene(htxt);
+        }
+        continue;
+      }
+      if (RE_BLOCK_SCENE.test(t)) {
+        startScene(t.replace(RE_BLOCK_SCENE, '$1'));
+        continue;
+      }
+      if (RE_SQUARE_SCENE.test(t)) {
+        var ms = t.match(RE_SQUARE_SCENE);
+        startScene(trimStr(ms[1] + ' ' + (ms[2] || '')));
+        continue;
+      }
+
+      /* --- HO start --- */
+      if (RE_HO_START.test(t)) {
+        m = t.match(RE_HO_START);
+        finishScene();
+        var num = parseInt(m[1] || m[3], 10) || (hoCount + 1);
+        var titleInline = trimStr(m[2] || m[4] || '');
+        var rest = trimStr(m[5] || '');
+        hoCount++;
+        curHo = {
+          id: 'HO' + num, num: num, title: trimStr(rest || titleInline || ('ハンドアウト' + num)),
+          _body: [], _kp: [], recommendedSkills: [], kpNotes: [], body: '', overview: '', hasSecret: false
+        };
+        hoQuote = /^\s*>/.test(line);
+        doc.handouts.push(curHo);
+        section = 'ho';
+        continue;
+      }
+
+      /* --- NPC start (with continuation lines) --- */
+      if (RE_NPC_START.test(t)) {
+        m = t.match(RE_NPC_START);
+        var tag = m[1];
+        var restN = m[2] || '';
+        var cont = [];
+        var j = i + 1;
+        while (j < lines.length) {
+          var nt = trimStr(lines[j]);
+          if (!nt) break;
+          if (RE_HEADING1.test(nt) || RE_HEADING2.test(nt) || RE_BLOCK_SCENE.test(nt) || RE_HO_START.test(nt) || RE_NPC_START.test(nt)) break;
+          var sq = nt.match(RE_SQUARE);
+          if (sq && isStructuralSquare(trimStr(sq[1]))) break;
+          cont.push(lines[j]);
+          j++;
+        }
+        npcCount++;
+        var np = parseNpcBlock(tag, restN, cont);
+        np.id = 'npc-' + npcCount;
+        if (np.isPC) np.id = 'pc-' + npcCount;
+        i = j - 1;
+        doc.npcs.push(np);
+        section = scene ? 'scene-body' : section;
+        continue;
+      }
+
+      /* --- section header 【...】 --- */
+      if (RE_SQUARE.test(t)) {
+        m = t.match(RE_SQUARE);
+        var key = trimStr(m[1]);
+        var trailing = trimStr(m[2] || '');
+        var kind = SECTION_MAP[key];
+        if (kind) {
+          if (kind === 'overview') { finishScene(); section = 'overview'; if (trailing) doc.overviewParts.push(trailing); continue; }
+          if (kind === 'precautions') { finishScene(); section = 'precautions'; if (trailing) doc.precautionsParts.push(trailing); continue; }
+          if (kind === 'chars') { finishScene(); section = 'chars'; continue; }
+          if (kind === 'meta') {
+            finishScene(); section = 'meta:' + key; metaKey = key;
+            if (doc.metaOrder.indexOf(key) < 0) doc.metaOrder.push(key);
+            doc.meta[key] = trailing || '';
+            continue;
+          }
+          // scene-scoped / kp
+          if (kind === 'kp') {
+            if (trailing) addSceneKp(trailing);
+            section = 'kp';
+            continue;
+          }
+          if (scene) {
+            section = kind;
+            if (trailing) addSceneLine(kind.replace('scene-', '') === 'public' ? 'public' : kind.replace('scene-', ''), trailing);
+          } else {
+            // e.g. 判定/結末 before any scene
+            if (trailing) doc.closingParts.push(trailing);
+            section = 'global';
+          }
+          continue;
+        }
+        // unknown 【...】 at line start: treat as plain text (skill tag etc.)
+      }
+
+      /* --- plain meta line (推奨人数：...) --- */
+      if (RE_META_PLAIN.test(t) && (section === 'global' || section === 'overview' || section === 'precautions')) {
+        m = t.match(RE_META_PLAIN);
+        var mk = m[1], mv = trimStr(m[2]);
+        if (mk === '注意事項' || mk === '注意') {
+          section = 'precautions'; doc.precautionsParts.push(mv);
+        } else {
+          if (doc.metaOrder.indexOf(mk) < 0) doc.metaOrder.push(mk);
+          doc.meta[mk] = mv; section = 'meta:' + mk; metaKey = mk;
+        }
+        continue;
+      }
+
+      /* --- KP memo lines --- */
+      if (RE_KP_LINE.test(t) || RE_KP_TAG.test(t)) {
+        var kpText = trimStr(RE_KP_LINE.test(t) ? t.replace(RE_KP_LINE, '$1') : t.replace(RE_KP_TAG, '$1'));
+        if (section && section.indexOf('scene-') === 0) addSceneKp(kpText);
+        else if (section === 'kp') addSceneKp(kpText);
+        else if (section === 'overview') doc.overviewParts.push('※ ' + kpText); // keep for KP, stripped later
+        else doc.globalKpNotes.push(kpText);
+        continue;
+      }
+
+      /* --- normal text --- */
+      // inline [KP情報] split
+      var kpIdx = t.indexOf('[KP情報]');
+      if (kpIdx >= 0) {
+        var beforeT = trimStr(t.slice(0, kpIdx));
+        var afterT = trimStr(t.slice(kpIdx + 6));
+        if (beforeT) {
+          // fallthrough with line = beforeT
+          line = beforeT; t = beforeT;
+        } else {
+          if (afterT) addSceneKp(afterT);
+          continue;
+        }
+        if (afterT) addSceneKp(afterT);
+      }
+
+      if (section === 'overview') { doc.overviewParts.push(line); continue; }
+      if (section === 'precautions') { doc.precautionsParts.push(line); continue; }
+      if (section.indexOf('meta:') === 0) {
+        doc.meta[metaKey] = trimStr((doc.meta[metaKey] ? doc.meta[metaKey] + '\n' : '') + t);
+        continue;
+      }
+      if (section === 'chars') { continue; }
+      if (section === 'kp') { addSceneKp(t); continue; }
+      if (section.indexOf('scene-') === 0) {
+        var bt = section.replace('scene-', '');
+        if (bt === 'public') addSceneLine('public', line);
+        else if (bt === 'info') addSceneLine('info', line);
+        else if (bt === 'judge') addSceneLine('judge', line);
+        else if (bt === 'other') addSceneLine('other', line);
+        else addSceneLine('body', line);
+        continue;
+      }
+      // global plain text outside scenes
+      if (!doc.scenes.length) {
+        if (!doc.title && doc.overviewParts.length === 0 && doc.handouts.length === 0) doc.title = t;
+        else doc.overviewParts.push(line);
+      } else {
+        doc.closingParts.push(line);
+      }
+    }
+
+    finishHo();
+    finishScene();
+
+    if (!doc.title) doc.title = '無題のシナリオ';
+
+    // clean meta values
+    Object.keys(doc.meta).forEach(function (k) {
+      doc.meta[k] = collapseBlank(doc.meta[k]).replace(/\n+/g, ' ');
+    });
+    doc.overview = collapseBlank(doc.overviewParts.join('\n'));
+    doc.overview = doc.overview.replace(/^※.*$\n?/gm, '').replace(/\n{3,}/g, '\n\n').trim();
+    doc.precautions = collapseBlank(doc.precautionsParts.join('\n'));
+    doc.closing = collapseBlank(doc.closingParts.join('\n'));
+    doc.globalKpNotes = doc.globalKpNotes.map(trimStr).filter(Boolean);
+
+    // recommended skills meta -> array
+    var metaSkillsRaw = doc.meta['推奨技能'] || '';
+    doc.recommendedSkills = parseSkillList(metaSkillsRaw).map(function (x) { return x.name; });
+
+    // checks aggregation
+    var checkMap = {}, checkOrder = [];
+    doc.scenes.forEach(function (sc) {
+      sc.skills.forEach(function (sk) {
+        if (!checkMap[sk]) { checkMap[sk] = { skill: sk, count: 0, scenes: [] }; checkOrder.push(sk); }
+        checkMap[sk].count++;
+        if (checkMap[sk].scenes.indexOf(sc.no) < 0) checkMap[sk].scenes.push(sc.no);
+      });
+    });
+    doc.checks = checkOrder.map(function (k) { return checkMap[k]; })
+      .sort(function (a, b) { return b.count - a.count; });
+
+    doc.stats = {
+      scenes: doc.scenes.length,
+      handouts: doc.handouts.length,
+      npcs: doc.npcs.length,
+      checks: doc.checks.length,
+      kpNotes: doc.scenes.reduce(function (a, s) { return a + s.kpNotes.length; }, 0) + doc.globalKpNotes.length +
+        doc.handouts.reduce(function (a, h) { return a + h.kpNotes.length; }, 0) + doc.npcs.filter(function (n) { return n.kpMemo; }).length
+    };
+
+    delete doc.overviewParts;
+    delete doc.precautionsParts;
+    delete doc.closingParts;
+    delete doc.metaOrder;
+    return doc;
+  }
+
+  function metaVal(doc, keys) {
+    if (!doc || !doc.meta) return '';
+    for (var i = 0; i < keys.length; i++) {
+      var v = doc.meta[keys[i]];
+      if (v) return v;
+    }
+    return '';
+  }
+
+  /* ------------------------------------------------------- text builders */
+  function scenePublicText(sc) {
+    return sc.publicText || '';
+  }
+
+  function sceneKpText(sc) {
+    var out = ['■ シーン' + sc.no + '：' + sc.title.replace(/^シーン\s*\d+\s*[：:]\s*/, '')];
+    if (sc.publicText) out.push(sc.publicText);
+    if (sc.kpNotes.length) {
+      out.push('―― KP情報 ――');
+      sc.kpNotes.forEach(function (n) { out.push('※ ' + n); });
+    }
+    return out.join('\n\n');
+  }
+
+  function hoPublicText(ho) {
+    var out = ['【' + ho.id + '】' + ho.title];
+    if (ho.body) out.push(ho.body);
+    if (ho.recommendedSkills && ho.recommendedSkills.length) out.push('推奨技能：' + ho.recommendedSkills.join('、'));
+    return out.join('\n');
+  }
+
+  function hoKpText(ho) {
+    var out = ['【' + ho.id + '（KP用・非公開）】' + ho.title];
+    if (ho.kpNotes.length) out.push(ho.kpNotes.map(function (n) { return '※ ' + n; }).join('\n'));
+    else out.push('（KP専用情報はありません）');
+    return out.join('\n');
+  }
+
+  function overviewBlock(doc) {
+    var parts = [];
+    parts.push('シナリオ「' + doc.title + '」');
+    var rows = [
+      ['システム', metaVal(doc, ['システム', 'レギュレーション'])],
+      ['推奨人数', metaVal(doc, ['推奨人数', 'プレイ人数'])],
+      ['想定時間', metaVal(doc, ['想定時間', '時間'])],
+      ['舞台', metaVal(doc, ['舞台'])],
+      ['推奨技能', metaVal(doc, ['推奨技能'])]
+    ];
+    rows.forEach(function (r) { if (r[1]) parts.push('【' + r[0] + '】' + r[1]); });
+    if (doc.overview) parts.push('\n【概要】\n' + doc.overview);
+    return parts.join('\n');
+  }
+
+  function generateDistribution(doc, opts) {
+    opts = opts || {};
+    var tpl = opts.template || 'player';
+    var includeKp = !!opts.includeKp;
+    var title = doc.title || '無題のシナリオ';
+    var players = metaVal(doc, ['推奨人数', 'プレイ人数']);
+    var time = metaVal(doc, ['想定時間', '時間']);
+    var sys = metaVal(doc, ['システム', 'レギュレーション']);
+    var stage = metaVal(doc, ['舞台']);
+    var rec = metaVal(doc, ['推奨技能']);
+    var hoBlocks = function (withKp) {
+      return doc.handouts.map(function (ho) {
+        var txt = hoPublicText(ho);
+        if (withKp && ho.kpNotes.length) txt += '\n' + ho.kpNotes.map(function (n) { return '※ ' + n; }).join('\n');
+        return txt;
+      }).join('\n\n');
+    };
+    var kpNote = function () { return includeKp ? '\n\n―― KP情報 ――\n' + allKpText(doc) : ''; };
+
+    if (tpl === 'recruit') {
+      var L = [];
+      L.push('【卓募集】シナリオ「' + title + '」（' + (sys || 'CoC') + '）');
+      L.push('');
+      L.push('システム：' + (sys || '（未記入）'));
+      L.push('プレイ人数：' + (players || '（未記入）') + '（KP 1名）');
+      L.push('想定時間：' + (time || '（未記入）'));
+      if (stage) L.push('舞台：' + stage);
+      if (rec) L.push('推奨技能：' + rec);
+      L.push('');
+      L.push('▼ あらすじ');
+      L.push(doc.overview || '（概要は未記入です）');
+      L.push('');
+      if (doc.handouts.length) {
+        L.push('▼ ハンドアウト');
+        doc.handouts.forEach(function (ho) {
+          L.push('【' + ho.id + '】' + ho.title);
+          var firstPara = ho.body ? ho.body.split(/\n{2,}/)[0] : '';
+          if (firstPara) L.push(firstPara);
+          if (ho.recommendedSkills.length) L.push('推奨技能：' + ho.recommendedSkills.join('、'));
+          if (includeKp && ho.kpNotes.length) L.push(ho.kpNotes.map(function (n) { return '※ ' + n; }).join('\n'));
+          L.push('');
+        });
+      }
+      if (doc.precautions) {
+        L.push('▼ ご注意');
+        L.push(doc.precautions);
+        L.push('');
+      }
+      L.push('▼ お申し込み');
+      L.push('日程：〇月〇日（〇）20:00〜');
+      L.push('ツール：ココフォリア / Discord');
+      L.push('参加希望の方はリプライまたはDMまでお願いします。');
+      if (includeKp) { L.push(''); L.push('―― KP情報 ――'); L.push(allKpText(doc)); }
+      return L.join('\n').trim() + '\n';
+    }
+
+    if (tpl === 'summary') {
+      var S = [];
+      S.push(overviewBlock(doc));
+      S.push('');
+      if (doc.handouts.length) {
+        S.push('【ハンドアウト一覧】');
+        doc.handouts.forEach(function (ho) {
+          S.push('・' + ho.id + '：' + ho.title + (ho.recommendedSkills.length ? '（推奨：' + ho.recommendedSkills.join('、') + '）' : ''));
+          if (includeKp && ho.kpNotes.length) S.push('  ' + ho.kpNotes.map(function (n) { return '※ ' + n; }).join('\n  '));
+        });
+        S.push('');
+      }
+      if (doc.precautions) { S.push('【注意事項】'); S.push(doc.precautions); }
+      if (includeKp) { S.push(''); S.push('―― KP情報 ――'); S.push(allKpText(doc)); }
+      return S.join('\n').trim() + '\n';
+    }
+
+    if (tpl === 'precautions') {
+      return ('シナリオ「' + title + '」\n\n【注意事項】\n' + (doc.precautions || '（注意事項は未記入です）') + '\n').trim() + '\n';
+    }
+
+    // player (default): overview + HO + precautions
+    var P = [];
+    P.push(overviewBlock(doc));
+    if (doc.precautions) { P.push(''); P.push('【注意事項】'); P.push(doc.precautions); }
+    if (doc.handouts.length) {
+      P.push('');
+      P.push('―― ハンドアウト ――');
+      P.push('');
+      P.push(hoBlocks(includeKp));
+    }
+    if (includeKp) { P.push(''); P.push('―― KP情報 ――'); P.push(allKpText(doc)); }
+    return P.join('\n').trim() + '\n';
+  }
+
+  function allKpText(doc) {
+    var out = [];
+    if (doc.globalKpNotes.length) {
+      out.push('【シナリオ全体のKPメモ】');
+      doc.globalKpNotes.forEach(function (n) { out.push('※ ' + n); });
+    }
+    doc.handouts.forEach(function (ho) {
+      if (ho.kpNotes.length) {
+        out.push('【' + ho.id + 'のKP情報】');
+        ho.kpNotes.forEach(function (n) { out.push('※ ' + n); });
+      }
+    });
+    doc.npcs.forEach(function (n) {
+      if (n.kpMemo) {
+        out.push('【' + n.name + 'のKPメモ】');
+        out.push('※ ' + n.kpMemo);
+      }
+    });
+    doc.scenes.forEach(function (sc) {
+      if (sc.kpNotes.length) {
+        out.push('【シーン' + sc.no + '：' + sc.title.replace(/^シーン\s*\d+\s*[：:]\s*/, '') + '】');
+        sc.kpNotes.forEach(function (n) { out.push('※ ' + n); });
+      }
+    });
+    return out.join('\n') || '（KP情報はありません）';
+  }
+
+  function kpMakerText(doc) {
+    var out = [];
+    out.push('■ ' + doc.title + ' ― KP進行メモ');
+    out.push('');
+    out.push('【システム】' + (metaVal(doc, ['システム']) || '（未記入）'));
+    out.push('【推奨人数】' + (metaVal(doc, ['推奨人数', 'プレイ人数']) || '（未記入）'));
+    out.push('【想定時間】' + (metaVal(doc, ['想定時間', '時間']) || '（未記入）'));
+    if (doc.overview) { out.push(''); out.push('【概要】'); out.push(doc.overview); }
+    if (doc.globalKpNotes.length) {
+      out.push(''); out.push('【シナリオ全体のKPメモ】');
+      doc.globalKpNotes.forEach(function (n) { out.push('※ ' + n); });
+    }
+    doc.scenes.forEach(function (sc) {
+      out.push(''); out.push('================================');
+      out.push(sceneKpText(sc));
+    });
+    if (doc.closing) { out.push(''); out.push('================================'); out.push('【結末・補足】'); out.push(doc.closing); }
+    doc.handouts.forEach(function (ho) {
+      if (ho.kpNotes.length) {
+        out.push(''); out.push('================================');
+        out.push('【' + ho.id + 'のKP情報】' + ho.title);
+        ho.kpNotes.forEach(function (n) { out.push('※ ' + n); });
+      }
+    });
+    doc.npcs.forEach(function (n) {
+      out.push(''); out.push('【' + n.type + '】' + n.name + (n.role ? '（' + n.role + '）' : ''));
+      var st = [];
+      if (n.hp != null) st.push('HP ' + n.hp);
+      if (n.mp != null) st.push('MP ' + n.mp);
+      if (n.san != null) st.push('SAN ' + n.san);
+      if (st.length) out.push(st.join(' / '));
+      if (n.skills.length) out.push('技能：' + n.skills.map(function (s) { return s.name + (s.value != null ? s.value : ''); }).join('、'));
+      if (n.appearance) out.push('外見：' + n.appearance);
+      if (n.kpMemo) out.push(n.kpMemo.split('\n').map(function (x) { return '※ ' + x; }).join('\n'));
+    });
+    return out.join('\n').trim() + '\n';
+  }
+
+  /* ---------------------------------------------------------- palette */
+  function collectPaletteSkills(doc) {
+    var order = [], map = {};
+    function add(name, value) {
+      name = trimStr(name).replace(/^《|》$/g, '');
+      if (!name) return;
+      if (!map[name]) { map[name] = { name: name, count: 0, value: null }; order.push(map[name]); }
+      map[name].count++;
+      if (value != null && map[name].value == null) map[name].value = value;
+    }
+    (doc.recommendedSkills || []).forEach(function (s) { add(s, null); });
+    doc.scenes.forEach(function (sc) {
+      sc.skills.forEach(function (s) { add(s, null); });
+    });
+    doc.handouts.forEach(function (ho) {
+      (ho.recommendedSkills || []).forEach(function (s) { add(s, null); });
+    });
+    doc.npcs.forEach(function (n) {
+      n.skills.forEach(function (sk) { add(sk.name, sk.value); });
+    });
+    return order.map(function (x) { return { name: x.name, count: x.count, value: x.value }; });
+  }
+
+  function buildPalette(doc, opts) {
+    opts = opts || {};
+    var ed = opts.edition === '6' ? '6' : '7';
+    var roll = ed === '6' ? 'CCB' : 'CC';
+    var basic = opts.basic !== false;
+    var basicNames = { 'アイデア': 1, '幸運': 1, '知識': 1 };
+    var lines = [];
+    if (basic) {
+      lines.push('1d100<={SAN} 【SAN値チェック】');
+      lines.push(roll + '<=50 【アイデア】');
+      lines.push(roll + '<=50 【幸運】');
+      lines.push(roll + '<=50 【知識】');
+    }
+    var skills = collectPaletteSkills(doc);
+    skills.forEach(function (sk) {
+      if (basic && basicNames[sk.name]) return;
+      var v = sk.value != null ? sk.value : 50;
+      lines.push(roll + '<=' + v + ' 【' + sk.name + '】');
+    });
+    return { edition: ed, lines: lines, text: lines.join('\n'), skills: skills };
+  }
+
+  function buildCharCommands(char, opts) {
+    opts = opts || {};
+    var ed = opts.edition === '6' ? '6' : '7';
+    var roll = ed === '6' ? 'CCB' : 'CC';
+    var lines = ['1d100<={SAN} 【SAN値チェック】'];
+    (char.skills || []).forEach(function (sk) {
+      var v = sk.value != null ? sk.value : 50;
+      lines.push(roll + '<=' + v + ' 【' + sk.name + '】');
+    });
+    if (!char.skills || !char.skills.length) {
+      (char.params || []).forEach(function (p) {
+        lines.push(roll + '<=' + (p.value || 50) + ' 【' + p.label + '】');
+      });
+    }
+    return lines.join('\n');
+  }
+
+  /* ------------------------------------------------------------- koma */
+  var NPC_COLORS = ['#3f5f8a', '#7a2e3a', '#0e7c7b', '#5a4a7a', '#6b5436', '#2f6b57'];
+
+  function buildCharacters(doc) {
+    var list = [];
+    var npcIdx = 0;
+    doc.npcs.forEach(function (n) {
+      var status = [];
+      var hp = n.hp != null ? n.hp : 10, mp = n.mp != null ? n.mp : 10, san = n.san != null ? n.san : 50;
+      status.push({ label: 'HP', value: hp, max: hp });
+      status.push({ label: 'MP', value: mp, max: mp });
+      status.push({ label: 'SAN', value: san, max: san });
+      var memoParts = [];
+      if (n.role) memoParts.push('役割：' + n.role);
+      if (n.appearance) memoParts.push('外見：' + n.appearance);
+      if (n.kpMemo) memoParts.push('※ ' + n.kpMemo);
+      var params = n.skills.map(function (sk) { return { label: sk.name, value: sk.value != null ? String(sk.value) : '50' }; });
+      var ch = {
+        id: n.id,
+        kind: n.isPC ? 'explorer' : (n.isEnemy ? 'enemy' : 'npc'),
+        label: n.isPC ? '探索者' : (n.isEnemy ? '敵' : 'NPC'),
+        name: n.name,
+        role: n.role,
+        appearance: n.appearance,
+        kpMemo: n.kpMemo,
+        memo: memoParts.join('\n'),
+        initiative: 0,
+        status: status,
+        params: params,
+        skills: n.skills.slice(),
+        color: NPC_COLORS[npcIdx % NPC_COLORS.length],
+        secret: false,
+        from: 'npc'
+      };
+      npcIdx++;
+      ch.commands = buildCharCommands(ch, { edition: '7' });
+      list.push(ch);
+    });
+    doc.handouts.forEach(function (ho, i) {
+      var skills = (ho.recommendedSkills || []).map(function (s) { return { name: s, value: null }; });
+      var params = skills.map(function (sk) { return { label: sk.name, value: '50' }; });
+      var memo = '【' + ho.id + '】' + ho.title;
+      if (ho.body) memo += '\n' + ho.body;
+      var ch = {
+        id: 'explorer-' + ho.id.toLowerCase(),
+        kind: 'explorer',
+        label: '探索者',
+        hoId: ho.id,
+        name: '探索者' + (ho.num || (i + 1)),
+        role: ho.title,
+        appearance: '',
+        kpMemo: '',
+        memo: memo,
+        initiative: 0,
+        status: [{ label: 'HP', value: 12, max: 12 }, { label: 'MP', value: 10, max: 10 }, { label: 'SAN', value: 60, max: 60 }],
+        params: params,
+        skills: skills,
+        color: ['#1f4b82', '#2f6b57', '#8a5630', '#5a4a7a'][i % 4],
+        secret: false,
+        from: 'ho'
+      };
+      ch.commands = buildCharCommands(ch, { edition: '7' });
+      list.push(ch);
+    });
+    return list;
+  }
+
+  function buildKomaObject(char) {
+    var data = {
+      name: String(char.name || '名無し'),
+      memo: String(char.memo || ''),
+      initiative: Number(char.initiative) || 0,
+      externalUrl: '',
+      status: (char.status || []).map(function (s) {
+        var val = Number(s.value); if (isNaN(val)) val = 0;
+        var mx = Number(s.max); if (isNaN(mx)) mx = val;
+        return { label: String(s.label || ''), value: val, max: mx };
+      }),
+      params: (char.params || []).map(function (p) { return { label: String(p.label || ''), value: String(p.value == null ? '' : p.value) }; }),
+      faces: [],
+      secret: !!char.secret,
+      invisible: false,
+      hideStatus: false,
+      color: String(char.color || '#3f5f8a'),
+      commands: String(char.commands || '')
+    };
+    return { kind: 'character', data: data };
+  }
+
+  function buildKomaJson(char) {
+    // CCFOLIA は pretty-print された複数行 JSON を受け付けないため、必ず 1 行の JSON 文字列にする
+    return JSON.stringify(buildKomaObject(char));
+  }
+
+  /* --------------------------------------------------------------- zip */
+  var CRC_TABLE = (function () {
+    var t = new Uint32Array(256);
+    for (var n = 0; n < 256; n++) {
+      var c = n;
+      for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      t[n] = c >>> 0;
+    }
+    return t;
+  })();
+
+  function crc32(bytes) {
+    var crc = 0xFFFFFFFF;
+    for (var i = 0; i < bytes.length; i++) crc = CRC_TABLE[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+    return (crc ^ 0xFFFFFFFF) >>> 0;
+  }
+
+  function utf8Bytes(str) {
+    if (typeof TextEncoder !== 'undefined') return new TextEncoder().encode(str);
+    var out = [], i, c;
+    for (i = 0; i < str.length; i++) {
+      c = str.charCodeAt(i);
+      if (c < 0x80) out.push(c);
+      else if (c < 0x800) out.push(0xC0 | (c >> 6), 0x80 | (c & 63));
+      else if (c < 0xD800 || c >= 0xE000) out.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+      else { i++; c = 0x10000 + (((c & 0x3FF) << 10) | (str.charCodeAt(i) & 0x3FF)); out.push(0xF0 | (c >> 18), 0x80 | ((c >> 12) & 63), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63)); }
+    }
+    return new Uint8Array(out);
+  }
+
+  function concatBytes(list) {
+    var total = 0, i;
+    for (i = 0; i < list.length; i++) total += list[i].length;
+    var out = new Uint8Array(total), p = 0;
+    for (i = 0; i < list.length; i++) { out.set(list[i], p); p += list[i].length; }
+    return out;
+  }
+
+  /**
+   * 外部ライブラリなしの ZIP 生成（無圧縮 / STORE、UTF-8 ファイル名フラグ付き）
+   * files: [{ name: "dir/file.txt", data: string | Uint8Array }]
+   */
+  function buildZip(files) {
+    var chunks = [], central = [], offset = 0;
+    var now = new Date();
+    var dosTime = ((now.getHours() & 31) << 11) | ((now.getMinutes() & 63) << 5) | ((now.getSeconds() >> 1) & 31);
+    var dosDate = (((now.getFullYear() - 1980) & 127) << 9) | (((now.getMonth() + 1) & 15) << 5) | (now.getDate() & 31);
+
+    files.forEach(function (f) {
+      var nameBytes = utf8Bytes(String(f.name));
+      var data = (typeof f.data === 'string') ? utf8Bytes(f.data) : (f.data instanceof Uint8Array ? f.data : new Uint8Array(f.data));
+      var crc = crc32(data);
+
+      var lh = new Uint8Array(30 + nameBytes.length);
+      var dv = new DataView(lh.buffer);
+      dv.setUint32(0, 0x04034b50, true);
+      dv.setUint16(4, 20, true);
+      dv.setUint16(6, 0x0800, true);      // UTF-8
+      dv.setUint16(8, 0, true);           // stored
+      dv.setUint16(10, dosTime, true);
+      dv.setUint16(12, dosDate, true);
+      dv.setUint32(14, crc, true);
+      dv.setUint32(18, data.length, true);
+      dv.setUint32(22, data.length, true);
+      dv.setUint16(26, nameBytes.length, true);
+      dv.setUint16(28, 0, true);
+      lh.set(nameBytes, 30);
+
+      var ch = new Uint8Array(46 + nameBytes.length);
+      var cv = new DataView(ch.buffer);
+      cv.setUint32(0, 0x02014b50, true);
+      cv.setUint16(4, 20, true);
+      cv.setUint16(6, 20, true);
+      cv.setUint16(8, 0x0800, true);
+      cv.setUint16(10, 0, true);
+      cv.setUint16(12, dosTime, true);
+      cv.setUint16(14, dosDate, true);
+      cv.setUint32(16, crc, true);
+      cv.setUint32(20, data.length, true);
+      cv.setUint32(24, data.length, true);
+      cv.setUint16(28, nameBytes.length, true);
+      cv.setUint32(42, offset, true);
+      ch.set(nameBytes, 46);
+
+      chunks.push(lh); chunks.push(data);
+      central.push(ch);
+      offset += lh.length + data.length;
+    });
+
+    var centralSize = 0;
+    central.forEach(function (c) { centralSize += c.length; });
+    var eocd = new Uint8Array(22);
+    var ev = new DataView(eocd.buffer);
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(8, files.length, true);
+    ev.setUint16(10, files.length, true);
+    ev.setUint32(12, centralSize, true);
+    ev.setUint32(16, offset, true);
+
+    chunks = chunks.concat(central);
+    chunks.push(eocd);
+    return concatBytes(chunks);
+  }
+
+  /* ------------------------------------------------------ distribution files */
+  function buildDistributionFiles(doc, opts) {
+    opts = opts || {};
+    var theme = opts.theme || 'light';
+    var title = doc.title || '無題のシナリオ';
+    var files = [];
+    var add = function (name, content) { files.push({ name: name, content: content, text: true }); };
+
+    // 配布文
+    add('01_配布文/プレイヤー配布用_概要とHO.txt', generateDistribution(doc, { template: 'player', includeKp: false }));
+    add('01_配布文/募集文.txt', generateDistribution(doc, { template: 'recruit', includeKp: false }));
+    add('01_配布文/シナリオ概要.txt', generateDistribution(doc, { template: 'summary', includeKp: false }));
+    add('01_配布文/注意事項.txt', generateDistribution(doc, { template: 'precautions', includeKp: false }));
+    if (opts.includeKpDist) {
+      add('01_配布文/プレイヤー配布用_KP情報込み.txt', generateDistribution(doc, { template: 'player', includeKp: true }));
+    }
+
+    // シーン
+    doc.scenes.forEach(function (sc) {
+      var nm = '02_シーン/シーン' + pad2(sc.no) + '_' + sanitizeFilename(sc.title.replace(/^シーン\s*\d+\s*[：:]\s*/, ''), 'scene') + '_公開.txt';
+      add(nm, '【シーン' + sc.no + '：' + sc.title + '】\n\n' + (sc.publicText || '') + '\n');
+    });
+    add('02_シーン/KP進行メモ.txt', kpMakerText(doc));
+
+    // ハンドアウト
+    doc.handouts.forEach(function (ho) {
+      var safe = sanitizeFilename(ho.title, 'handout');
+      add('03_ハンドアウト/' + ho.id + '_プレイヤー配布用.txt', hoPublicText(ho) + '\n');
+      if (ho.hasSecret) add('03_ハンドアウト/' + ho.id + '_KP用_非公開.txt', hoKpText(ho) + '\n');
+    });
+
+    // チャットパレット
+    var pal7 = buildPalette(doc, { edition: '7', basic: opts.paletteBasic !== false });
+    var pal6 = buildPalette(doc, { edition: '6', basic: opts.paletteBasic !== false });
+    add('04_チャットパレット/チャットパレット_CoC7版.txt',
+      '# シナリオ「' + title + '」 チャットパレット（CoC 7版）\n# 技能値は仮に 50 です。キャラクターシートに合わせて数値を書き換えてください。\n# ココフォリアのチャットパレットに貼り付けて使えます。\n\n' + pal7.text + '\n');
+    add('04_チャットパレット/チャットパレット_CoC6版.txt',
+      '# シナリオ「' + title + '」 チャットパレット（CoC 6版）\n# 技能値は仮に 50 です。キャラクターシートに合わせて数値を書き換えてください。\n\n' + pal6.text + '\n');
+
+    // キャラクター コマ JSON
+    var chars = opts.characters || buildCharacters(doc);
+    chars.forEach(function (ch) {
+      var fname = '05_キャラクター/コマ_' + (ch.kind === 'explorer' ? '探索者_' : (ch.kind === 'enemy' ? '敵_' : 'NPC_')) + sanitizeFilename(ch.name, ch.id) + '.json';
+      add(fname, buildKomaJson(ch));
+    });
+
+    // カード (PNG は呼び出し側で追加)
+    add('07_README_配布セット.txt', buildSetReadme(doc, opts));
+    return files;
+  }
+
+  function buildSetReadme(doc, opts) {
+    var L = [];
+    L.push('============================================================');
+    L.push('  配布セット ― ' + doc.title);
+    L.push('  シナリオ配布セット / ユキオ｜TRPG・暮らしの便利ツール');
+    L.push('============================================================');
+    L.push('');
+    L.push('この ZIP は、シナリオ原稿から書き出した配布用素材一式です。');
+    L.push('');
+    L.push('■ フォルダ構成');
+    L.push('  01_配布文/             プレイヤーへ配る配布文・募集文・概要・注意事項（KP情報は自動で除去済み）');
+    L.push('  02_シーン/             シーンごとの公開テキストと、KP向け進行メモ（KP情報込み）');
+    L.push('  03_ハンドアウト/        HOごとのプレイヤー配布用テキスト（KP情報があるHOは KP用_非公開.txt も同梱）');
+    L.push('  04_チャットパレット/    CoC 7版 / 6版のチャットパレット候補（技能値は仮に50）');
+    L.push('  05_キャラクター/        ココフォリア公式クリップボードJSON（1行JSON）');
+    L.push('  06_カード/             ハンドアウトカード・NPCカードの PNG（テーマ：' + (opts.themeName || opts.theme || 'light') + '）');
+    L.push('  07_README_配布セット.txt このファイル');
+    L.push('');
+    L.push('■ ココフォリアでの使い方（コマJSON）');
+    L.push('  1. 05_キャラクター/ の .json をテキストエディタで開き、中身を全文コピーする');
+    L.push('     （アプリの「クリップボードにコピー」ボタンからでも同じです）');
+    L.push('  2. ココフォリアのルームを開き、盤面をクリックして Ctrl+V（Mac は ⌘V）');
+    L.push('  3. キャラクターのコマが生成されます。名前・ステータス・チャットパレットが入った状態です');
+    L.push('');
+    L.push('  ※ 本ツールが書き出すのは「ココフォリア公式クリップボードJSON（kind: character）」です。');
+    L.push('     ココフォリアの「部屋データ ZIP」そのものは生成しません（部屋ZIPの内部形式は非公開で、');
+    L.push('     バージョンによって変わるため、対応を装わない方針です）。');
+    L.push('');
+    L.push('■ 注意');
+    L.push('  ・チャットパレットの技能値は仮に 50 で出力しています。キャラクターシートに合わせて書き換えてください。');
+    L.push('  ・カード PNG に含まれる内容は原稿から自動抽出したものです。配る前に必ず内容を確認してください。');
+    L.push('  ・KP情報（※ / [KP情報]）はプレイヤー配布用のテキストから除去していますが、');
+    L.push('    配布前に一度全文を確認することをおすすめします。');
+    L.push('');
+    L.push('生成日時：' + new Date().toISOString().replace('T', ' ').slice(0, 16) + ' UTC');
+    L.push('ツール：シナリオ配布セット（' + (opts.edition === 'free' ? '無料体験版' : '完全版') + ' v1.0.0）');
+    return L.join('\r\n') + '\r\n';
+  }
+
+  /* ============================================================ canvas cards */
+  var CARD_FONTS = {
+    sans: '"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo","Noto Sans JP","Noto Sans CJK JP","Noto Sans CJK KR","IPAGothic",sans-serif',
+    serif: '"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP","Noto Serif CJK KR","IPAPMincho",serif'
+  };
+
+  var CARD_THEMES = {
+    light: {
+      key: 'light', name: 'ライト', font: 'sans',
+      bg: '#F7F5EF', bg2: '#ECEFF4', panel: '#FFFFFF', ink: '#16233B', sub: '#4E5F78',
+      accent: '#2F5D8A', accent2: '#0E7C7B', line: '#D5DCE6', badgeBg: '#16233B', badgeInk: '#FFFFFF',
+      chipBg: '#E9EEF5', chipInk: '#1F3C5C', soft: '#EEF2F7', wm: 'rgba(22,35,59,0.10)'
+    },
+    dark: {
+      key: 'dark', name: 'ダーク', font: 'sans',
+      bg: '#0F1A2C', bg2: '#15253E', panel: '#1A2C46', ink: '#F1F5FB', sub: '#A9BAD0',
+      accent: '#7FB0E8', accent2: '#59C9BF', line: '#2C405F', badgeBg: '#7FB0E8', badgeInk: '#0B1524',
+      chipBg: '#22385A', chipInk: '#DCE9F8', soft: '#162740', wm: 'rgba(241,245,251,0.10)'
+    },
+    classic: {
+      key: 'classic', name: 'クラシック', font: 'serif',
+      bg: '#F2EFE8', bg2: '#E7E3DA', panel: '#FBF9F4', ink: '#24211D', sub: '#5C564D',
+      accent: '#7A2E3A', accent2: '#3C5A52', line: '#D3CCC0', badgeBg: '#7A2E3A', badgeInk: '#FBF9F4',
+      chipBg: '#EAE4D9', chipInk: '#4A2A31', soft: '#ECE7DD', wm: 'rgba(36,33,29,0.10)'
+    }
+  };
+
+  function getTheme(key) { return CARD_THEMES[key] || CARD_THEMES.light; }
+  function cardFont(theme, weight) {
+    var fam = CARD_FONTS[theme.font] || CARD_FONTS.sans;
+    return (weight || '400') + ' ' + fam;
+  }
+
+  function roundRectPath(ctx, x, y, w, h, r) {
+    var rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr);
+    ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+    ctx.closePath();
+  }
+  function fillRound(ctx, x, y, w, h, r, color) {
+    roundRectPath(ctx, x, y, w, h, r);
+    ctx.fillStyle = color; ctx.fill();
+  }
+  function strokeRound(ctx, x, y, w, h, r, color, lw) {
+    roundRectPath(ctx, x, y, w, h, r);
+    ctx.strokeStyle = color; ctx.lineWidth = lw || 2; ctx.stroke();
+  }
+
+  /**
+   * 日本語テキストを幅 maxWidth で折り返す。
+   * 最後に maxLines を超えた場合は末尾を「…」にして切る。
+   */
+  function wrapText(ctx, text, maxWidth, maxLines) {
+    var src = String(text == null ? '' : text).replace(/\r\n?/g, '\n');
+    var paragraphs = src.split('\n');
+    var lines = [];
+    var truncated = false;
+    var noLineHead = '、。，．・：；？！）」』】〉》ー…,.!?:;)]}';
+
+    for (var pi = 0; pi < paragraphs.length; pi++) {
+      var para = paragraphs[pi];
+      if (!para) { if (lines.length && lines[lines.length - 1] !== '') lines.push(''); continue; }
+      var line = '';
+      for (var ci = 0; ci < para.length; ci++) {
+        var ch = para[ci];
+        var test = line + ch;
+        if (ctx.measureText(test).width > maxWidth && line.length > 0) {
+          if (noLineHead.indexOf(ch) >= 0 && ctx.measureText(test).width <= maxWidth * 1.08) {
+            line = test; continue;
+          }
+          lines.push(line);
+          line = ch;
+          if (maxLines && lines.length >= maxLines) { truncated = true; break; }
+        } else {
+          line = test;
+        }
+      }
+      if (truncated) break;
+      if (line) lines.push(line);
+      if (maxLines && lines.length >= maxLines && pi < paragraphs.length - 1) { truncated = true; break; }
+    }
+    if (maxLines && lines.length > maxLines) { lines = lines.slice(0, maxLines); truncated = true; }
+    if (truncated && lines.length) {
+      var last = lines[lines.length - 1];
+      while (last.length > 1 && ctx.measureText(last + '…').width > maxWidth) last = last.slice(0, -1);
+      lines[lines.length - 1] = last.replace(/…$/, '') + '…';
+    }
+    return lines;
+  }
+
+  /**
+   * フォントサイズを自動で下げながら maxWidth × maxHeight に収める
+   * opts: {maxWidth, maxHeight, maxLines, maxFont, minFont, weight, lineHeight(ratio), family}
+   */
+  function fitText(ctx, text, opts) {
+    var maxFont = opts.maxFont || 40, minFont = opts.minFont || 20;
+    var lh = opts.lineHeight || 1.6;
+    for (var fs = maxFont; fs >= minFont; fs -= 2) {
+      ctx.font = (opts.weight || '400') + ' ' + fs + 'px ' + (opts.family || CARD_FONTS.sans);
+      var maxLines = opts.maxLines || Math.floor(opts.maxHeight / (fs * lh));
+      var lines = wrapText(ctx, text, opts.maxWidth, maxLines);
+      var height = lines.length * fs * lh;
+      if (height <= opts.maxHeight && (!opts.maxLines || lines.length <= opts.maxLines)) {
+        return { fontSize: fs, lines: lines, lineHeight: fs * lh, height: height };
+      }
+    }
+    ctx.font = (opts.weight || '400') + ' ' + minFont + 'px ' + (opts.family || CARD_FONTS.sans);
+    var ml = opts.maxLines || Math.max(1, Math.floor(opts.maxHeight / (minFont * lh)));
+    var ls = wrapText(ctx, text, opts.maxWidth, ml);
+    return { fontSize: minFont, lines: ls, lineHeight: minFont * lh, height: ls.length * minFont * lh };
+  }
+
+  function drawLines(ctx, lines, x, y, lineHeight, color, align) {
+    ctx.fillStyle = color;
+    ctx.textBaseline = 'top';
+    ctx.textAlign = align || 'left';
+    for (var i = 0; i < lines.length; i++) {
+      ctx.fillText(lines[i], x, y + i * lineHeight);
+    }
+    ctx.textAlign = 'left';
+  }
+
+  function measurePill(ctx, text, fontSize, padX, padY, weight) {
+    ctx.font = (weight || '700') + ' ' + fontSize + 'px ' + CARD_FONTS.sans;
+    var w = ctx.measureText(text).width + padX * 2;
+    return { w: w, h: fontSize + padY * 2 };
+  }
+
+  function drawPill(ctx, text, x, y, o) {
+    o = o || {};
+    var fontSize = o.fontSize || 28, padX = o.padX == null ? 22 : o.padX, padY = o.padY == null ? 12 : o.padY;
+    var family = o.family || CARD_FONTS.sans;
+    ctx.font = (o.weight || '700') + ' ' + fontSize + 'px ' + family;
+    var w = ctx.measureText(text).width + padX * 2, h = fontSize + padY * 2;
+    fillRound(ctx, x, y, w, h, o.radius == null ? h / 2 : o.radius, o.bg || '#16233B');
+    if (o.border) strokeRound(ctx, x, y, w, h, o.radius == null ? h / 2 : o.radius, o.border, o.borderWidth || 2);
+    ctx.fillStyle = o.fg || '#FFFFFF';
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText(text, x + padX, y + h / 2 + 1);
+    ctx.textBaseline = 'top';
+    return w;
+  }
+
+  function drawCardBackground(ctx, W, H, theme) {
+    var g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, theme.bg); g.addColorStop(1, theme.bg2);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    // subtle dot grid
+    ctx.save();
+    ctx.fillStyle = theme.line;
+    ctx.globalAlpha = 0.55;
+    for (var y = 40; y < H; y += 44) {
+      for (var x = 40; x < W; x += 44) {
+        ctx.beginPath(); ctx.arc(x, y, 1.6, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    ctx.restore();
+    // top accent line
+    ctx.fillStyle = theme.accent;
+    ctx.fillRect(0, 0, W, 10);
+    // soft corner arc
+    ctx.save();
+    ctx.strokeStyle = theme.accent; ctx.globalAlpha = 0.10; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(W - 60, 60, 260, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawWatermark(ctx, W, H, theme, label) {
+    ctx.save();
+    ctx.translate(W / 2, H / 2);
+    ctx.rotate(-Math.PI / 7);
+    ctx.font = '800 ' + Math.round(Math.min(W, H) * 0.22) + 'px ' + CARD_FONTS.sans;
+    ctx.fillStyle = theme.wm;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(label, 0, 0);
+    ctx.restore();
+    // corner pill
+    var txt = label;
+    ctx.font = '700 26px ' + CARD_FONTS.sans;
+    var w = ctx.measureText(txt).width + 44;
+    fillRound(ctx, W - 64 - w, H - 64 - 44, w, 44, 22, 'rgba(210,75,50,0.94)');
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(txt, W - 64 - w / 2, H - 64 - 22 + 1);
+    ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  }
+
+  function drawHandoutCard(canvas, doc, ho, opts) {
+    opts = opts || {};
+    var W = 1080, H = 1350, M = 76;
+    var theme = getTheme(opts.theme);
+    var free = opts.edition === 'free';
+    var variant = (opts.variant === 'kp' && ho.hasSecret) ? 'kp' : 'public';
+    canvas.width = W; canvas.height = H;
+    var ctx = canvas.getContext('2d');
+    var family = CARD_FONTS[theme.font] || CARD_FONTS.sans;
+
+    drawCardBackground(ctx, W, H, theme);
+
+    // top kicker
+    ctx.fillStyle = theme.accent;
+    fillRound(ctx, M, 74, 92, 10, 5, theme.accent);
+    ctx.font = '700 25px ' + CARD_FONTS.sans;
+    ctx.fillStyle = theme.sub;
+    ctx.textAlign = 'right'; ctx.textBaseline = 'top';
+    ctx.fillText('SCENARIO HANDOUT', W - M, 64);
+    ctx.textAlign = 'left';
+
+    // pills row
+    var y = 116;
+    var x = M;
+    x += drawPill(ctx, ho.id || 'HO', x, y, { fontSize: 36, padX: 26, padY: 12, bg: theme.accent, fg: '#FFFFFF', weight: '800' }) + 14;
+    if (variant === 'kp') {
+      x += drawPill(ctx, 'KP用・非公開', x, y, { fontSize: 28, padX: 22, padY: 16, bg: theme.badgeBg, fg: theme.badgeInk }) + 14;
+    } else {
+      x += drawPill(ctx, '公開', x, y, { fontSize: 28, padX: 22, padY: 16, bg: theme.chipBg, fg: theme.chipInk, border: theme.line }) + 14;
+    }
+    if (free) drawPill(ctx, '無料体験版', x, y, { fontSize: 24, padX: 18, padY: 17, bg: 'rgba(210,75,50,0.94)', fg: '#FFFFFF' });
+
+    // title
+    y = 224;
+    var titleFit = fitText(ctx, ho.title || 'ハンドアウト', {
+      maxWidth: W - M * 2, maxHeight: 230, maxLines: 2, maxFont: 80, minFont: 50, weight: '800',
+      lineHeight: 1.18, family: family
+    });
+    ctx.font = '800 ' + titleFit.fontSize + 'px ' + family;
+    drawLines(ctx, titleFit.lines, M, y, titleFit.lineHeight, theme.ink);
+    y += titleFit.height + 26;
+
+    // divider
+    ctx.fillStyle = theme.line; ctx.fillRect(M, y, W - M * 2, 2);
+    y += 34;
+
+    // skills area reserved at bottom
+    var skills = ho.recommendedSkills || [];
+    var skillsBlockH = skills.length ? 132 : 0;
+    var footerY = H - 74;
+    var skillsTop = H - 150 - skillsBlockH;
+
+    // ---- body area ----
+    var bodyAreaTop = y;
+    var bodyAreaBottom = skillsTop - 16;
+    var bodyAreaH = bodyAreaBottom - bodyAreaTop;
+
+    if (variant === 'kp') {
+      var overviewH = Math.floor(bodyAreaH * 0.40);
+      // public summary (small)
+      ctx.font = '700 26px ' + family;
+      ctx.fillStyle = theme.accent;
+      ctx.fillText('概要', M, y);
+      y += 46;
+      var ovFit = fitText(ctx, ho.body || '（本文なし）', {
+        maxWidth: W - M * 2, maxHeight: overviewH - 46, maxLines: 8, maxFont: 38, minFont: 24,
+        weight: '400', lineHeight: 1.6, family: family
+      });
+      ctx.font = '400 ' + ovFit.fontSize + 'px ' + family;
+      drawLines(ctx, ovFit.lines, M, y, ovFit.lineHeight, theme.ink);
+      y += overviewH;
+
+      // KP panel
+      var panelTop = y;
+      var panelH = bodyAreaBottom - panelTop;
+      fillRound(ctx, M, panelTop, W - M * 2, panelH, 22, theme.panel);
+      strokeRound(ctx, M, panelTop, W - M * 2, panelH, 22, theme.line, 2);
+      fillRound(ctx, M, panelTop, 12, panelH, 6, theme.accent);
+      ctx.font = '700 28px ' + family;
+      ctx.fillStyle = theme.accent;
+      ctx.fillText('KP専用情報（非公開）', M + 42, panelTop + 30);
+      var kpText = (ho.kpNotes || []).map(function (n) { return '※ ' + n; }).join('\n') || '（KP専用情報はありません）';
+      var kpFit = fitText(ctx, kpText, {
+        maxWidth: W - M * 2 - 84, maxHeight: panelH - 96, maxLines: 12, maxFont: 34, minFont: 22,
+        weight: '400', lineHeight: 1.58, family: family
+      });
+      ctx.font = '400 ' + kpFit.fontSize + 'px ' + family;
+      drawLines(ctx, kpFit.lines, M + 42, panelTop + 78, kpFit.lineHeight, theme.ink);
+    } else {
+      // section label
+      ctx.font = '700 28px ' + CARD_FONTS.sans;
+      ctx.fillStyle = theme.accent;
+      ctx.fillText('概 要', M, y);
+      y += 52;
+      var bodyFit = fitText(ctx, ho.body || '（本文は原稿に書かれていません）', {
+        maxWidth: W - M * 2, maxHeight: bodyAreaBottom - y, maxLines: 18, maxFont: 48, minFont: 26,
+        weight: '400', lineHeight: 1.66, family: family
+      });
+      ctx.font = '400 ' + bodyFit.fontSize + 'px ' + family;
+      drawLines(ctx, bodyFit.lines, M, y, bodyFit.lineHeight, theme.ink);
+    }
+
+    // ---- skills ----
+    if (skills.length) {
+      var sy = skillsTop;
+      ctx.fillStyle = theme.line; ctx.fillRect(M, sy, W - M * 2, 2);
+      sy += 24;
+      ctx.font = '700 26px ' + CARD_FONTS.sans;
+      ctx.fillStyle = theme.accent;
+      ctx.fillText('推奨技能', M, sy);
+      var cx = M, cy = sy + 46, size = 30;
+      for (var i = 0; i < skills.length; i++) {
+        ctx.font = '700 ' + size + 'px ' + CARD_FONTS.sans;
+        var tw = ctx.measureText(skills[i]).width;
+        var pw = tw + 40, ph = 54;
+        if (cx + pw > W - M && cx > M) { cx = M; cy += ph + 12; }
+        fillRound(ctx, cx, cy, pw, ph, 14, theme.chipBg);
+        strokeRound(ctx, cx, cy, pw, ph, 14, theme.line, 2);
+        ctx.fillStyle = theme.chipInk;
+        ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        ctx.fillText(skills[i], cx + 20, cy + ph / 2 + 1);
+        ctx.textBaseline = 'top';
+        cx += pw + 12;
+      }
+    }
+
+    // ---- footer ----
+    ctx.fillStyle = theme.line; ctx.fillRect(M, H - 112, W - M * 2, 2);
+    ctx.font = '600 25px ' + CARD_FONTS.sans;
+    ctx.fillStyle = theme.sub;
+    ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    var ft = wrapText(ctx, doc.title || 'シナリオ', W - M * 2 - 260, 1)[0] || 'シナリオ';
+    ctx.fillText(ft, M, H - 86);
+    if (!free) {
+      ctx.textAlign = 'right';
+      ctx.fillText('シナリオ配布セット', W - M, H - 86);
+    }
+    ctx.textAlign = 'left';
+
+    if (free) drawWatermark(ctx, W, H, theme, '体験版');
+
+    return { width: W, height: H, variant: variant, theme: theme.key };
+  }
+
+  function drawNpcCard(canvas, doc, npc, opts) {
+    opts = opts || {};
+    var W = 1200, H = 675, M = 64;
+    var theme = getTheme(opts.theme);
+    var free = opts.edition === 'free';
+    canvas.width = W; canvas.height = H;
+    var ctx = canvas.getContext('2d');
+    var family = CARD_FONTS[theme.font] || CARD_FONTS.sans;
+
+    drawCardBackground(ctx, W, H, theme);
+
+    // top pills
+    var y = 58;
+    var x = M;
+    var typeLabel = npc.kind === 'enemy' ? 'ENEMY' : 'NPC';
+    x += drawPill(ctx, typeLabel, x, y, { fontSize: 26, padX: 22, padY: 10, bg: theme.accent, fg: '#FFFFFF', weight: '800' }) + 12;
+    if (npc.role) x += drawPill(ctx, npc.role, x, y + 2, { fontSize: 22, padX: 18, padY: 12, bg: theme.chipBg, fg: theme.chipInk, border: theme.line }) + 12;
+    if (free) drawPill(ctx, '無料体験版', x, y + 2, { fontSize: 20, padX: 16, padY: 13, bg: 'rgba(210,75,50,0.94)', fg: '#FFFFFF' });
+
+    // name
+    var nameFit = fitText(ctx, npc.name || '名無し', {
+      maxWidth: 640, maxHeight: 170, maxLines: 2, maxFont: 68, minFont: 38, weight: '800',
+      lineHeight: 1.16, family: family
+    });
+    ctx.font = '800 ' + nameFit.fontSize + 'px ' + family;
+    drawLines(ctx, nameFit.lines, M, 136, nameFit.lineHeight, theme.ink);
+    var ny = 136 + nameFit.height + 14;
+
+    // divider
+    ctx.fillStyle = theme.accent; fillRound(ctx, M, ny, 64, 5, 2, theme.accent);
+    ny += 26;
+
+    // appearance
+    var appText = npc.appearance || '（外見メモなし）';
+    var appFit = fitText(ctx, appText, {
+      maxWidth: 640, maxHeight: 220, maxLines: 5, maxFont: 31, minFont: 20, weight: '400',
+      lineHeight: 1.62, family: family
+    });
+    ctx.font = '400 ' + appFit.fontSize + 'px ' + family;
+    drawLines(ctx, appFit.lines, M, ny, appFit.lineHeight, theme.ink);
+    ny += appFit.height + 14;
+
+    // kp memo (if fits)
+    if (npc.kpMemo) {
+      var kpFit = fitText(ctx, '※ ' + npc.kpMemo, {
+        maxWidth: 640, maxHeight: 72, maxLines: 2, maxFont: 23, minFont: 17, weight: '400',
+        lineHeight: 1.5, family: family
+      });
+      ctx.font = '400 ' + kpFit.fontSize + 'px ' + family;
+      drawLines(ctx, kpFit.lines, M, ny, kpFit.lineHeight, theme.sub);
+    }
+
+    // right panel
+    var px = 744, py = 58, pw = W - px - M, ph = H - 58 - 104;
+    fillRound(ctx, px, py, pw, ph, 22, theme.panel);
+    strokeRound(ctx, px, py, pw, ph, 22, theme.line, 2);
+    fillRound(ctx, px, py, pw, 10, 5, theme.accent);
+
+    // status boxes
+    var statuses = npc.status || [];
+    var sx = px + 26, sy = py + 40, boxW = 104, boxGap = 12;
+    ctx.font = '700 20px ' + CARD_FONTS.sans;
+    ctx.fillStyle = theme.sub;
+    ctx.fillText('STATUS', sx, sy);
+    sy += 32;
+    var curX = sx;
+    statuses.forEach(function (st) {
+      fillRound(ctx, curX, sy, boxW, 104, 14, theme.soft);
+      strokeRound(ctx, curX, sy, boxW, 104, 14, theme.line, 2);
+      ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      ctx.font = '800 46px ' + CARD_FONTS.sans;
+      ctx.fillStyle = theme.ink;
+      ctx.fillText(String(st.value), curX + boxW / 2, sy + 14);
+      ctx.font = '700 20px ' + CARD_FONTS.sans;
+      ctx.fillStyle = theme.sub;
+      ctx.fillText(st.label, curX + boxW / 2, sy + 70);
+      ctx.textAlign = 'left';
+      curX += boxW + boxGap;
+    });
+    sy += 104 + 24;
+
+    // skills list
+    ctx.font = '700 20px ' + CARD_FONTS.sans;
+    ctx.fillStyle = theme.sub;
+    ctx.fillText('技能', sx, sy);
+    sy += 32;
+    var skills = npc.skills || [];
+    if (skills.length) {
+      var maxItems = 7;
+      var show = skills.slice(0, maxItems);
+      show.forEach(function (sk, idx) {
+        var ly = sy + idx * 40;
+        ctx.font = '600 24px ' + CARD_FONTS.sans;
+        ctx.fillStyle = theme.ink;
+        ctx.textAlign = 'left';
+        var nm = sk.name.length > 8 ? sk.name.slice(0, 8) + '…' : sk.name;
+        ctx.fillText(nm, sx, ly);
+        ctx.textAlign = 'right';
+        ctx.font = '800 26px ' + CARD_FONTS.sans;
+        ctx.fillStyle = theme.accent;
+        ctx.fillText(sk.value != null ? String(sk.value) : '—', px + pw - 26, ly);
+      });
+      ctx.textAlign = 'left';
+      if (skills.length > maxItems) {
+        ctx.font = '600 19px ' + CARD_FONTS.sans;
+        ctx.fillStyle = theme.sub;
+        ctx.fillText('ほか ' + (skills.length - maxItems) + ' 技能', sx, sy + maxItems * 40);
+      }
+    } else {
+      ctx.font = '400 22px ' + CARD_FONTS.sans;
+      ctx.fillStyle = theme.sub;
+      ctx.fillText('（技能の記載なし）', sx, sy);
+    }
+
+    // footer
+    ctx.fillStyle = theme.line; ctx.fillRect(M, H - 80, W - M * 2, 2);
+    ctx.font = '600 22px ' + CARD_FONTS.sans;
+    ctx.fillStyle = theme.sub;
+    ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    var ft = wrapText(ctx, doc.title || 'シナリオ', W - M * 2 - 240, 1)[0] || 'シナリオ';
+    ctx.fillText(ft, M, H - 58);
+    if (!free) {
+      ctx.textAlign = 'right';
+      ctx.fillText('シナリオ配布セット', W - M, H - 58);
+    }
+    ctx.textAlign = 'left';
+
+    if (free) drawWatermark(ctx, W, H, theme, '体験版');
+
+    return { width: W, height: H, theme: theme.key };
+  }
+
+  /**
+   * ハンドアウト／NPC カードを dataURL として生成（テスト・書き出し用）
+   * kind: 'handout' | 'npc'
+   */
+  function exportCardDataURL(doc, kind, target, opts) {
+    opts = opts || {};
+    var canvas = document.createElement('canvas');
+    if (kind === 'npc') {
+      var np = (target && target.status && target.name) ? target : null;
+      if (!np && target && typeof target === 'object' && target.name) np = target; // パース済みNPC / コマ用オブジェクト
+      if (!np && doc.npcs) {
+        for (var i = 0; i < doc.npcs.length; i++) if (doc.npcs[i].id === target || doc.npcs[i].name === target) np = doc.npcs[i];
+      }
+      if (!np) return null;
+      var npcForCard = opts.character ? opts.character : (np.status ? {
+        name: np.name, role: np.role, appearance: np.appearance != null ? np.appearance : '', kpMemo: np.kpMemo || '',
+        status: np.status, skills: np.skills || [], kind: np.kind || 'npc'
+      } : {
+        name: np.name, role: np.role, appearance: np.appearance, kpMemo: np.kpMemo,
+        status: [
+          { label: 'HP', value: np.hp != null ? np.hp : 10 },
+          { label: 'MP', value: np.mp != null ? np.mp : 10 },
+          { label: 'SAN', value: np.san != null ? np.san : 50 }
+        ],
+        skills: np.skills || [], kind: np.isEnemy ? 'enemy' : 'npc'
+      });
+      drawNpcCard(canvas, doc, npcForCard, opts);
+    } else {
+      var ho = null;
+      if (typeof target === 'string') {
+        for (var j = 0; j < doc.handouts.length; j++) if (doc.handouts[j].id === target) ho = doc.handouts[j];
+      } else if (target && target.id) ho = target;
+      else if (typeof target === 'number') ho = doc.handouts[target];
+      if (!ho) return null;
+      drawHandoutCard(canvas, doc, ho, opts);
+    }
+    return canvas.toDataURL('image/png');
+  }
+
+  function dataURLToBytes(dataURL) {
+    var b64 = dataURL.split(',')[1];
+    var bin = atob(b64);
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  /* ------------------------------------------------------------- export API */
+  SCENHAIFU.parseScenario = parseScenario;
+  SCENHAIFU.extractSkills = extractSkills;
+  SCENHAIFU.parseSkillList = parseSkillList;
+  SCENHAIFU.metaVal = metaVal;
+  SCENHAIFU.sceneKpText = sceneKpText;
+  SCENHAIFU.hoPublicText = hoPublicText;
+  SCENHAIFU.hoKpText = hoKpText;
+  SCENHAIFU.kpMakerText = kpMakerText;
+  SCENHAIFU.allKpText = allKpText;
+  SCENHAIFU.generateDistribution = generateDistribution;
+  SCENHAIFU.collectPaletteSkills = collectPaletteSkills;
+  SCENHAIFU.buildPalette = buildPalette;
+  SCENHAIFU.buildCharCommands = buildCharCommands;
+  SCENHAIFU.buildCharacters = buildCharacters;
+  SCENHAIFU.buildKomaObject = buildKomaObject;
+  SCENHAIFU.buildKomaJson = buildKomaJson;
+  SCENHAIFU.buildZip = buildZip;
+  SCENHAIFU.crc32 = crc32;
+  SCENHAIFU.utf8Bytes = utf8Bytes;
+  SCENHAIFU.buildDistributionFiles = buildDistributionFiles;
+  SCENHAIFU.sanitizeFilename = sanitizeFilename;
+  SCENHAIFU.collapseBlank = collapseBlank;
+  SCENHAIFU.CARD_THEMES = CARD_THEMES;
+  SCENHAIFU.CARD_FONTS = CARD_FONTS;
+  SCENHAIFU.drawHandoutCard = drawHandoutCard;
+  SCENHAIFU.drawNpcCard = drawNpcCard;
+  SCENHAIFU.exportCardDataURL = exportCardDataURL;
+  SCENHAIFU.dataURLToBytes = dataURLToBytes;
+  SCENHAIFU.wrapText = wrapText;
+
+  global.SCENHAIFU = SCENHAIFU;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+window.SCENHAIFU_SAMPLE = "# 雨音の写真館 ― 消えた七枚目の写真\n\n【システム】新クトゥルフ神話TRPG（CoC 7版）\n【推奨人数】1〜2人\n【想定時間】2〜3時間（オンラインセッション想定）\n【舞台】地方都市・雨降町（あふりちょう）の古い商店街\n【推奨技能】目星、図書館、聞き耳、説得、心理学\n\n【概要】\n雨の日だけ店を開く、古い写真館「アマオト」。\n店主・相馬静（そうま しずか）の孫娘は、7年前の雨の日に姿を消した。\n残されたのは、古いアルバムに挟まった6枚の写真と、切り取られた7枚目の空白だけ。\nあなたたちはそれぞれの理由で、今日も雨の商店街を歩いて「アマオト」の扉をたたく。\n\n【注意事項】\n・ホラー表現、突然の大きな音、人物の失踪に関する記述が含まれます。\n・苦手な要素がある方は、セッション開始前にKPまでご相談ください。\n・本シナリオは「雨音の写真館」のために書き下ろしたオリジナル作品です。実在の人物・団体とは関係ありません。\n\n## シーン1：雨の商店街\n【公開描写】\n昼下がり、細い雨がアスファルトを濡らしている。\n商店街のアーケードは人影もまばらで、軒先の看板が雨粒を弾く音だけが、静かに響いている。\n角を曲がると、古い木造の店先に、小さな看板が見えた。\n「写真館 アマオト ― 雨の日のみ営業」\nガラス戸の向こうでは、白髪の老婦人が、じっとこちらを見ている。\n\n【情報】\n- 写真館「アマオト」は、雨の日だけ営業している。店主は相馬静。\n- 店先の張り紙には、こう書かれている。「七枚目を探しています。心あたりのある方は、店内へ」\n- 《目星》に成功すると、張り紙の端に、小さな子供のような手書きの字で「あかり」とあるのを見つける。\n- 《聞き耳》に成功すると、雨音の中に、古いフィルムカメラのシャッター音が一度だけ混ざる。\n- 《心理学》に成功すると、店主・相馬静が、こちらを探るような、それでいてどこか懇願するような眼で見ていることに気づく。\n\n【判定】《アイデア》に成功すると、7年前の雨の日に、この商店街で女の子が行方不明になったという、古い新聞の記憶を思い出す。\n\n※ この時点で相馬静は「7枚目の写真」のことをぼかして話す。追及すると「昔のことです」と笑って店の奥へ引っ込む。\n[KP情報] 商店街の住人は、7年前の事件を口にしたがらない。誰かに「雨の日には、写真を撮ってはいけない」と言い聞かされているわけではない、単純な恐怖からだ。\n\n> [HO1] 写真館の常連客\n> あなたは「アマオト」の常連客だ。雨の日になると、理由もなくこの店を訪れる。\n> 店主・相馬静には、この街で迷子になった日のことを、いつも優しく聞いてもらってきた。\n> 今日も傘をたたんで戸を開けると、いつものように静が小さく微笑んだ。\n> 推奨技能：《目星》《心理学》\n> ※ あなたは、7年前の雨の日に「ある写真」を受け取っている。その写真には、見覚えのない少女が写っていた。あなたはそのことを、まだ誰にも話していない。\n\n> [HO2] 雨を追うライター\n> あなたは、7年前の少女失踪事件を調べているフリーライターだ。取材の手がかりを求めて、雨降町へやって来た。\n> 商店街で見つけた張り紙には、「七枚目を探しています」とあった。\n> 写真館の扉を開けると、奥の暗室から、古い薬品のにおいが流れてくる。\n> 推奨技能：《図書館》《説得》\n> ※ あなたの調べた記事には、少女の名前が「相馬 灯（そうま あかり）」とある。記事には、少女が最後に「七枚目の写真を撮った」と記されていた。\n\n## シーン2：写真館「アマオト」の店内\n【公開描写】\n店内は薄暗く、壁一面に古い写真が並んでいる。\nどの写真も、雨の日の商店街を写したものだ。どれも同じ場所、同じ角度で、撮影日だけが違う。\nカウンターの上には、年代物のフィルムカメラが一丁、布をかぶるようにして置かれていた。\n奥には「暗室」と書かれた重い扉がある。\n\n【情報】\n- 壁の写真は、いずれも同じ構図で、日付だけが異なる。全部で6枚。左から順に、7年前から1年前のものだ。\n- 《目星》に成功すると、6枚の写真の右下に、それぞれ小さく、少女の影が写っていることに気づく。年を追うごとに、影は少しずつ確かになっていく。\n- カウンターの古いカメラを調べるなら《写真術》または《アイデア》。レンズの内側に「アマオト」と刻まれている。\n- 《図書館》に成功すると、店の隅の古新聞束から、7年前の記事を見つける。「雨の日、少女行方不明。現場は商店街の写真館付近」。\n- 《聞き耳》に成功すると、暗室の扉の向こうから、かすかに少女の笑い声が聞こえてくる。\n\n【判定】《説得》または《言いくるめ》に成功すると、相馬静は暗室の鍵を渡してくれる。「……7枚目が、あなたを待っています」と、静は小さく言った。\n\n※ 暗室の扉の鍵は、静のカーディガンのポケットに入っている。説得に失敗しても、静が目を離した隙に《隠れる》か《手さぐり》で開けられる（KP判断）。\n[KP情報] 壁の写真は、少女・相馬灯が撮影したものだ。灯は「雨の日だけ現れる写真機」を使い、7枚目の写真に自分自身を写して消えた。\n\n## シーン3：古いアルバムと七枚目の空白\n【公開描写】\n暗室の棚の奥に、古い革張りのアルバムを見つけた。\n1ページ目から6ページ目までは、雨の日の商店街が写っている。\n7ページ目だけが、きれいに切り取られて、四角い白い空白を残している。\nアルバムの背表紙には、子供の字で「あかりのしゃしんちょう」と書かれていた。\n\n【情報】\n- 《図書館》に成功すると、アルバムの間に挟まれたメモを見つける。「7枚目をとると、いちばんたいせつなものと、さよならできる」。\n- 《目星》に成功すると、7ページ目の切り口に、まだ新しいインクの跡があることに気づく。最近、誰かがそのページを切り取ったらしい。\n- 《心理学》に成功すると、相馬静は7枚目の写真について「知っている」が、語ることを恐れているとわかる。\n- 《聞き耳》に成功すると、アルバムの裏になにかが挟まれている音がする。裏表紙をめくると、古い写真機の説明書が挟まっていた。「雨音のカメラは、大切な記憶を7枚目の写真に封じる」とある。\n\n【判定】《目星》に成功すると、7ページ目の空白の隅に、かすかに見覚えのある指紋がある。若い男の指紋だ。\n\n※ 相馬家には、静の孫娘・灯のほかに、灯の兄がいた。彼は7年前から町を離れている。\n[KP情報] 7枚目の写真を切り取ったのは、灯の兄・相馬透（そうま とおる）。彼は灯を取り戻す方法を探している。\n\n## シーン4：雨の現像 ― 七枚目の写真\n【公開描写】\n夜になり、雨脚が強まっていく。\n暗室の赤い光の中、現像用の液の入ったバットが、静かに揺れている。\n古いカメラ「アマオト」を手に取ると、シャッターは自然に切れそうになっている。\nガラス戸が音を立てて開き、ずぶ濡れの若い男が立っていた。「それを、こちらに渡してくれ」。\n\n【情報】\n- 男は相馬透（そうま とおる）。灯の兄だと名乗る。\n- 《心理学》に成功すると、透は嘘をついていないが、何かを隠しているとわかる。\n- 《説得》に成功すると、透は「7枚目の写真は、灯が自分で写ったものだ」と打ち明ける。\n- 《目星》に成功すると、透の持つ切り取られた7枚目の写真に、雨の商店街と、小さな少女の後ろ姿が写っているのを見つける。\n- 《聞き耳》に成功すると、雨音の中から、少女の声で「もう、おしまいにしよう」と聞こえる。\n\n【判定】最後の決断 ― KPは、カメラのシャッターを切るか、切らないかをプレイヤーに問う。\n- 切る場合：《アイデア》または《幸運》に成功すると、7枚目の写真に写るのは、自分たちが大切にしてきたものを、そっと手放す瞬間だ。\n- 切らない場合：《説得》に成功すると、透は写真を置いて雨の中へ帰っていく。相馬静は「ありがとう」と、静かに頭を下げた。\n\n※ カメラを壊そうとするなら《こぶし》か《STR》判定。成功すれば、雨音は静かに止む。\n[KP情報] カメラを壊すか、シャッターを最後まで切るかで、エンディングが変わる。どちらを選んでも、少女・灯は「雨の日の写真」として、静の記憶にだけ残る。透は、灯の兄ではなく「雨音に取り憑かれた最初の犠牲者」でもよい（KPの好みで調整）。\n\n【登場人物】\n【NPC】相馬 静 / 役割：写真館「アマオト」の主人 / 外見：白髪を後ろで束ねた、物静かな老婦人。黒いカーディガンを羽織っている。 / HP：9 / MP：12 / SAN：60 / 技能：目星55、聞き耳50、説得65、写真術70\n※ 7枚目の写真のことを知っているが、孫娘・灯を失った記憶を直視できず、言葉を濁す。\n\n【NPC】相馬 透 / 役割：灯の兄を名乗る若い男 / 外見：濡れた黒い傘を手にした、痩せた若い男。目元はどこか疲れている。 / HP：14 / MP：11 / SAN：40 / 技能：目星60、心理学50、隠れる55、こぶし50\n※ 正体は灯の兄。7年前から灯を探しており、7枚目の写真を切り取った。無闇に攻撃してくることはない。\n\n【エンド分岐】\n- カメラを壊す：雨が止み、商店街に朝日が差す。相馬静は「長い雨だった」とつぶやく。\n- 七枚目を写す：写真には、あなたたちの大切な人の面影が写っている。静は写真をアルバムにそっと戻す。\n- 透に写真を渡す：透は写真を抱えて雨の中へ消える。雨音だけが、しばらく商店街に残る。\n";
+</script>
+<script>
+/* =====================================================================
+   シナリオ配布セット — app.js
+   単一 HTML・完全ローカル動作。外部への通信は行いません。
+   ===================================================================== */
+(function () {
+  'use strict';
+
+  var SF = window.SCENHAIFU;
+  var EDITION = window.SCENHAIFU_EDITION === 'free' ? 'free' : 'full';
+  var IS_FREE = EDITION === 'free';
+  var SAMPLE = window.SCENHAIFU_SAMPLE || '';
+  var UPGRADE_URL = 'https://booth.pm/ja/items/9491771';                 // 完全版の BOOTH 商品 URL（発売時にここへ設定）
+  var PRICE_FULL = '¥1,200';
+  var STORAGE_KEY = 'scenhaifu_v1_' + EDITION;
+  var APP_VERSION = 'v1.0.0';
+
+  var DEFAULT_STATE = {
+    raw: '',
+    tab: 'input',
+    cardTheme: 'light',
+    distTemplate: 'player',
+    includeKp: false,
+    paletteEdition: '7',
+    paletteBasic: true,
+    paletteCustom: null,
+    selectedHoId: null,
+    selectedNpcId: null,
+    hoVariant: 'public',
+    charOverrides: {}
+  };
+
+  var state = clone(DEFAULT_STATE);
+  state._doc = null;
+  var lastCopied = '';
+  var parseTimer = null;
+  var modalOpen = null;
+
+  /* ------------------------------------------------------------ helpers */
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function $(id) { return document.getElementById(id); }
+  function h(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function nl2br(s) { return h(s).replace(/\n/g, '<br>'); }
+
+  function toast(msg, kind) {
+    var root = $('toast-root');
+    if (!root) return;
+    var d = document.createElement('div');
+    d.className = 'toast ' + (kind || 'ok');
+    d.textContent = msg;
+    root.appendChild(d);
+    setTimeout(function () { d.classList.add('show'); }, 10);
+    setTimeout(function () { d.classList.remove('show'); setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 240); }, 2600);
+  }
+
+  function copyText(text, okMsg) {
+    lastCopied = text;
+    var done = function () { toast(okMsg || 'コピーしました'); };
+    var fail = function () { fallbackCopy(text, done); };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fail);
+      } else fail();
+    } catch (e) { fail(); }
+  }
+  function fallbackCopy(text, cb) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (ok) cb(); else toast('コピーできませんでした。手動で選択してコピーしてください。', 'bad');
+    } catch (e) {
+      toast('コピーできませんでした。手動で選択してコピーしてください。', 'bad');
+    }
+  }
+
+  function downloadBytes(filename, bytes, mime) {
+    var blob = new Blob([bytes], { type: mime || 'application/octet-stream' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); if (a.parentNode) a.parentNode.removeChild(a); }, 1200);
+  }
+  function saveTextFile(filename, text) {
+    downloadBytes(filename, SF.utf8Bytes(text), 'text/plain;charset=utf-8');
+  }
+  function saveCanvasPng(canvasId, filename) {
+    var c = $(canvasId);
+    if (!c) return;
+    var url = c.toDataURL('image/png');
+    downloadBytes(filename, SF.dataURLToBytes(url), 'image/png');
+  }
+
+  /* ------------------------------------------------------------- state */
+  function refreshParsed() {
+    state._doc = (state.raw && state.raw.trim()) ? SF.parseScenario(state.raw) : null;
+  }
+  function ensureSelections() {
+    var doc = state._doc;
+    if (!doc) return;
+    if (!state.selectedHoId || !doc.handouts.some(function (x) { return x.id === state.selectedHoId; })) {
+      state.selectedHoId = doc.handouts.length ? doc.handouts[0].id : null;
+    }
+    if (!state.selectedNpcId || !doc.npcs.some(function (x) { return x.id === state.selectedNpcId; })) {
+      state.selectedNpcId = doc.npcs.length ? doc.npcs[0].id : null;
+    }
+    var ho = selectedHo(doc);
+    if (!ho || !ho.hasSecret) state.hoVariant = 'public';
+  }
+  function selectedHo(doc) {
+    doc = doc || state._doc; if (!doc) return null;
+    for (var i = 0; i < doc.handouts.length; i++) if (doc.handouts[i].id === state.selectedHoId) return doc.handouts[i];
+    return doc.handouts[0] || null;
+  }
+  function selectedNpcChar(doc) {
+    doc = doc || state._doc; if (!doc) return null;
+    var chars = charactersWithOverrides();
+    for (var i = 0; i < chars.length; i++) if (chars[i].id === state.selectedNpcId) return chars[i];
+    for (var j = 0; j < chars.length; j++) if (chars[j].kind !== 'explorer') return chars[j];
+    return null;
+  }
+
+  function charactersWithOverrides() {
+    var doc = state._doc; if (!doc) return [];
+    var list = SF.buildCharacters(doc);
+    list.forEach(function (ch) {
+      var ov = state.charOverrides[ch.id];
+      if (ov) {
+        if (ov.name != null && String(ov.name).trim() !== '') ch.name = String(ov.name);
+        ch.status = ch.status.map(function (st) {
+          var k = st.label.toLowerCase();
+          if (ov[k] != null && ov[k] !== '') { var v = Number(ov[k]); if (!isNaN(v)) { st.value = v; st.max = v; } }
+          return st;
+        });
+      }
+      ch.commands = SF.buildCharCommands(ch, { edition: state.paletteEdition });
+    });
+    return list;
+  }
+
+  function exportableState() {
+    return {
+      raw: state.raw, tab: state.tab, cardTheme: state.cardTheme,
+      distTemplate: state.distTemplate, includeKp: state.includeKp,
+      paletteEdition: state.paletteEdition, paletteBasic: state.paletteBasic,
+      paletteCustom: state.paletteCustom, selectedHoId: state.selectedHoId,
+      selectedNpcId: state.selectedNpcId, hoVariant: state.hoVariant,
+      charOverrides: state.charOverrides
+    };
+  }
+
+  function save() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(exportableState())); } catch (e) { /* ignore */ }
+  }
+  function load() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      var data = JSON.parse(raw);
+      var keys = Object.keys(DEFAULT_STATE);
+      keys.forEach(function (k) { if (data[k] !== undefined) state[k] = data[k]; });
+      if (IS_FREE) state.cardTheme = 'light';
+      if (['light', 'dark', 'classic'].indexOf(state.cardTheme) < 0) state.cardTheme = 'light';
+      if (state.tab === 'export' && IS_FREE) state.tab = 'input';
+    } catch (e) { /* ignore */ }
+  }
+  function resetAll() {
+    state = clone(DEFAULT_STATE);
+    state._doc = null;
+    lastCopied = '';
+    refreshParsed();
+    save();
+    closeModal();
+    render();
+  }
+
+  /* --------------------------------------------------------- parsing ops */
+  function setRaw(text) {
+    state.raw = String(text || '');
+    refreshParsed();
+    ensureSelections();
+    save();
+    render();
+  }
+
+  function onRawInput(val) {
+    state.raw = val;
+    var cc = $('char-count'); if (cc) cc.textContent = state.raw.length.toLocaleString() + ' 文字';
+    clearTimeout(parseTimer);
+    parseTimer = setTimeout(function () {
+      refreshParsed();
+      ensureSelections();
+      save();
+      var sum = $('parse-summary');
+      if (sum) sum.innerHTML = summaryHtml();
+    }, 180);
+  }
+
+  function loadSample() {
+    setRaw(SAMPLE);
+    state.tab = 'input';
+    save();
+    render();
+    toast('サンプルシナリオ「雨音の写真館 ― 消えた七枚目の写真」を読み込みました');
+  }
+
+  /* ------------------------------------------------------------- modals */
+  function openUpgradeModal(feature) {
+    modalOpen = 'upgrade';
+    var url = UPGRADE_URL || '';
+    var linkHtml = url
+      ? '<a class="btn primary lg full-w" id="upgrade-link" href="' + h(url) + '" target="_blank" rel="noopener">完全版の BOOTH ページへ</a>'
+      : '<button class="btn primary lg full-w" id="upgrade-link" data-action="upgrade-link">完全版の BOOTH ページへ（発売時に URL 設定）</button>';
+    $('modal-root').innerHTML =
+      '<div class="modal-overlay" data-action="modal-close">' +
+      '<div class="modal upgrade-modal" role="dialog" aria-modal="true" aria-label="完全版のご案内" data-stop="1">' +
+      '<button class="modal-x" data-action="modal-close" aria-label="閉じる">×</button>' +
+      '<div class="up-kicker">完全版で解放される機能</div>' +
+      '<h2>完全版 <span class="up-price">' + PRICE_FULL + '</span> <small>買い切り</small></h2>' +
+      (feature ? '<p class="up-lead">「' + h(feature) + '」は完全版でご利用いただけます。</p>' : '<p class="up-lead">配布物一式を、制限なしで書き出せます。</p>') +
+      '<ul class="up-list">' +
+      '<li><strong>ハンドアウト / NPC カード PNG</strong>：全種類・テーマ3種（ライト／ダーク／クラシック）・ウォーターマークなし・一括保存</li>' +
+      '<li><strong>ココフォリア コマJSON</strong>：NPC・探索者のコマデータをワンクリックでコピー／.json保存</li>' +
+      '<li><strong>配布セット ZIP</strong>：配布文・シーン・KP進行メモ・HO・コマJSON・チャパレ・カードPNG・README を1ファイルに</li>' +
+      '<li><strong>作業データの JSON バックアップ／復元</strong></li>' +
+      '</ul>' +
+      linkHtml +
+      '<p class="up-note">無料体験版でも、原稿の解析・配布文の生成（KP情報の自動除去）・チャットパレット候補・ハンドアウト1枚（ライト・「体験版」入り）はお試しいただけます。</p>' +
+      '</div></div>';
+  }
+
+  function closeModal() {
+    modalOpen = null;
+    var r = $('modal-root'); if (r) r.innerHTML = '';
+  }
+
+  /* ============================================================ HTML parts */
+  function headerHtml() {
+    var themes = ['light', 'dark', 'classic'].map(function (k) {
+      var t = SF.CARD_THEMES[k];
+      var locked = IS_FREE && k !== 'light';
+      return '<button class="theme-btn' + (state.cardTheme === k ? ' active' : '') + (locked ? ' locked' : '') + '" data-action="ui-theme" data-theme="' + k + '" title="' + t.name + 'テーマ">' +
+        '<span class="sw sw-' + k + '"></span>' + t.name + (locked ? ' <span class="lock-mark">🔒</span>' : '') + '</button>';
+    }).join('');
+    return '' +
+      '<header class="topbar">' +
+      '  <div class="brand">' +
+      '    <div class="brand-mark" aria-hidden="true">◈</div>' +
+      '    <div class="brand-text">' +
+      '      <h1>シナリオ配布セット <small>' + APP_VERSION + '</small></h1>' +
+      '      <p>原稿を入れるだけで、ココフォリア配布物一式。</p>' +
+      '    </div>' +
+      '    <span class="edition-badge ' + EDITION + '">' + (IS_FREE ? '無料体験版' : '完全版') + '</span>' +
+      '  </div>' +
+      '  <div class="top-actions">' +
+      '    <div class="theme-switch" role="group" aria-label="テーマ切替">' + themes + '</div>' +
+      (IS_FREE ? '<button class="btn ghost sm" data-action="open-upgrade" data-feature="">完全版 ¥1,200 について</button>' : '') +
+      '  </div>' +
+      '</header>';
+  }
+
+  var TABS = [
+    { key: 'input', label: '原稿', ic: '✎' },
+    { key: 'dist', label: '配布文', ic: '✉' },
+    { key: 'cards', label: 'カード', ic: '▭' },
+    { key: 'cocofolia', label: 'ココフォリア', ic: '◇' },
+    { key: 'export', label: '書き出し', ic: '⬇' }
+  ];
+
+  function tabsHtml() {
+    return '<nav class="tabs" role="tablist">' + TABS.filter(function (t) {
+      return !(IS_FREE && t.key === 'export');
+    }).map(function (t) {
+      return '<button class="tab' + (state.tab === t.key ? ' active' : '') + '" data-action="tab" data-tab="' + t.key + '" role="tab">' +
+        '<span class="tab-ic">' + t.ic + '</span>' + t.label + '</button>';
+    }).join('') + '</nav>';
+  }
+
+  function emptyTab(title, msg, action) {
+    return '<section class="tab-body">' +
+      '<div class="panel empty-panel">' +
+      '<div class="empty-ic">◫</div><h2>' + h(title) + '</h2><p>' + h(msg) + '</p>' +
+      '<div class="btn-row center">' + (action || '<button class="btn primary" data-action="sample">サンプルを読み込む</button>') + '</div>' +
+      '</div></section>';
+  }
+
+  /* ---------------------------------------------------------- input tab */
+  function inputTabHtml() {
+    return '<section class="tab-body">' +
+      '<div class="hero-card">' +
+      '  <div class="hero-text">' +
+      '    <h2>シナリオ原稿を貼り付けるだけ。</h2>' +
+      '    <p>マークダウン／プレーンテキスト対応。<b>シーン・ハンドアウト（HO）・NPC・判定タグ・KP情報（※）</b>を自動で見分けて、配布物一式に整えます。</p>' +
+      '  </div>' +
+      '  <div class="hero-actions">' +
+      '    <button class="btn primary lg" data-action="sample">サンプルを読み込む</button>' +
+      '    <label class="btn ghost lg file-btn">＋ ファイルを読み込む（.txt / .md）<input type="file" id="file-scenario" accept=".txt,.md,.markdown,text/plain,text/markdown" hidden></label>' +
+      '  </div>' +
+      '</div>' +
+      '<div class="grid-editor">' +
+      '  <div class="panel editor-panel">' +
+      '    <div class="panel-head"><h3>原稿</h3><span class="muted" id="char-count">' + state.raw.length.toLocaleString() + ' 文字</span></div>' +
+      '    <textarea id="raw" class="raw-input" spellcheck="false" placeholder="ここにシナリオ原稿を貼り付けてください。\n\n# シナリオタイトル\n【推奨人数】1〜2人\n【推奨技能】目星、図書館\n\n## シーン1：導入\n【公開描写】\n…\n\n> [HO1] ハンドアウト名\n> 本文\n> ※ KP専用のメモ\n\n【NPC】名前 / 役割：… / HP：10 / MP：10 / SAN：60 / 技能：目星60">' + h(state.raw) + '</textarea>' +
+      '    <div class="editor-foot">' +
+      '      <button class="btn ghost sm" data-action="parse-now">解析する</button>' +
+      '      <button class="btn ghost sm" data-action="clear">クリア</button>' +
+      '      <span class="muted small">入力は自動で解析・保存されます（端末内）</span>' +
+      '    </div>' +
+      '  </div>' +
+      '  <div class="panel summary-panel" id="parse-summary">' + summaryHtml() + '</div>' +
+      '</div>' +
+      '<details class="panel help-panel">' +
+      '  <summary>対応している原稿の書き方（記法ガイド）</summary>' +
+      '  <div class="help-grid">' +
+      '    <div><h4>シーン見出し</h4><p><code># タイトル</code>（最初の1行）／<code>## シーン1：…</code>／<code>【シーン1：…】</code>／<code>■ …</code></p></div>' +
+      '    <div><h4>本文・情報・判定</h4><p><code>【公開描写】</code><code>【描写】</code>…公開テキスト<br><code>【情報】</code><code>【手がかり】</code>…調査情報<br><code>【判定】</code>…判定の案内</p></div>' +
+      '    <div><h4>ハンドアウト</h4><p><code>&gt; [HO1] タイトル</code> の引用ブロック、または <code>【HO1】タイトル</code>。<code>推奨技能：《目星》</code>、<code>※</code>行はKP専用（自動分離）。</p></div>' +
+      '    <div><h4>NPC・敵</h4><p><code>【NPC】名前 / 役割：… / 外見：… / HP：9 / MP：12 / SAN：60 / 技能：目星55、聞き耳50</code><br>（<code>【敵】</code><code>【探索者】</code>も可。続く<code>※</code>行はKPメモに）</p></div>' +
+      '    <div><h4>判定タグ</h4><p><code>《目星》</code> <code>《心理学》</code>、または <code>【聞き耳】</code> → チャットパレット候補として集計</p></div>' +
+      '    <div><h4>KP情報（ネタバレ）</h4><p><code>※ …</code>／<code>[KP情報] …</code>／<code>【KP情報】</code> 行は配布文から自動で除去。<code>[KP情報]</code> が行の途中にある場合は、その後ろだけをKP情報として分離します。</p></div>' +
+      '  </div>' +
+      '</details>' +
+      '</section>';
+  }
+
+  function statTile(label, num) {
+    return '<div class="stat-tile"><span class="stat-num">' + num + '</span><span class="stat-label">' + label + '</span></div>';
+  }
+
+  function summaryHtml() {
+    var doc = state._doc;
+    if (!doc) {
+      return '<div class="empty-summary">' +
+        '<div class="empty-ic">◫</div>' +
+        '<h3>まだ原稿がありません</h3>' +
+        '<p>「サンプルを読み込む」を押すと、オリジナル短編 <b>「雨音の写真館 ― 消えた七枚目の写真」</b>（シーン4・HO2・NPC2・判定タグ9種）ですぐ試せます。</p>' +
+        '<ul class="empty-list"><li>シーン／ハンドアウト／NPC を自動抽出</li><li>KP情報（※・[KP情報]）を配布文から分離</li><li>ココフォリア コマJSON・チャットパレットを生成</li></ul>' +
+        '</div>';
+    }
+    var st = doc.stats;
+    var out = '<div class="stat-grid">' +
+      statTile('シーン', st.scenes) + statTile('ハンドアウト', st.handouts) +
+      statTile('キャラクター', st.npcs) + statTile('判定タグ', st.checks) + statTile('KPメモ', st.kpNotes) +
+      '</div>';
+    out += '<div class="sum-title"><span class="dot"></span>' + h(doc.title) + '</div>';
+    if (doc.scenes.length) {
+      out += '<div class="sum-section"><h4>シーン</h4>' + doc.scenes.map(function (sc) {
+        return '<div class="sum-row"><span class="sum-no">#' + sc.no + '</span><div class="sum-body"><strong>' + h(sc.title.replace(/^シーン\s*\d+\s*[：:]\s*/, '')) + '</strong>' +
+          '<div class="chip-row">' + sc.skills.slice(0, 6).map(function (s) { return '<span class="chip tiny">' + h(s) + '</span>'; }).join('') +
+          (sc.kpNotes.length ? '<span class="chip tiny kp">KPメモ ' + sc.kpNotes.length + '</span>' : '') + '</div></div></div>';
+      }).join('') + '</div>';
+    }
+    if (doc.handouts.length) {
+      out += '<div class="sum-section"><h4>ハンドアウト</h4>' + doc.handouts.map(function (ho) {
+        return '<div class="sum-row"><span class="sum-tag">' + h(ho.id) + '</span><div class="sum-body"><strong>' + h(ho.title) + '</strong>' +
+          '<div class="chip-row">' + (ho.recommendedSkills || []).map(function (s) { return '<span class="chip tiny">' + h(s) + '</span>'; }).join('') +
+          (ho.hasSecret ? '<span class="chip tiny kp">KP情報あり</span>' : '<span class="chip tiny">公開</span>') + '</div></div></div>';
+      }).join('') + '</div>';
+    }
+    if (doc.npcs.length) {
+      out += '<div class="sum-section"><h4>キャラクター</h4>' + doc.npcs.map(function (n) {
+        return '<div class="sum-row"><span class="sum-tag alt">' + h(n.type) + '</span><div class="sum-body"><strong>' + h(n.name) + '</strong>' +
+          '<div class="muted small">' + h(n.role || '') + (n.hp != null ? ' ・ HP ' + n.hp : '') + (n.mp != null ? ' / MP ' + n.mp : '') + (n.san != null ? ' / SAN ' + n.san : '') + '</div>' +
+          '<div class="chip-row">' + n.skills.slice(0, 5).map(function (s) { return '<span class="chip tiny">' + h(s.name) + (s.value != null ? ' ' + s.value : '') + '</span>'; }).join('') + '</div></div></div>';
+      }).join('') + '</div>';
+    }
+    if (doc.checks.length) {
+      out += '<div class="sum-section"><h4>判定タグ（多い順）</h4><div class="chip-row">' +
+        doc.checks.slice(0, 12).map(function (c) { return '<span class="chip">' + h(c.skill) + '<b>×' + c.count + '</b></span>'; }).join('') +
+        '</div></div>';
+    }
+    return out;
+  }
+
+  /* ----------------------------------------------------------- dist tab */
+  var DIST_TPL = [
+    { key: 'player', label: 'プレイヤー配布用', desc: '概要・注意事項・HO' },
+    { key: 'recruit', label: '募集文', desc: '卓募集のテンプレート' },
+    { key: 'summary', label: 'シナリオ概要', desc: 'メタ情報＋あらすじ' },
+    { key: 'precautions', label: '注意事項', desc: '注意事項のみ' }
+  ];
+
+  function distOutput() {
+    var doc = state._doc;
+    if (!doc) return '';
+    return SF.generateDistribution(doc, { template: state.distTemplate, includeKp: state.includeKp });
+  }
+
+  function distTabHtml() {
+    if (!state._doc) return emptyTab('配布文', '原稿を読み込むと、KP情報を自動で除いた配布文（プレイヤー配布用・募集文・概要・注意事項）を生成します。');
+    var doc = state._doc;
+    var kpTotal = doc.stats.kpNotes;
+    var out = distOutput();
+    return '<section class="tab-body">' +
+      '<div class="sec-head"><h2>配布文</h2><span class="hint">KP情報（※・[KP情報]）は自動で分離。スポイラーなしで配れます。</span></div>' +
+      '<div class="dist-layout">' +
+      '  <div class="panel dist-controls">' +
+      '    <div class="fld"><span class="fld-label">テンプレート</span><div class="seg-col">' +
+      DIST_TPL.map(function (t) {
+        return '<button class="seg-btn' + (state.distTemplate === t.key ? ' active' : '') + '" data-action="dist-tpl" data-tpl="' + t.key + '"><strong>' + t.label + '</strong><small>' + t.desc + '</small></button>';
+      }).join('') +
+      '    </div></div>' +
+      '    <label class="switch-row"><input type="checkbox" id="include-kp"' + (state.includeKp ? '' : ' checked') + '><span><b>KP情報を除く</b>（ネタバレ防止）</span></label>' +
+      '    <div class="kp-meter"><span>検出したKP情報</span><b>' + kpTotal + ' 件</b>' + (state.includeKp ? '<em class="warn">いまはKP情報を含めています</em>' : '<em>配布文からは除去中</em>') + '</div>' +
+      '    <div class="btn-row"><button class="btn primary" data-action="copy-dist">コピー</button><button class="btn ghost" data-action="save-dist">.txt で保存</button></div>' +
+      '    <p class="note">無料体験版でも、配布文の生成・コピー・保存は制限なくお使いいただけます。</p>' +
+      '  </div>' +
+      '  <div class="panel dist-output"><div class="panel-head"><h3>' + DIST_TPL.filter(function (t) { return t.key === state.distTemplate; })[0].label + '</h3><span class="muted small">' + out.length.toLocaleString() + ' 文字</span></div>' +
+      '    <pre id="dist-out">' + h(out) + '</pre>' +
+      '  </div>' +
+      '</div>' +
+      '<div class="panel kp-preview"><div class="panel-head"><h3>KP情報プレビュー</h3><span class="muted small">配布文には含まれません（KP進行メモ・ZIPには含まれます）</span></div>' +
+      '<pre class="kp-pre">' + h(SF.allKpText(doc)) + '</pre></div>' +
+      '</section>';
+  }
+
+  /* ---------------------------------------------------------- cards tab */
+  function themeButtonsHtml() {
+    return ['light', 'dark', 'classic'].map(function (k) {
+      var t = SF.CARD_THEMES[k];
+      var locked = IS_FREE && k !== 'light';
+      return '<button class="theme-btn' + (state.cardTheme === k ? ' active' : '') + (locked ? ' locked' : '') + '" data-action="ui-theme" data-theme="' + k + '">' +
+        '<span class="sw sw-' + k + '"></span>' + t.name + (locked ? ' <span class="lock-mark">🔒</span>' : '') + '</button>';
+    }).join('');
+  }
+
+  function cardsTabHtml() {
+    var doc = state._doc;
+    if (!doc) return emptyTab('カードPNG', '原稿を読み込むと、ハンドアウトカード（1080×1350）と NPC カード（1200×675）のプレビューが表示されます。');
+    var ho = selectedHo(doc);
+    var npcChar = selectedNpcChar(doc);
+    var hoPills = doc.handouts.length ? doc.handouts.map(function (x) {
+      return '<button class="pill-btn' + (ho && ho.id === x.id ? ' active' : '') + '" data-action="select-ho" data-ho="' + h(x.id) + '">' + h(x.id) + ' <small>' + h(x.title) + '</small></button>';
+    }).join('') : '<span class="muted">ハンドアウト（HO）の記載がありません</span>';
+
+    var variantHtml = '';
+    if (ho) {
+      variantHtml = '<div class="seg">' +
+        '<button class="seg-btn' + (state.hoVariant !== 'kp' ? ' active' : '') + '" data-action="ho-variant" data-variant="public">プレイヤー配布用（公開）</button>' +
+        (ho.hasSecret ? '<button class="seg-btn' + (state.hoVariant === 'kp' ? ' active' : '') + (IS_FREE ? ' locked' : '') + '" data-action="ho-variant" data-variant="kp">KP用（非公開）' + (IS_FREE ? ' 🔒' : '') + '</button>' : '') +
+        '</div>';
+    }
+
+    var npcPills = doc.npcs.length ? doc.npcs.map(function (n) {
+      return '<button class="pill-btn' + (npcChar && npcChar.id === n.id ? ' active' : '') + '" data-action="select-npc" data-npc="' + h(n.id) + '">' + h(n.name) + ' <small>' + h(n.type) + '</small></button>';
+    }).join('') : '<span class="muted">原稿に【NPC】の記載がありません</span>';
+
+    return '<section class="tab-body">' +
+      '<div class="sec-head"><h2>カードPNG</h2><span class="hint">ハンドアウト 1080×1350 ／ NPC 1200×675 ・ Canvas書き出し</span></div>' +
+      '<div class="panel theme-row"><span class="fld-label">テーマ</span><div class="theme-pick">' + themeButtonsHtml() + '</div>' +
+      (IS_FREE ? '<span class="lock-note">🔒 テーマ3種は完全版</span>' : '<span class="muted small">テーマは画面とカードの両方に反映されます</span>') + '</div>' +
+      (IS_FREE ? '<div class="banner free-banner"><b>無料体験版：</b>PNGで保存できるのは <b>ハンドアウト1枚（ライトテーマ・「体験版」ウォーターマーク入り）</b>だけです。NPCカード・全HO・一括保存・テーマ3種は完全版で解放されます。 <button class="btn sm primary" data-action="open-upgrade" data-feature="カードPNGの全書き出し">完全版について見る</button></div>' : '') +
+      '<div class="cards-layout">' +
+      '  <div class="panel card-block">' +
+      '    <div class="panel-head"><h3>ハンドアウトカード</h3><button class="btn sm ghost' + (IS_FREE ? ' locked' : '') + '" data-action="download-all-cards">全カードを一括保存（ZIP）</button></div>' +
+      '    <div class="pill-row">' + hoPills + '</div>' +
+      variantHtml +
+      (ho ? '<div class="card-preview portrait"><canvas id="canvas-ho" aria-label="ハンドアウトカードのプレビュー"></canvas></div>' +
+        '<div class="card-meta"><span class="muted small">' + h(ho.id) + ' ・ ' + (state.hoVariant === 'kp' && ho.hasSecret ? 'KP用（非公開）' : '公開') + ' ・ ' + SF.CARD_THEMES[state.cardTheme].name + '</span></div>' +
+        '<div class="btn-row"><button class="btn primary" data-action="download-ho">PNGで保存（1080×1350）</button></div>'
+        : '<div class="muted pad">ハンドアウトがありません</div>') +
+      '  </div>' +
+      '  <div class="panel card-block">' +
+      '    <div class="panel-head"><h3>NPCカード</h3><button class="btn sm ghost' + (IS_FREE ? ' locked' : '') + '" data-action="download-all-cards">全カードを一括保存（ZIP）</button></div>' +
+      '    <div class="pill-row">' + npcPills + '</div>' +
+      (npcChar ? '<div class="card-preview landscape"><canvas id="canvas-npc" aria-label="NPCカードのプレビュー"></canvas>' + (IS_FREE ? '<div class="lock-veil"><span>🔒 NPCカードは完全版で書き出し</span><button class="btn sm primary" data-action="open-upgrade" data-feature="NPCカードの書き出し">完全版について見る</button></div>' : '') + '</div>' +
+        '<div class="card-meta"><span class="muted small">' + h(npcChar.name) + ' ・ ' + SF.CARD_THEMES[state.cardTheme].name + '</span></div>' +
+        '<div class="btn-row"><button class="btn primary" data-action="download-npc">PNGで保存（1200×675）</button></div>'
+        : '<div class="muted pad">NPCの記載がありません</div>') +
+      '  </div>' +
+      '</div>' +
+      '</section>';
+  }
+
+  /* ------------------------------------------------------- cocofolia tab */
+  function paletteText() {
+    if (state.paletteCustom != null) return state.paletteCustom;
+    var doc = state._doc; if (!doc) return '';
+    return SF.buildPalette(doc, { edition: state.paletteEdition, basic: state.paletteBasic }).text;
+  }
+
+  function komaListHtml() {
+    var doc = state._doc; if (!doc) return '<div class="muted pad">原稿を読み込むと、NPC・探索者のコマJSONが生成されます。</div>';
+    var chars = charactersWithOverrides();
+    if (!chars.length) return '<div class="muted pad">コマにできるキャラクターがいません（【NPC】やHOの記載が必要です）。</div>';
+    return chars.map(function (ch) {
+      var stChips = ch.status.map(function (s) { return '<span class="st-chip"><i>' + h(s.label) + '</i>' + h(s.value) + '</span>'; }).join('');
+      var kindLabel = ch.kind === 'explorer' ? '探索者' : (ch.kind === 'enemy' ? '敵' : 'NPC');
+      var nameHtml;
+      if (IS_FREE) {
+        nameHtml = '<strong class="koma-name-text">' + h(ch.name) + '</strong>';
+      } else {
+        var ov = state.charOverrides[ch.id] || {};
+        nameHtml =
+          '<input class="mini-input name" data-field="char-name" data-cid="' + h(ch.id) + '" value="' + h(ch.name) + '" aria-label="キャラクター名">' +
+          '<span class="mini-stats">' + ch.status.map(function (s) {
+            return '<label class="mini-stat">' + h(s.label) + '<input class="mini-input num" type="number" min="0" max="999" data-field="char-' + s.label.toLowerCase() + '" data-cid="' + h(ch.id) + '" value="' + h(s.value) + '"></label>';
+          }).join('') + '</span>';
+      }
+      return '<div class="koma-row' + (IS_FREE ? ' locked' : '') + '" data-cid="' + h(ch.id) + '">' +
+        '<div class="koma-top"><span class="koma-kind k-' + ch.kind + '">' + kindLabel + '</span>' +
+        '<div class="koma-name">' + nameHtml + '</div></div>' +
+        '<div class="koma-meta">' + (IS_FREE ? stChips : '') + '<span class="muted small">' + (ch.role ? h(ch.role) + ' ・ ' : '') + '技能 ' + ch.skills.length + ' ／ チャパレ ' + ch.commands.split('\n').length + '行</span></div>' +
+        '<div class="koma-actions">' +
+        '<button class="btn sm primary' + (IS_FREE ? ' locked' : '') + '" data-action="copy-koma" data-cid="' + h(ch.id) + '">' + (IS_FREE ? '🔒 ' : '') + 'コマJSONをコピー</button>' +
+        '<button class="btn sm ghost' + (IS_FREE ? ' locked' : '') + '" data-action="save-koma" data-cid="' + h(ch.id) + '">.json 保存</button>' +
+        '</div>' +
+        (IS_FREE ? '' : '<details class="koma-preview"><summary>JSONプレビュー（1行）</summary><code>' + h(SF.buildKomaJson(ch).slice(0, 420)) + (SF.buildKomaJson(ch).length > 420 ? '…' : '') + '</code></details>') +
+        '</div>';
+    }).join('');
+  }
+
+  function cocofoliaTabHtml() {
+    if (!state._doc) return emptyTab('ココフォリア', '原稿を読み込むと、チャットパレットとココフォリア公式クリップボードJSON（コマデータ）を生成します。');
+    var pal = paletteText();
+    return '<section class="tab-body">' +
+      '<div class="sec-head"><h2>ココフォリア</h2><span class="hint">公式クリップボードJSON（盤面に Ctrl+V でコマ生成）＋チャットパレット</span></div>' +
+      '<div class="grid-2">' +
+      '  <div class="panel">' +
+      '    <div class="panel-head"><h3>チャットパレット候補</h3><span class="chip ok">無料体験版でも使えます</span></div>' +
+      '    <div class="inline-controls">' +
+      '      <label class="fld inline">システム <select id="palette-edition"><option value="7"' + (state.paletteEdition === '7' ? ' selected' : '') + '>CoC 7版（CC<=）</option><option value="6"' + (state.paletteEdition === '6' ? ' selected' : '') + '>CoC 6版（CCB<=）</option></select></label>' +
+      '      <label class="check-inline"><input type="checkbox" id="palette-basic"' + (state.paletteBasic ? ' checked' : '') + '> 基本コマンド（SAN値チェック／アイデア／幸運／知識）</label>' +
+      '    </div>' +
+      '    <textarea id="palette-text" class="code-area" spellcheck="false">' + h(pal) + '</textarea>' +
+      '    <div class="btn-row"><button class="btn primary" data-action="copy-palette">コピー</button><button class="btn ghost" data-action="save-palette">.txt で保存</button><button class="btn ghost sm" data-action="reset-palette">自動生成に戻す</button></div>' +
+      '    <p class="note">原稿の《技能》タグ＋NPCの技能値から自動生成。技能値は仮に 50 で出力するので、キャラクターシートに合わせて数値を書き換えてください。</p>' +
+      '  </div>' +
+      '  <div class="panel">' +
+      '    <div class="panel-head"><h3>コマデータ（クリップボードJSON）</h3>' + (IS_FREE ? '<span class="chip lock">🔒 完全版</span>' : '<span class="chip ok">書き出しOK</span>') + '</div>' +
+      (IS_FREE ? '<div class="banner free-banner compact">無料体験版では、コマJSONのコピー・保存はロックされています。完全版では、下のキャラクター全員のコマ（名前・HP/MP/SAN・技能パラメータ・チャットパレット入り）をワンクリックで書き出せます。</div>' : '') +
+      '    <div class="koma-list">' + komaListHtml() + '</div>' +
+      '    <p class="note">コピー後、ココフォリアのルームを開いて盤面をクリック → <b>Ctrl+V</b>（Mac は ⌘V）でキャラクターのコマが生成されます。JSONは1行で出力されます（ココフォリアは複数行の整形JSONを受け付けません）。</p>' +
+      '    <p class="note subtle">※ 書き出すのは公式の「クリップボードJSON（kind: character）」です。ココフォリアの部屋データZIPそのものは生成しません。</p>' +
+      '  </div>' +
+      '</div>' +
+      '</section>';
+  }
+
+  /* ---------------------------------------------------------- export tab */
+  function exportListHtml() {
+    var doc = state._doc; if (!doc) return '';
+    var files = plannedFileList();
+    return '<ul class="file-tree">' + files.map(function (f) {
+      return '<li><span class="ft-ic">' + (f.png ? '▣' : (f.json ? '{}' : '▤')) + '</span>' + h(f.name) + '</li>';
+    }).join('') + '</ul>';
+  }
+
+  function plannedFileList() {
+    var doc = state._doc; if (!doc) return [];
+    var chars = charactersWithOverrides();
+    var theme = state.cardTheme, themeName = SF.CARD_THEMES[theme].name;
+    var files = SF.buildDistributionFiles(doc, { theme: theme, themeName: themeName, paletteBasic: state.paletteBasic, edition: EDITION, characters: chars });
+    var list = files.map(function (f) {
+      return { name: f.name.replace('07_README_配布セット.txt', '07_README_配布セット.txt'), png: false, json: /\.json$/.test(f.name) };
+    });
+    doc.handouts.forEach(function (ho) {
+      list.push({ name: '06_カード/ハンドアウト_' + ho.id + '_公開_' + themeName + '.png', png: true });
+      if (ho.hasSecret) list.push({ name: '06_カード/ハンドアウト_' + ho.id + '_KP用_非公開_' + themeName + '.png', png: true });
+    });
+    chars.filter(function (c) { return c.kind !== 'explorer'; }).forEach(function (ch) {
+      list.push({ name: '06_カード/' + (ch.kind === 'enemy' ? '敵' : 'NPC') + '_' + SF.sanitizeFilename(ch.name, ch.id) + '_' + themeName + '.png', png: true });
+    });
+    // sort: folders alpha
+    list.sort(function (a, b) { return a.name < b.name ? -1 : (a.name > b.name ? 1 : 0); });
+    return list;
+  }
+
+  function exportTabHtml() {
+    if (IS_FREE) return '';
+    var doc = state._doc;
+    var backupHtml = '<div class="panel backup-panel">' +
+      '  <div class="panel-head"><h3>作業データのバックアップ／復元</h3><span class="muted small">JSON</span></div>' +
+      '  <p class="note">原稿・テーマ・コマ名/ステータス編集などの作業状態を JSON で保存・復元できます。ブラウザのキャッシュを消す前にバックアップしておくと安心です。</p>' +
+      '  <div class="btn-row"><button class="btn ghost" data-action="backup-json">JSONでバックアップ</button>' +
+      '  <label class="btn ghost file-btn">JSONを復元<input type="file" id="file-json" accept=".json,application/json" hidden></label></div>' +
+      '</div>';
+    if (!doc) {
+      return '<section class="tab-body">' +
+        '<div class="panel empty-panel"><div class="empty-ic">⬇</div><h2>配布セットを ZIP で書き出す</h2>' +
+        '<p>原稿を読み込むと、配布セットZIPの中身が確認できます。まずは原稿タブでシナリオを読み込んでください。</p>' +
+        '<div class="btn-row center"><button class="btn primary" data-action="sample">サンプルを読み込む</button><button class="btn ghost" data-action="tab" data-tab="input">原稿タブへ</button></div></div>' +
+        backupHtml +
+        '</section>';
+    }
+    var list = plannedFileList();
+    return '<section class="tab-body">' +
+      '<div class="panel export-hero">' +
+      '  <div class="export-head"><div><div class="kicker">ONE-CLICK EXPORT</div><h2>配布セットを ZIP で書き出す</h2>' +
+      '  <p>配布文・シーン公開テキスト・KP進行メモ・HO・コマJSON・チャットパレット・カードPNG・README を、1つのZIPにまとめてワンクリックで保存します。</p></div>' +
+      '  <button class="btn primary xl" data-action="export-zip">⬇ 配布セットを ZIP で書き出す</button></div>' +
+      '  <div class="export-stats"><span>合計 <b>' + list.length + '</b> ファイル</span><span>テーマ：<b>' + SF.CARD_THEMES[state.cardTheme].name + '</b></span><span>オフライン生成（外部送信なし）</span></div>' +
+      '  <div class="export-tree"><div class="tree-title">同梱ファイル一覧</div>' + exportListHtml() + '</div>' +
+      '  <p class="note">※ 本ZIPは「ココフォリア公式クリップボードJSON（Ctrl+Vでコマ生成）＋整理済み配布素材」をまとめたものです。ココフォリアの部屋データZIPそのものは含みません（部屋形式は非公開・バージョン変動のため非対応）。</p>' +
+      '</div>' +
+      backupHtml +
+      '</section>';
+  }
+
+  function footerHtml() {
+    return '<footer class="footer">' +
+      '<span>シナリオ配布セット ' + APP_VERSION + ' ・ 単一HTML・オフライン動作・外部送信なし</span>' +
+      '<span>ユキオ｜TRPG・暮らしの便利ツール</span>' +
+      '</footer>';
+  }
+
+  /* ================================================================ render */
+  function render() {
+    var app = $('app');
+    var scrollY = window.pageYOffset || 0;
+    app.setAttribute('data-theme', state.cardTheme);
+    var body = '';
+    if (state.tab === 'input') body = inputTabHtml();
+    else if (state.tab === 'dist') body = distTabHtml();
+    else if (state.tab === 'cards') body = cardsTabHtml();
+    else if (state.tab === 'cocofolia') body = cocofoliaTabHtml();
+    else if (state.tab === 'export') body = exportTabHtml();
+    app.innerHTML = headerHtml() + '<main class="layout">' + tabsHtml() + body + '</main>' + footerHtml();
+    drawPreviews();
+    window.scrollTo(0, scrollY);
+  }
+
+  function drawPreviews() {
+    var doc = state._doc; if (!doc) return;
+    if (state.tab !== 'cards') return;
+    var hoCanvas = $('canvas-ho');
+    if (hoCanvas) {
+      var ho = selectedHo(doc);
+      if (ho) {
+        var variant = (state.hoVariant === 'kp' && ho.hasSecret && !IS_FREE) ? 'kp' : 'public';
+        SF.drawHandoutCard(hoCanvas, doc, ho, { theme: state.cardTheme, variant: variant, edition: EDITION });
+      }
+    }
+    var npcCanvas = $('canvas-npc');
+    if (npcCanvas) {
+      var ch = selectedNpcChar(doc);
+      if (ch) {
+        SF.drawNpcCard(npcCanvas, doc, { name: ch.name, role: ch.role, appearance: ch.appearance, kpMemo: ch.kpMemo, status: ch.status, skills: ch.skills, kind: ch.kind }, { theme: state.cardTheme, edition: EDITION });
+      }
+    }
+  }
+
+  /* ================================================================ actions */
+  function switchTab(tab) {
+    refreshParsed();
+    ensureSelections();
+    state.tab = tab;
+    save();
+    render();
+  }
+
+  function setTheme(key) {
+    if (IS_FREE && key !== 'light') { openUpgradeModal('テーマ3種（ダーク／クラシック）'); return; }
+    if (['light', 'dark', 'classic'].indexOf(key) < 0) return;
+    state.cardTheme = key;
+    save();
+    render();
+  }
+
+  function downloadSelectedHo() {
+    var doc = state._doc; if (!doc) { toast('先に原稿を読み込んでください', 'bad'); return; }
+    var ho = selectedHo(doc); if (!ho) { toast('ハンドアウトがありません', 'bad'); return; }
+    if (IS_FREE) {
+      var isFirst = doc.handouts[0] && doc.handouts[0].id === ho.id;
+      if (!isFirst) { openUpgradeModal('ハンドアウト全枚のPNG書き出し'); return; }
+      if (state.hoVariant === 'kp') { openUpgradeModal('KP用ハンドアウトの書き出し'); return; }
+    }
+    var variant = (state.hoVariant === 'kp' && ho.hasSecret) ? 'kp' : 'public';
+    var url = SF.exportCardDataURL(doc, 'handout', ho, { theme: state.cardTheme, variant: variant, edition: EDITION });
+    var name = 'ハンドアウト_' + ho.id + '_' + (variant === 'kp' ? 'KP用_非公開' : '公開') + '_' + SF.CARD_THEMES[state.cardTheme].name + '.png';
+    downloadBytes(name, SF.dataURLToBytes(url), 'image/png');
+    toast(name + ' を保存しました');
+  }
+
+  function downloadSelectedNpc() {
+    var doc = state._doc; if (!doc) return;
+    if (IS_FREE) { openUpgradeModal('NPCカードのPNG書き出し'); return; }
+    var ch = selectedNpcChar(doc); if (!ch) { toast('NPCがありません', 'bad'); return; }
+    var url = SF.exportCardDataURL(doc, 'npc', ch, { theme: state.cardTheme, edition: EDITION });
+    var name = (ch.kind === 'enemy' ? '敵' : 'NPC') + '_' + SF.sanitizeFilename(ch.name, ch.id) + '_' + SF.CARD_THEMES[state.cardTheme].name + '.png';
+    downloadBytes(name, SF.dataURLToBytes(url), 'image/png');
+    toast(name + ' を保存しました');
+  }
+
+  function allCardEntries() {
+    var doc = state._doc; var chars = charactersWithOverrides();
+    var theme = state.cardTheme, tn = SF.CARD_THEMES[theme].name;
+    var entries = [];
+    doc.handouts.forEach(function (ho) {
+      var u1 = SF.exportCardDataURL(doc, 'handout', ho, { theme: theme, variant: 'public', edition: EDITION });
+      entries.push({ name: 'ハンドアウト_' + ho.id + '_公開_' + tn + '.png', data: SF.dataURLToBytes(u1) });
+      if (ho.hasSecret) {
+        var u2 = SF.exportCardDataURL(doc, 'handout', ho, { theme: theme, variant: 'kp', edition: EDITION });
+        entries.push({ name: 'ハンドアウト_' + ho.id + '_KP用_非公開_' + tn + '.png', data: SF.dataURLToBytes(u2) });
+      }
+    });
+    chars.filter(function (c) { return c.kind !== 'explorer'; }).forEach(function (ch) {
+      var u = SF.exportCardDataURL(doc, 'npc', ch, { theme: theme, edition: EDITION });
+      entries.push({ name: (ch.kind === 'enemy' ? '敵' : 'NPC') + '_' + SF.sanitizeFilename(ch.name, ch.id) + '_' + tn + '.png', data: SF.dataURLToBytes(u) });
+    });
+    return entries;
+  }
+
+  function downloadAllCards() {
+    if (IS_FREE) { openUpgradeModal('全カードの一括PNG書き出し'); return; }
+    var doc = state._doc; if (!doc) { toast('先に原稿を読み込んでください', 'bad'); return; }
+    var entries = allCardEntries();
+    var zipBytes = SF.buildZip(entries);
+    var fname = 'cards_' + SF.CARD_THEMES[state.cardTheme].name + '_' + entries.length + '枚.zip';
+    downloadBytes(fname, zipBytes, 'application/zip');
+    toast('カードPNG ' + entries.length + ' 枚をZIPで保存しました');
+  }
+
+  function collectZipEntries() {
+    var doc = state._doc; if (!doc) return null;
+    var chars = charactersWithOverrides();
+    var theme = state.cardTheme, tn = SF.CARD_THEMES[theme].name;
+    var files = SF.buildDistributionFiles(doc, { theme: theme, themeName: tn, paletteBasic: state.paletteBasic, edition: EDITION, characters: chars });
+    var entries = files.map(function (f) { return { name: f.name, data: SF.utf8Bytes(f.content) }; });
+    // custom palette override
+    if (state.paletteCustom != null) {
+      var suffix = state.paletteEdition === '6' ? 'CoC6版' : 'CoC7版';
+      entries = entries.filter(function (e) { return e.name.indexOf('04_チャットパレット/チャットパレット_' + suffix) !== 0; });
+      entries.push({ name: '04_チャットパレット/チャットパレット_カスタム_' + suffix + '.txt', data: SF.utf8Bytes('# カスタムチャットパレット\n\n' + state.paletteCustom + '\n') });
+    }
+    allCardEntries().forEach(function (ce) { entries.push({ name: '06_カード/' + ce.name, data: ce.data }); });
+    entries.sort(function (a, b) { return a.name < b.name ? -1 : (a.name > b.name ? 1 : 0); });
+    return entries;
+  }
+
+  function exportZip() {
+    if (IS_FREE) { openUpgradeModal('配布セットZIPの書き出し'); return; }
+    var doc = state._doc; if (!doc) { toast('先に原稿を読み込んでください', 'bad'); return; }
+    var entries = collectZipEntries();
+    var zipBytes = SF.buildZip(entries);
+    var fname = SF.sanitizeFilename('配布セット_' + doc.title) + '.zip';
+    downloadBytes(fname, zipBytes, 'application/zip');
+    toast('配布セットZIPを書き出しました（' + entries.length + ' ファイル）');
+  }
+
+  function backupJson() {
+    if (IS_FREE) { openUpgradeModal('JSONバックアップ'); return; }
+    var data = { app: 'scenario-haifu', version: 1, edition: EDITION, savedAt: new Date().toISOString(), state: exportableState() };
+    downloadBytes('scenario-haifu-backup.json', SF.utf8Bytes(JSON.stringify(data, null, 2)), 'application/json');
+    toast('作業データを JSON でバックアップしました');
+  }
+
+  function restoreJson(text) {
+    if (IS_FREE) { openUpgradeModal('JSON復元'); return; }
+    try {
+      var data = JSON.parse(text);
+      if (!data || data.app !== 'scenario-haifu' || !data.state) { toast('このファイルはシナリオ配布セットのバックアップではありません', 'bad'); return; }
+      var st = data.state;
+      ['raw', 'cardTheme', 'distTemplate', 'includeKp', 'paletteEdition', 'paletteBasic', 'paletteCustom', 'selectedHoId', 'selectedNpcId', 'hoVariant', 'charOverrides'].forEach(function (k) {
+        if (st[k] !== undefined) state[k] = st[k];
+      });
+      if (['light', 'dark', 'classic'].indexOf(state.cardTheme) < 0) state.cardTheme = 'light';
+      if (!state.charOverrides) state.charOverrides = {};
+      refreshParsed(); ensureSelections(); save(); render();
+      toast('バックアップから復元しました');
+    } catch (e) {
+      toast('JSONを読み込めませんでした', 'bad');
+    }
+  }
+
+  function handleAction(act, el, ev) {
+    var doc = state._doc;
+    if (act === 'tab') { switchTab(el.getAttribute('data-tab')); return; }
+    if (act === 'sample') { loadSample(); return; }
+    if (act === 'clear') {
+      state.raw = ''; refreshParsed();
+      state.selectedHoId = null; state.selectedNpcId = null; state.hoVariant = 'public';
+      state.paletteCustom = null;
+      save(); render(); toast('原稿をクリアしました'); return;
+    }
+    if (act === 'parse-now') {
+      refreshParsed(); ensureSelections(); save(); render(); toast('解析しました（シーン' + (doc ? doc.stats.scenes : 0) + '・HO' + (doc ? doc.stats.handouts : 0) + '・キャラ' + (doc ? doc.stats.npcs : 0) + '）'); return;
+    }
+    if (act === 'dist-tpl') { state.distTemplate = el.getAttribute('data-tpl'); save(); render(); return; }
+    if (act === 'copy-dist') {
+      if (!doc) return;
+      copyText(distOutput(), '配布文をコピーしました');
+      return;
+    }
+    if (act === 'save-dist') {
+      if (!doc) return;
+      var tplName = { player: 'プレイヤー配布用', recruit: '募集文', summary: 'シナリオ概要', precautions: '注意事項' }[state.distTemplate] || '配布文';
+      var fn = tplName + '_' + SF.sanitizeFilename(doc.title) + '.txt';
+      saveTextFile(fn, distOutput());
+      toast(fn + ' を保存しました'); return;
+    }
+    if (act === 'ui-theme') { setTheme(el.getAttribute('data-theme')); return; }
+    if (act === 'select-ho') { state.selectedHoId = el.getAttribute('data-ho'); var hsel = selectedHo(); if (!hsel || !hsel.hasSecret) state.hoVariant = 'public'; save(); render(); return; }
+    if (act === 'ho-variant') {
+      var v = el.getAttribute('data-variant');
+      if (v === 'kp' && IS_FREE) { openUpgradeModal('KP用ハンドアウトの書き出し'); return; }
+      state.hoVariant = v; save(); render(); return;
+    }
+    if (act === 'select-npc') { state.selectedNpcId = el.getAttribute('data-npc'); save(); render(); return; }
+    if (act === 'download-ho') { downloadSelectedHo(); return; }
+    if (act === 'download-npc') { downloadSelectedNpc(); return; }
+    if (act === 'download-all-cards') { downloadAllCards(); return; }
+    if (act === 'copy-palette') {
+      if (!doc) return;
+      copyText(paletteText(), 'チャットパレットをコピーしました'); return;
+    }
+    if (act === 'save-palette') {
+      if (!doc) return;
+      var pn = 'チャットパレット_CoC' + state.paletteEdition + '版.txt';
+      saveTextFile(pn, paletteText() + '\n');
+      toast(pn + ' を保存しました'); return;
+    }
+    if (act === 'reset-palette') { state.paletteCustom = null; save(); render(); toast('チャットパレットを自動生成に戻しました'); return; }
+    if (act === 'copy-koma') {
+      if (IS_FREE) { openUpgradeModal('ココフォリア コマJSONのコピー'); return; }
+      var cid = el.getAttribute('data-cid');
+      var chars = charactersWithOverrides();
+      var ch = chars.filter(function (c) { return c.id === cid; })[0];
+      if (!ch) return;
+      copyText(SF.buildKomaJson(ch), 'コマJSON「' + ch.name + '」をコピーしました（ココフォリアの盤面に Ctrl+V）');
+      return;
+    }
+    if (act === 'save-koma') {
+      if (IS_FREE) { openUpgradeModal('ココフォリア コマJSONの保存'); return; }
+      var cid2 = el.getAttribute('data-cid');
+      var chars2 = charactersWithOverrides();
+      var ch2 = chars2.filter(function (c) { return c.id === cid2; })[0];
+      if (!ch2) return;
+      var fn2 = 'コマ_' + (ch2.kind === 'explorer' ? '探索者_' : (ch2.kind === 'enemy' ? '敵_' : 'NPC_')) + SF.sanitizeFilename(ch2.name, ch2.id) + '.json';
+      downloadBytes(fn2, SF.utf8Bytes(SF.buildKomaJson(ch2)), 'application/json');
+      toast(fn2 + ' を保存しました'); return;
+    }
+    if (act === 'export-zip') { exportZip(); return; }
+    if (act === 'backup-json') { backupJson(); return; }
+    if (act === 'open-upgrade') { openUpgradeModal(el.getAttribute('data-feature') || ''); return; }
+    if (act === 'upgrade-link') {
+      if (UPGRADE_URL) { window.open(UPGRADE_URL, '_blank', 'noopener'); }
+      else { toast('完全版の販売ページは準備中です（発売時に URL が設定されます）'); }
+      return;
+    }
+    if (act === 'modal-close') {
+      if (ev && ev.target && ev.target.getAttribute('data-stop')) return;
+      closeModal(); return;
+    }
+  }
+
+  /* ------------------------------------------------------------- events */
+  document.addEventListener('click', function (ev) {
+    var el = ev.target.closest ? ev.target.closest('[data-action]') : null;
+    if (!el) return;
+    // modal overlay click: ignore clicks inside dialog
+    if (el.getAttribute('data-action') === 'modal-close' && ev.target !== el && ev.target.closest && ev.target.closest('.modal')) return;
+    handleAction(el.getAttribute('data-action'), el, ev);
+  });
+
+  document.addEventListener('input', function (ev) {
+    var t = ev.target;
+    if (!t) return;
+    if (t.id === 'raw') { onRawInput(t.value); return; }
+    if (t.id === 'palette-text') { state.paletteCustom = t.value; save(); return; }
+    if (t.getAttribute && t.getAttribute('data-field')) {
+      var field = t.getAttribute('data-field');
+      var cid = t.getAttribute('data-cid');
+      if (!cid) return;
+      if (!state.charOverrides[cid]) state.charOverrides[cid] = {};
+      if (field === 'char-name') state.charOverrides[cid].name = t.value;
+      else if (field === 'char-hp') state.charOverrides[cid].hp = t.value;
+      else if (field === 'char-mp') state.charOverrides[cid].mp = t.value;
+      else if (field === 'char-san') state.charOverrides[cid].san = t.value;
+      save();
+      return;
+    }
+  });
+
+  document.addEventListener('change', function (ev) {
+    var t = ev.target;
+    if (!t) return;
+    if (t.id === 'file-scenario') {
+      var f = t.files && t.files[0];
+      if (!f) return;
+      var reader = new FileReader();
+      reader.onload = function () { setRaw(String(reader.result || '')); toast('「' + f.name + '」を読み込みました'); };
+      reader.readAsText(f, 'utf-8');
+      t.value = '';
+      return;
+    }
+    if (t.id === 'file-json') {
+      var f2 = t.files && t.files[0];
+      if (!f2) return;
+      var r2 = new FileReader();
+      r2.onload = function () { restoreJson(String(r2.result || '')); };
+      r2.readAsText(f2, 'utf-8');
+      t.value = '';
+      return;
+    }
+    if (t.id === 'include-kp') {
+      state.includeKp = !t.checked;
+      save(); render(); return;
+    }
+    if (t.id === 'palette-edition') {
+      state.paletteEdition = t.value; state.paletteCustom = null;
+      save(); render(); return;
+    }
+    if (t.id === 'palette-basic') {
+      state.paletteBasic = !!t.checked; state.paletteCustom = null;
+      save(); render(); return;
+    }
+  });
+
+  /* ---------------------------------------------------------- public API */
+  window.__haifu = {
+    edition: EDITION,
+    getState: function () { return state; },
+    getDoc: function () { return state._doc; },
+    getLastCopied: function () { return lastCopied; },
+    setTab: function (tab) { switchTab(tab); },
+    loadSample: function () { loadSample(); },
+    setRaw: function (t) { setRaw(t); },
+    parseNow: function () { refreshParsed(); ensureSelections(); return state._doc; },
+    reset: function () { resetAll(); },
+    getCharacters: function () { return charactersWithOverrides(); },
+    paletteText: function () { return paletteText(); },
+    distText: function () { return distOutput(); },
+    exportCardDataURL: function (kind, target, opts) {
+      opts = opts || {};
+      if (IS_FREE && kind === 'npc') return null;
+      if (IS_FREE && kind === 'handout') {
+        var doc = state._doc; if (!doc || !doc.handouts.length) return null;
+        var isFirst = (typeof target === 'string') ? target === doc.handouts[0].id : (typeof target === 'number' ? target === 0 : (target && target.id === doc.handouts[0].id));
+        if (!isFirst || (opts.variant === 'kp') || (opts.theme && opts.theme !== 'light')) return null;
+      }
+      return SF.exportCardDataURL(state._doc, kind, target, opts);
+    },
+    buildZipBytes: function () {
+      if (IS_FREE) { openUpgradeModal('配布セットZIPの書き出し'); return null; }
+      var doc = state._doc; if (!doc) return null;
+      var entries = collectZipEntries();
+      var bytes = SF.buildZip(entries);
+      return { name: SF.sanitizeFilename('配布セット_' + doc.title) + '.zip', size: bytes.length, files: entries.map(function (e) { return e.name; }), bytes: bytes };
+    },
+    triggerExportZip: function () { exportZip(); },
+    triggerDownloadAllCards: function () { downloadAllCards(); },
+    triggerDownloadHo: function () { downloadSelectedHo(); },
+    triggerDownloadNpc: function () { downloadSelectedNpc(); },
+    copyKoma: function (cid) {
+      var chars = charactersWithOverrides();
+      var ch = chars.filter(function (c) { return c.id === cid; })[0];
+      if (!ch) return null;
+      if (IS_FREE) { openUpgradeModal('ココフォリア コマJSONのコピー'); return null; }
+      var json = SF.buildKomaJson(ch); lastCopied = json; return json;
+    },
+    openUpgrade: function (feature) { openUpgradeModal(feature || ''); },
+    downloadPlannedZip: function () { exportZip(); }
+  };
+
+  /* ---------------------------------------------------------------- init */
+  function init() {
+    load();
+    refreshParsed();
+    ensureSelections();
+    render();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+</body>
+</html>
